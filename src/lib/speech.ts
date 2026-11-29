@@ -558,6 +558,70 @@ export function matchSpokenRepeatSchedule(
   return null;
 }
 
+const MEAL_DOSE_COUNTS: Record<string, number> = {
+  '0': 0,
+  zero: 0,
+  '1': 1,
+  one: 1,
+  '2': 2,
+  two: 2,
+  '3': 3,
+  three: 3,
+  '4': 4,
+  four: 4,
+  '5': 5,
+  five: 5,
+};
+
+/**
+ * Converts only a complete, explicit breakfast/lunch/dinner count into the
+ * conventional breakfast-lunch-dinner shorthand. The original transcript
+ * should remain visible so the person can verify the reformatted value.
+ */
+export function parseExplicitMealDoseSchedule(transcript: string): string | null {
+  const normalized = transcript
+    .toLocaleLowerCase()
+    .replace(/[.,;:!?।]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!normalized) return null;
+
+  const mealPattern =
+    /\b(zero|one|two|three|four|five|0|1|2|3|4|5)\s*(?:(?:times?|doses?|tablets?|pills?|capsules?)\s*)?(?:at\s+)?(?:the\s+)?(breakfast|lunch|dinner)\b/gi;
+  const counts: Partial<Record<'breakfast' | 'lunch' | 'dinner', number>> = {};
+  let remaining = normalized;
+  let matches = 0;
+
+  remaining = remaining.replace(mealPattern, (_match, rawCount: string, meal: string) => {
+    if (Object.hasOwn(counts, meal)) {
+      counts[meal as 'breakfast' | 'lunch' | 'dinner'] = Number.NaN;
+    } else {
+      counts[meal as 'breakfast' | 'lunch' | 'dinner'] = MEAL_DOSE_COUNTS[rawCount];
+    }
+    matches += 1;
+    return ' ';
+  });
+
+  const hasOnlyConnectors = remaining
+    .replace(/\b(?:and|then|in|at|the|time|times|dose|doses|daily|every)\b/g, ' ')
+    .replace(/[\s,;:./&+-]+/g, '')
+    .length === 0;
+  if (
+    matches !== 3 ||
+    !hasOnlyConnectors ||
+    counts.breakfast === undefined ||
+    counts.lunch === undefined ||
+    counts.dinner === undefined ||
+    !Number.isFinite(counts.breakfast) ||
+    !Number.isFinite(counts.lunch) ||
+    !Number.isFinite(counts.dinner)
+  ) {
+    return null;
+  }
+
+  return `${counts.breakfast}-${counts.lunch}-${counts.dinner}`;
+}
+
 const MONTH_NAME_MAP: Record<string, number> = {
   jan: 1,
   january: 1,

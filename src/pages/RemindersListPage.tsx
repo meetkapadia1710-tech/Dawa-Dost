@@ -154,7 +154,7 @@ export function RemindersListPage() {
           {headerAction}
         </div>
 
-        <div className="flex flex-col gap-md">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-md">
           {items.map((reminder) => {
             const isPaused = reminder.scheduleState === 'paused';
             const allOccurrences = occurrencesByReminderId.get(reminder.id) ?? [];

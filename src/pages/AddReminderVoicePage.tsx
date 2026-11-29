@@ -20,6 +20,7 @@ import {
   getSpeechRecognitionLang,
   getSpeechStartErrorCode,
   isLowSpeechConfidence,
+  parseExplicitMealDoseSchedule,
   matchSpokenRepeatSchedule,
   parseExplicitSpokenDate,
   queryMicrophonePermission,
@@ -35,6 +36,7 @@ import {
   isDateTimeInPast,
   isValidDateKey,
   parseExplicitTimeTo24Hour,
+  parseSpokenTimeTo24Hour,
 } from '../lib/time';
 import { ROUTES } from '../routes/screens';
 import type {
@@ -194,6 +196,7 @@ export function AddReminderVoicePage() {
   const intentionalStopRef = useRef(false);
   const receivedFinalRef = useRef(false);
   const transcriptInputRef = useRef<HTMLInputElement | null>(null);
+  const timeInputRef = useRef<HTMLInputElement | null>(null);
   const dateInputRef = useRef<HTMLInputElement | null>(null);
   const firstRepeatRadioRef = useRef<HTMLInputElement | null>(null);
   const firstRepeatDayRef = useRef<HTMLInputElement | null>(null);
@@ -319,7 +322,16 @@ export function AddReminderVoicePage() {
           cleanupRecognition(false);
           setInterimTranscript('');
           setRawRecognizedTranscript(finalTranscript);
-          setCurrentTranscript(finalTranscript);
+          const spokenField = stepFieldRef.current;
+          const structuredDose =
+            spokenField === 'doseText'
+              ? parseExplicitMealDoseSchedule(finalTranscript)
+              : null;
+          const spokenTime =
+            spokenField === 'scheduledTimeText'
+              ? parseSpokenTimeTo24Hour(finalTranscript)
+              : '';
+          setCurrentTranscript((structuredDose ?? spokenTime) || finalTranscript);
           setSpeechConfidence(confidence);
           setTranscriptValidationError(undefined);
           if (stepFieldRef.current === 'repeat') {
@@ -539,15 +551,23 @@ export function AddReminderVoicePage() {
       return;
     }
 
-    if (!currentTranscript.trim()) {
+    let confirmedText = currentTranscript.trim();
+    if (currentStep.field === 'scheduledTimeText') {
+      confirmedText = parseSpokenTimeTo24Hour(confirmedText);
+    }
+    if (!confirmedText) {
       setTranscriptValidationError(t.addVoice.editTranscriptEmptyError);
-      transcriptInputRef.current?.focus();
+      if (currentStep.field === 'scheduledTimeText') {
+        timeInputRef.current?.focus();
+      } else {
+        transcriptInputRef.current?.focus();
+      }
       return;
     }
 
     const updatedCaptured: Record<TextVoiceStepField, string> = {
       ...captured,
-      [currentStep.field]: currentTranscript,
+      [currentStep.field]: confirmedText,
     };
     setCaptured(updatedCaptured);
 
@@ -1494,24 +1514,48 @@ export function AddReminderVoicePage() {
                   </p>
                 </div>
 
-                <FormField
-                  inputRef={transcriptInputRef}
-                  id="voice-edit-recognized-field"
-                  type="text"
-                  label={t.addVoice.editTranscriptLabel(currentStep.shortLabel)}
-                  hint={t.addVoice.editTranscriptHint}
-                  value={currentTranscript}
-                  onChange={(e) => {
-                    setCurrentTranscript(e.target.value);
-                    setTranscriptValidationError(undefined);
-                  }}
-                  error={transcriptValidationError}
-                  autoComplete="off"
-                  autoCorrect="off"
-                  autoCapitalize="off"
-                  spellCheck={false}
-                  required
-                />
+                {currentStep.field === 'scheduledTimeText' ? (
+                  <FormField
+                    inputRef={timeInputRef}
+                    id="voice-edit-spoken-time"
+                    type="time"
+                    label={t.addVoice.editTranscriptLabel(currentStep.shortLabel)}
+                    hint={t.addVoice.timeFieldHint}
+                    value={parseSpokenTimeTo24Hour(currentTranscript)}
+                    onChange={(e) => {
+                      setCurrentTranscript(e.target.value);
+                      setTranscriptValidationError(undefined);
+                    }}
+                    error={transcriptValidationError}
+                    required
+                  />
+                ) : (
+                  <FormField
+                    inputRef={transcriptInputRef}
+                    id="voice-edit-recognized-field"
+                    type="text"
+                    label={t.addVoice.editTranscriptLabel(currentStep.shortLabel)}
+                    hint={t.addVoice.editTranscriptHint}
+                    value={currentTranscript}
+                    onChange={(e) => {
+                      setCurrentTranscript(e.target.value);
+                      setTranscriptValidationError(undefined);
+                    }}
+                    error={transcriptValidationError}
+                    autoComplete="off"
+                    autoCorrect="off"
+                    autoCapitalize="off"
+                    spellCheck={false}
+                    required
+                  />
+                )}
+
+                {currentStep.field === 'doseText' &&
+                parseExplicitMealDoseSchedule(rawRecognizedTranscript) === currentTranscript ? (
+                  <InfoAlert tone="info" icon="repeat">
+                    {t.addVoice.structuredDoseFormatNote(currentTranscript)}
+                  </InfoAlert>
+                ) : null}
 
                 <p className="font-body text-body-sm text-on-surface-variant">
                   {t.addVoice.recognizedNote}

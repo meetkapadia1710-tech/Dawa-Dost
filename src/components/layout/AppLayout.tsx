@@ -47,20 +47,20 @@ export function AppLayout({ mode, flowHeader, children }: AppLayoutProps) {
           <main
             id="main-content"
             tabIndex={-1}
-            className="flex-1 px-lg py-xl lg:px-2xl max-w-3xl mx-auto w-full flex flex-col gap-xl focus:outline-none"
+            className="flex-1 px-[clamp(1rem,3vw,2rem)] py-xl max-w-4xl mx-auto w-full flex flex-col gap-xl focus:outline-none"
           >
             <OfflineSupportBanner />
             <StorageStatusBanner />
             {children}
           </main>
 
-          <div className="px-lg lg:px-2xl max-w-3xl mx-auto w-full">
+          <div className="px-[clamp(1rem,3vw,2rem)] max-w-4xl mx-auto w-full">
             <AppFooter compact />
           </div>
         </div>
 
         {/* Prominent Add reminder action docked cleanly above mobile bottom navigation */}
-        <div className="sm:hidden fixed bottom-[76px] right-lg z-20">
+        <div className="sm:hidden fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-20">
           <ButtonLink
             to={ROUTES.addMethod}
             state={{ freshAdd: true }}
@@ -83,7 +83,7 @@ export function AppLayout({ mode, flowHeader, children }: AppLayoutProps) {
   return (
     <div className="min-h-screen bg-surface text-on-surface">
       {skipLink}
-      <div className="min-h-screen flex flex-col justify-between px-lg py-xl md:px-2xl max-w-xl mx-auto">
+      <div className="min-h-screen flex flex-col justify-between px-[clamp(1rem,4vw,2rem)] py-xl max-w-xl mx-auto">
         {flowHeader ? <FlowHeader {...flowHeader} /> : <FlowHeader />}
 
         <main

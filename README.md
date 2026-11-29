@@ -11,7 +11,7 @@ A bilingual (English and हिन्दी) mobile-first web prototype for orga
 Dawa Dost is built for family caregivers and adults helping manage everyday medication schedules on a phone or computer without creating accounts or setting up cloud servers:
 
 - **Voice-first or typed reminder entry:** Enter reminders in English (`en-IN`) or Hindi (`hi-IN`) using step-by-step guided browser speech input (when supported) or a structured keyboard form (`Once`, `Every day`, or `Selected days of the week`, with explicit local calendar dates).
-- **Exact detail preservation:** Medicine names, dose text, and recognized speech transcripts (including mixed English/Hindi phrases) stay verbatim without autocorrect, auto-translation, or dosing rewrites.
+- **Reviewable voice extraction:** The original recognized transcript stays visible. Clear spoken clock times are converted to a time field, and a complete explicit breakfast/lunch/dinner count can be formatted in that order (for example, `1-1-1`). The person reviews the formatted value before continuing; unclear dose or schedule details are never guessed.
 - **Calm in-app check-ins & History:** Surfaces reminders on **Today** as they become due (`Upcoming → Due → Taken or Remind me later`, with unanswered items shown neutrally as `No response yet`) and groups past occurrences in reverse chronological order in **History**.
 - **Shared-device awareness:** Includes an optional **Hide details** display toggle on **Today**, **Reminders**, **Family**, and **Reminder due** that masks medicine names and doses on screen and omits them from spoken prompts.
 
@@ -197,7 +197,7 @@ Dawa Dost stores its working data locally in **one versioned JSON record** under
 ## Health-Safety Limits
 
 - **Not a medical service:** Dawa Dost does not diagnose, advise, verify prescriptions, check drug interactions, recommend catch-up doses, or issue clinical guidance.
-- **No automatic changes to medicine details:** Dawa Dost does not autocorrect (`autoCorrect="off"`, `spellCheck={false}` on medicine/dose inputs), translate, rewrite, or guess schedules/dates. Past or ambiguous dates/times are rejected rather than silently moved to another day.
+- **No inferred medicine details:** Dawa Dost does not autocorrect, translate, suggest a dose, or guess an unclear schedule/date. Voice input keeps the original transcript visible and only formats a complete explicit meal-count phrase into breakfast-lunch-dinner shorthand for confirmation. Past or ambiguous dates/times are rejected rather than silently moved to another day.
 - **Neutral reporting only:** Tapping **Taken** records only a user-reported in-app tap (`Taken — reported by the user`) and does not prove medication ingestion. Unanswered due or past items remain neutral (`No response yet`), without adherence scores, compliance percentages, or `"missed"` labels.
 
 ---

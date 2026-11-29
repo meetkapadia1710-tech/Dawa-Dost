@@ -279,7 +279,7 @@ export const en = {
         ? `Requested speech: हिन्दी (${locale})`
         : `Requested speech: English (${locale})`,
     browserSpeechNote:
-      'Uses your browser’s speech recognition for English (en-IN) or Hindi (hi-IN) where supported—this does not cover every Indian language or accent variation. Audio may be sent to your browser or OS speech service; recognized words (including mixed English/Hindi) stay verbatim without auto-translation or rewriting.',
+      'Uses your browser’s speech recognition for English (en-IN) or Hindi (hi-IN) where supported—this does not cover every Indian language or accent variation. Audio may be sent to your browser or OS speech service. The original transcript stays visible; clear times and complete breakfast/lunch/dinner counts may be formatted for review.',
     languageChooserLabel: 'Speech input language:',
     englishOption: 'English (en-IN)',
     hindiOption: 'हिन्दी (hi-IN)',
@@ -400,7 +400,11 @@ export const en = {
       `RECOGNIZED TRANSCRIPT • ${fieldLabel.toUpperCase()}`,
     recognizedIntro: 'Recognized words (kept verbatim as returned):',
     recognizedNote:
-      'Check every word, number, unit, and mixed English/Hindi phrase. Dawa Dost did not translate, rewrite, or autocorrect what was returned.',
+      'The original words stay above. Clear clock times and complete breakfast/lunch/dinner counts may be formatted below. Check every formatted value against the original instructions; unclear details are never guessed.',
+    structuredDoseFormatNote: (value: string) =>
+      `${value} is arranged in breakfast–lunch–dinner order. Check it against the original words above before continuing.`,
+    timeFieldHint:
+      'A clear clock time is filled in automatically. If the words are unclear, choose the exact time here.',
     retryField: 'Retry this field',
     typeInstead: 'Type this instead',
     unsupportedHeading: 'Voice input isn’t supported on this browser',
@@ -1327,7 +1331,7 @@ export const hi: DeepPartial<Messages> = {
         ? `अनुरोधित बोली भाषा: हिन्दी (${locale})`
         : `अनुरोधित बोली भाषा: English (${locale})`,
     browserSpeechNote:
-      'यह जहाँ ब्राउज़र द्वारा समर्थित हो वहाँ अंग्रेज़ी (en-IN) या हिन्दी (hi-IN) स्पीच पहचान का उपयोग करता है—यह हर भारतीय भाषा या बोलने के हर लहजे को समर्थित करने का दावा नहीं करता। ऑडियो आपके ब्राउज़र या डिवाइस की स्पीच सेवा पर भेजा जा सकता है; अंग्रेज़ी/हिन्दी के मिले-जुले शब्द बिल्कुल वैसे ही रहते हैं—कोई स्वतः अनुवाद या बदलाव नहीं होता।',
+      'यह जहाँ ब्राउज़र द्वारा समर्थित हो वहाँ अंग्रेज़ी (en-IN) या हिन्दी (hi-IN) स्पीच पहचान का उपयोग करता है—यह हर भारतीय भाषा या बोलने के हर लहजे को समर्थित करने का दावा नहीं करता। ऑडियो आपके ब्राउज़र या डिवाइस की स्पीच सेवा पर भेजा जा सकता है। मूल शब्द स्क्रीन पर रहते हैं; स्पष्ट समय और नाश्ता/दोपहर/रात की पूरी संख्या समीक्षा के लिए मानक रूप में दिख सकती है।',
     languageChooserLabel: 'बोली भाषा:',
     englishOption: 'English (en-IN)',
     hindiOption: 'हिन्दी (hi-IN)',
@@ -1444,7 +1448,11 @@ export const hi: DeepPartial<Messages> = {
     recognizedTag: (fieldLabel) => `सुने गए शब्द • ${fieldLabel}`,
     recognizedIntro: 'पहचाने गए शब्द (बिल्कुल वैसे ही रखे गए हैं):',
     recognizedNote:
-      'जांचें कि हर शब्द, संख्या, इकाई और अंग्रेज़ी/हिन्दी मिश्रण आपके निर्देशों से मेल खाता है। Dawa Dost ने कुछ नहीं बदला या अनुवाद नहीं किया।',
+      'मूल शब्द ऊपर ज्यों-के-त्यों रखे हैं। स्पष्ट समय और नाश्ता/दोपहर/रात की पूरी संख्या नीचे मानक रूप में दिख सकती है। आगे बढ़ने से पहले हर बदले हुए मान को मूल निर्देश से मिलाएं; अस्पष्ट जानकारी का अनुमान नहीं लगाया जाता।',
+    structuredDoseFormatNote: (value) =>
+      `${value} को नाश्ता–दोपहर–रात के क्रम में रखा गया है। आगे बढ़ने से पहले इसे ऊपर के मूल शब्दों से मिलाएं।`,
+    timeFieldHint:
+      'स्पष्ट समय अपने-आप भरा जाता है। यदि समय साफ़ न पहचाना जाए, तो यहाँ सही समय चुनें।',
     retryField: 'फिर से बोलें',
     typeInstead: 'इसके बजाय लिखें',
     unsupportedHeading: 'इस ब्राउज़र में आवाज़ इनपुट समर्थित नहीं है',

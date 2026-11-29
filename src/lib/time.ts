@@ -250,6 +250,69 @@ export function parseExplicitTimeTo24Hour(rawText: string): string {
 }
 
 /**
+ * Extracts a single clearly spoken clock time from common English or Hindi
+ * reminder phrases. It accepts only explicit AM/PM, 24-hour values, or a
+ * Hindi day-part (for example, "Should be 9:00 a.m." or "सुबह 9 बजे").
+ * Ambiguous times such as "9 o'clock" stay empty for the user to choose.
+ */
+export function parseSpokenTimeTo24Hour(rawText: string): string {
+  let phrase = rawText
+    .trim()
+    .replace(/^[\s"'“”‘’.,!?।]+|[\s"'“”‘’!?।]+$/g, '')
+    .replace(
+      /^(?:(?:it\s+)?should\s+be|(?:the\s+)?(?:reminder\s+)?time\s+(?:should\s+be|is)|(?:the\s+)?reminder\s+is|set\s+(?:it\s+)?for|at|around)\s+/i,
+      '',
+    )
+    .replace(/\b(am|pm)\.$/i, '$1')
+    .trim();
+
+  const directTime = parseExplicitTimeTo24Hour(phrase);
+  if (directTime) return directTime;
+
+  // Normalize Devanagari digits while preserving the original transcript for display.
+  phrase = phrase.replace(/[०-९]/g, (digit) =>
+    String('०१२३४५६७८९'.indexOf(digit)),
+  );
+  const hindiTime = phrase.match(
+    /^(सुबह|प्रातः|सवेरे|दोपहर|शाम|रात)\s*(\d{1,2})(?::(\d{2}))?\s*(?:बजे)?$/u,
+  );
+  if (!hindiTime) return '';
+
+  const dayPart = hindiTime[1];
+  const hour = Number.parseInt(hindiTime[2] ?? '', 10);
+  const minute = Number.parseInt(hindiTime[3] ?? '0', 10);
+  if (
+    hour < 1 ||
+    hour > 12 ||
+    (hour === 12 && dayPart !== 'दोपहर') ||
+    minute < 0 ||
+    minute > 59
+  ) {
+    return '';
+  }
+
+  let hour24: number;
+  if (dayPart === 'सुबह' || dayPart === 'प्रातः' || dayPart === 'सवेरे') {
+    hour24 = hour % 12;
+  } else if (dayPart === 'दोपहर') {
+    if (hour === 12) {
+      hour24 = 12;
+    } else if (hour <= 4) {
+      hour24 = hour + 12;
+    } else {
+      return '';
+    }
+  } else if (dayPart === 'शाम') {
+    if (hour < 5) return '';
+    hour24 = hour + 12;
+  } else {
+    if (hour < 7) return '';
+    hour24 = hour + 12;
+  }
+  return `${String(hour24).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+}
+
+/**
  * Formats the current local clock time into 12-hour format (e.g. "7:05 PM").
  */
 export function formatCurrentTime12Hour(date = new Date()): string {

@@ -29,7 +29,7 @@ export function BottomNavigation() {
   return (
     <nav
       aria-label={t.nav.bottomAria}
-      className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-xs sm:px-sm pt-xs pb-[max(0.25rem,env(safe-area-inset-bottom))]"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant pl-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))] pt-xs pb-[max(0.25rem,env(safe-area-inset-bottom))]"
     >
       <div className="grid grid-cols-4 gap-xs max-w-md mx-auto">
         {PRIMARY_NAV_ITEMS.map((item) => {

@@ -506,7 +506,7 @@ export function TodayPage() {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-md">
+              <div className="grid grid-cols-1 xl:grid-cols-2 gap-md">
                 {dueTodayItems.map(
                   ({
                     occurrence,
@@ -564,7 +564,7 @@ export function TodayPage() {
                   {t.timeGroups[groupKey]}
                 </h2>
 
-                <div className="flex flex-col gap-md">
+                <div className="grid grid-cols-1 xl:grid-cols-2 gap-md">
                   {items.map(
                     ({
                       occurrence,

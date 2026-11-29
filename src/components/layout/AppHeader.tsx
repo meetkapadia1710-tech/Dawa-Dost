@@ -18,8 +18,8 @@ export function AppHeader() {
 
   return (
     <header className="sticky top-0 z-20 bg-surface border-b border-outline-variant">
-      <div className="px-md sm:px-lg py-md lg:px-2xl">
-        <div className="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-sm">
+      <div className="px-[clamp(1rem,3vw,2rem)] py-md">
+        <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-sm">
           <Link
             to={ROUTES.today}
             className="flex items-center gap-sm lg:hidden min-h-[44px] rounded-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
@@ -88,7 +88,7 @@ export function AppHeader() {
 
       {/* Above-the-fold mobile demo indicator strip */}
       <div className="sm:hidden border-t border-outline-variant/60 bg-surface-container-low/70 px-lg py-xs">
-        <div className="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-xs">
+        <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-xs">
           <DemoDataLabel variant="badge" />
           <span className="font-mono text-label-sm text-on-surface-variant">
             {t.common.demoStorageShort}

@@ -229,7 +229,7 @@ export function HistoryPage() {
                   {dateHeading}
                 </h2>
 
-                <ul className="flex flex-col gap-md">
+                <ul className="grid grid-cols-1 xl:grid-cols-2 gap-md">
                   {group.entries.map(({ occurrence, reminder, status }) => {
                     const isDemo = isDemoReminder(reminder);
                     const snapshotMedicineName =

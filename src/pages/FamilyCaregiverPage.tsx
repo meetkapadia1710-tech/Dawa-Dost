@@ -480,7 +480,7 @@ export function FamilyCaregiverPage() {
               </span>
             </div>
 
-            <ul className="flex flex-col gap-md">
+            <ul className="grid grid-cols-1 xl:grid-cols-2 gap-md">
               {sortedTodayItems.map(
                 ({
                   occurrence,
