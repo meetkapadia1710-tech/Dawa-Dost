@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reminder Due — Dawa Dost</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E5A55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E2F1EF',
+        'on-primary-container': '#093E3A',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E8EFFD',
+        'on-secondary-container': '#163A9E',
+        'surface': '#FAF8F4',
+        'on-surface': '#18201F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE7',
+        'surface-container': '#EBE6DC',
+        'surface-container-high': '#E2DDD1',
+        'on-surface-variant': '#4A5452',
+        'outline': '#687270',
+        'outline-variant': '#D7D1C5',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F3EB',
+        'on-success-container': '#0D4B2E',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FDF2DC',
+        'on-warning-container': '#6B3F00',
+        'destructive': '#9F3A2C',
+        'on-destructive': '#FFFFFF',
+        'destructive-container': '#FBECE9',
+        'on-destructive-container': '#6E2319',
+        'scrim': '#18201F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between px-lg py-2xl md:px-2xl max-w-xl mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Context -->
+    <header class="flex items-center justify-between gap-md">
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">notifications_active</span>
+        <span>Demo reminder</span>
+      </span>
+      <a href="../today-dashboard/TodayDashboard.html" aria-label="Close reminder" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </a>
+    </header>
+
+    <!-- Focused Reminder Card -->
+    <main class="flex flex-col gap-xl my-xl">
+      <div class="bg-surface-container-lowest border-2 border-primary/30 rounded-xl p-2xl flex flex-col gap-xl shadow-sm text-center items-center">
+        <span class="inline-flex items-center gap-xs px-lg py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+          <span>1:30 PM</span>
+        </span>
+
+        <!-- Spoken Reminder as Readable Text -->
+        <div class="flex flex-col gap-sm">
+          <h1 class="font-headline text-display-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            It’s time for Amlodipine 5 mg. Have you taken it?
+          </h1>
+        </div>
+
+        <!-- User-entered Dose Box -->
+        <div class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-lg flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">ENTERED DOSE</span>
+          <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">1 tablet with water after lunch</span>
+        </div>
+
+        <!-- Two Large Actions -->
+        <div class="flex flex-col gap-md w-full pt-sm">
+          <a href="../taken-response/TakenResponse.html" onclick="markTaken()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm w-full min-h-14 px-xl py-md rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change hover:opacity-95">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">Taken</span>
+          </a>
+
+          <a href="../remind-later/RemindLater.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm w-full min-h-14 px-xl py-md rounded-md bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">snooze</span>
+            <span data-design-text-token="label-lg">Remind me later</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Smaller Edit Option -->
+      <div class="flex justify-center">
+        <a href="../add-reminder-review/AddReminderReview.html?mode=edit" class="inline-flex items-center gap-xs min-h-[44px] px-lg py-sm rounded-md text-on-surface-variant hover:text-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+          <span data-design-text-token="label-md">Edit reminder</span>
+        </a>
+      </div>
+    </main>
+
+    <div class="h-4"></div>
+  </div>
+
+  <script>
+    function markTaken() {
+      try {
+        localStorage.setItem('dawadost_demo_status', 'taken');
+      } catch (e) {}
+    }
+  </script>
+
+
+</body></html>

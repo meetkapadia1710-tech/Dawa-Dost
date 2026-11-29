@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Reminder: Voice Capture — Dawa Dost</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E5A55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E2F1EF',
+        'on-primary-container': '#093E3A',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E8EFFD',
+        'on-secondary-container': '#163A9E',
+        'surface': '#FAF8F4',
+        'on-surface': '#18201F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE7',
+        'surface-container': '#EBE6DC',
+        'surface-container-high': '#E2DDD1',
+        'on-surface-variant': '#4A5452',
+        'outline': '#687270',
+        'outline-variant': '#D7D1C5',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F3EB',
+        'on-success-container': '#0D4B2E',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FDF2DC',
+        'on-warning-container': '#6B3F00',
+        'destructive': '#9F3A2C',
+        'on-destructive': '#FFFFFF',
+        'destructive-container': '#FBECE9',
+        'on-destructive-container': '#6E2319',
+        'scrim': '#18201F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.6; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .wave-bar { animation: wavePulse 1.1s ease-in-out infinite; transform-origin: center; }
+    .wave-bar-2 { animation-delay: 0.15s; }
+    .wave-bar-3 { animation-delay: 0.3s; }
+    .wave-bar-4 { animation-delay: 0.45s; }
+    .wave-bar-5 { animation-delay: 0.2s; }
+    @media (prefers-reduced-motion: reduce) {
+      .wave-bar { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between px-lg py-xl md:px-2xl max-w-xl mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Task Flow Header -->
+    <header class="flex items-center justify-between gap-md">
+      <a href="../add-reminder-method/AddReminderMethod.html" class="inline-flex items-center gap-xs min-h-[44px] px-md py-sm rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back</span>
+      </a>
+
+      <div class="flex items-center gap-sm">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Step 2 of 3</span>
+        <div class="flex items-center gap-xs" aria-hidden="true">
+          <span class="w-3 h-2 rounded-full bg-primary"></span>
+          <span class="w-6 h-2 rounded-full bg-primary"></span>
+          <span class="w-3 h-2 rounded-full bg-outline-variant"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Voice Capture Area -->
+    <main class="flex-1 flex flex-col justify-center gap-xl my-xl">
+
+      <!-- STATE 1: Listening (Default) -->
+      <section id="state-listening" class="flex flex-col items-center text-center gap-xl">
+        <div class="flex flex-col gap-sm">
+          <span class="inline-flex items-center justify-center gap-xs self-center px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hearing</span>
+            <span>Listening…</span>
+          </span>
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Tell me the medicine name, dose, and reminder time.
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            For example: “Metformin 500 mg, 1 tablet after breakfast, at 8:00 AM”
+          </p>
+        </div>
+
+        <!-- Distinctive Large Microphone Control + Waveform -->
+        <div class="flex flex-col items-center gap-lg py-md">
+          <button type="button" onclick="simulateHeardSpeech()" aria-label="Tap to finish speaking and review details" class="relative w-32 h-32 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md ring-8 ring-primary-container transition-transform duration-state-change hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[48px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
+          </button>
+
+          <!-- Simple Waveform -->
+          <div class="flex items-center justify-center gap-xs h-10" aria-hidden="true">
+            <span class="w-1.5 h-6 rounded-full bg-secondary wave-bar"></span>
+            <span class="w-1.5 h-9 rounded-full bg-primary wave-bar wave-bar-2"></span>
+            <span class="w-1.5 h-10 rounded-full bg-secondary wave-bar wave-bar-3"></span>
+            <span class="w-1.5 h-7 rounded-full bg-primary wave-bar wave-bar-4"></span>
+            <span class="w-1.5 h-5 rounded-full bg-secondary wave-bar wave-bar-5"></span>
+          </div>
+
+          <button type="button" onclick="simulateHeardSpeech()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-xl py-sm rounded-md bg-surface-container-lowest text-primary border border-primary/40 font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+            <span data-design-text-token="label-lg">Done speaking (demo)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STATE 2: Microphone Denied -->
+      <section id="state-mic-denied" class="hidden flex-col items-center text-center gap-xl bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm">
+        <div class="w-20 h-20 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[36px]" aria-hidden="true">mic_off</span>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Microphone access is turned off
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Dawa Dost needs microphone permission to hear your reminder. You can allow access in your browser settings and try again, or type the details instead.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-md w-full">
+          <button type="button" onclick="setVoiceState(&#39;listening&#39;)" class="flex-1 inline-flex items-center justify-center gap-xs min-h-[48px] px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg">Try microphone again</span>
+          </button>
+          <a href="../add-reminder-review/AddReminderReview.html?mode=type" class="flex-1 inline-flex items-center justify-center gap-xs min-h-[48px] px-lg py-sm rounded-md bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">keyboard</span>
+            <span data-design-text-token="label-lg">Type instead</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- STATE 3: Unsupported Voice Input -->
+      <section id="state-unsupported" class="hidden flex-col items-center text-center gap-xl bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm">
+        <div class="w-20 h-20 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[36px]" aria-hidden="true">devices</span>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Voice input isn’t supported on this browser
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            This browser does not support voice capture right now. You can enter the medicine name, dose, and reminder time by typing instead.
+          </p>
+        </div>
+        <div class="flex flex-col gap-md w-full">
+          <a href="../add-reminder-review/AddReminderReview.html?mode=type" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-xl py-sm rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">keyboard</span>
+            <span data-design-text-token="label-lg">Type details instead</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- STATE 4: Unclear Speech -->
+      <section id="state-unclear" class="hidden flex-col items-center text-center gap-xl bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm">
+        <div class="w-20 h-20 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[36px]" aria-hidden="true">hearing_disabled</span>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            I didn’t catch all of that clearly
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Nothing was filled in automatically so we don’t guess your medicine or dose. Please try speaking again in a quiet spot, or type the details.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-md w-full">
+          <button type="button" onclick="setVoiceState(&#39;listening&#39;)" class="flex-1 inline-flex items-center justify-center gap-xs min-h-[48px] px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+            <span data-design-text-token="label-lg">Try speaking again</span>
+          </button>
+          <a href="../add-reminder-review/AddReminderReview.html?mode=type" class="flex-1 inline-flex items-center justify-center gap-xs min-h-[48px] px-lg py-sm rounded-md bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">keyboard</span>
+            <span data-design-text-token="label-lg">Type instead</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Demo State Switcher (for testing all 4 voice states) -->
+      <div class="bg-surface-container-low border border-outline-variant rounded-lg p-md flex flex-col gap-sm">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Preview voice capture states:</span>
+        <div class="flex flex-wrap gap-xs">
+          <button type="button" onclick="setVoiceState(&#39;listening&#39;)" id="tab-listening" class="px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm">Listening</button>
+          <button type="button" onclick="setVoiceState(&#39;mic-denied&#39;)" id="tab-mic-denied" class="px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Mic denied</button>
+          <button type="button" onclick="setVoiceState(&#39;unsupported&#39;)" id="tab-unsupported" class="px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Unsupported</button>
+          <button type="button" onclick="setVoiceState(&#39;unclear&#39;)" id="tab-unclear" class="px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Unclear speech</button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Actions: Cancel & Type Instead -->
+    <footer class="flex items-center justify-between gap-md pt-md border-t border-outline-variant">
+      <a href="../today-dashboard/TodayDashboard.html" class="inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+        <span data-design-text-token="label-lg">Cancel</span>
+      </a>
+      <a href="../add-reminder-review/AddReminderReview.html?mode=type" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-lg py-sm rounded-md bg-surface-container-lowest border border-outline-variant text-primary hover:bg-primary-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard</span>
+        <span data-design-text-token="label-lg">Type instead</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    function setVoiceState(state) {
+      const states = ['listening', 'mic-denied', 'unsupported', 'unclear'];
+      states.forEach(s => {
+        const el = document.getElementById('state-' + s);
+        const tab = document.getElementById('tab-' + s);
+        if (s === state) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+          tab.className = 'px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm';
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+          tab.className = 'px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm';
+        }
+      });
+    }
+
+    function simulateHeardSpeech() {
+      try {
+        localStorage.setItem('dawadost_draft_reminder', JSON.stringify({
+          name: 'Vitamin D3 60000 IU',
+          dose: '1 capsule after lunch',
+          time: '13:30'
+        }));
+      } catch (e) {}
+      window.location.href = '../add-reminder-review/AddReminderReview.html?mode=voice';
+    }
+  </script>
+
+
+</body></html>

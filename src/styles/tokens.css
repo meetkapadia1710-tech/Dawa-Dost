@@ -1,0 +1,40 @@
+:root {
+  --dd-color-primary: #0e5a55;
+  --dd-color-on-primary: #ffffff;
+  --dd-color-primary-container: #e2f1ef;
+  --dd-color-on-primary-container: #093e3a;
+
+  --dd-color-secondary: #1d4ed8;
+  --dd-color-on-secondary: #ffffff;
+  --dd-color-secondary-container: #e8effd;
+  --dd-color-on-secondary-container: #163a9e;
+
+  --dd-color-surface: #faf8f4;
+  --dd-color-on-surface: #18201f;
+  --dd-color-surface-container-lowest: #ffffff;
+  --dd-color-surface-container-low: #f3efe7;
+  --dd-color-surface-container: #ebe6dc;
+  --dd-color-surface-container-high: #e2ddd1;
+  --dd-color-on-surface-variant: #4a5452;
+  --dd-color-outline: #57615f;
+  --dd-color-outline-variant: #d7d1c5;
+
+  --dd-color-success: #146c43;
+  --dd-color-on-success: #ffffff;
+  --dd-color-success-container: #e3f3eb;
+  --dd-color-on-success-container: #0d4b2e;
+
+  --dd-color-warning: #9a5b00;
+  --dd-color-on-warning: #ffffff;
+  --dd-color-warning-container: #fdf2dc;
+  --dd-color-on-warning-container: #6b3f00;
+
+  --dd-color-destructive: #9f3a2c;
+  --dd-color-on-destructive: #ffffff;
+  --dd-color-destructive-container: #fbece9;
+  --dd-color-on-destructive-container: #6e2319;
+
+  --dd-color-scrim: #18201f;
+
+  --dd-shadow-whisper: 0 2px 8px rgba(24, 32, 31, 0.04);
+}

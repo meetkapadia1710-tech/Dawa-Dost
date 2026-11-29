@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review &amp; Edit Reminder — Dawa Dost</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E5A55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E2F1EF',
+        'on-primary-container': '#093E3A',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E8EFFD',
+        'on-secondary-container': '#163A9E',
+        'surface': '#FAF8F4',
+        'on-surface': '#18201F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE7',
+        'surface-container': '#EBE6DC',
+        'surface-container-high': '#E2DDD1',
+        'on-surface-variant': '#4A5452',
+        'outline': '#687270',
+        'outline-variant': '#D7D1C5',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F3EB',
+        'on-success-container': '#0D4B2E',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FDF2DC',
+        'on-warning-container': '#6B3F00',
+        'destructive': '#9F3A2C',
+        'on-destructive': '#FFFFFF',
+        'destructive-container': '#FBECE9',
+        'on-destructive-container': '#6E2319',
+        'scrim': '#18201F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col px-lg py-xl md:px-2xl max-w-xl mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Task Flow Header -->
+    <header class="flex items-center justify-between gap-md pb-xl">
+      <a href="../add-reminder-method/AddReminderMethod.html" class="inline-flex items-center gap-xs min-h-[44px] px-md py-sm rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back</span>
+      </a>
+
+      <div class="flex items-center gap-sm">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Step 3 of 3</span>
+        <div class="flex items-center gap-xs" aria-hidden="true">
+          <span class="w-3 h-2 rounded-full bg-primary"></span>
+          <span class="w-3 h-2 rounded-full bg-primary"></span>
+          <span class="w-6 h-2 rounded-full bg-primary"></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-xl">
+      <section class="flex flex-col gap-xs">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+            Review &amp; confirm
+          </h1>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">edit_note</span>
+            <span>User-provided</span>
+          </span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Check the details below. Every field comes only from what you entered.
+        </p>
+      </section>
+
+      <!-- Confirmation Summary Card -->
+      <section class="bg-primary-container/50 border border-primary/25 rounded-lg p-xl flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <p id="summary-sentence" class="font-title text-title-lg text-on-primary-container text-pretty" data-design-text-token="title-lg">
+            “I heard <span id="sum-name" class="underline decoration-primary/40">Vitamin D3 60000 IU</span>, <span id="sum-dose" class="underline decoration-primary/40">1 capsule after lunch</span>, at <span id="sum-time" class="tabular-nums underline decoration-primary/40">1:30 PM</span>. Is that correct?”
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <button type="button" onclick="readDetailsAloud()" class="inline-flex items-center gap-xs min-h-[44px] px-lg py-sm rounded-md bg-surface-container-lowest border border-primary/30 text-primary font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+            <span id="read-aloud-label" data-design-text-token="label-md">Read details aloud</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Editable Fields -->
+      <form id="review-form" class="flex flex-col gap-lg" novalidate>
+        <!-- Medicine Name -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Medicine name (required)</span>
+          <input id="field-name" type="text" placeholder="Enter exact medicine name" oninput="validateAndSync()" class="w-full min-h-[48px] px-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-lg focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/25">
+          <span id="err-name" role="alert" class="hidden items-center gap-xs font-body text-body-sm text-destructive" data-design-text-token="body-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+            <span>Please enter the medicine name from your instructions.</span>
+          </span>
+        </label>
+
+        <!-- Dose Text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Dose text (required)</span>
+          <input id="field-dose" type="text" placeholder="e.g., 1 tablet after breakfast" oninput="validateAndSync()" class="w-full min-h-[48px] px-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-lg focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/25">
+          <span id="err-dose" role="alert" class="hidden items-center gap-xs font-body text-body-sm text-destructive" data-design-text-token="body-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+            <span>Please enter the exact dose as written on your prescription or strip.</span>
+          </span>
+        </label>
+
+        <!-- Reminder Time -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs w-full">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Reminder time (required)</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-lg pointer-events-none" aria-hidden="true">schedule</span>
+            <input id="field-time" type="time" oninput="validateAndSync()" class="w-full min-h-[48px] pl-3xl pr-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-lg tabular-nums focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/25">
+          </div>
+          <span id="err-time" role="alert" class="hidden items-center gap-xs font-body text-body-sm text-destructive" data-design-text-token="body-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+            <span>Please choose a reminder time before confirming.</span>
+          </span>
+        </label>
+      </form>
+    </main>
+
+    <!-- Actions Footer -->
+    <footer class="flex flex-col sm:flex-row gap-md pt-xl pb-md">
+      <button type="button" onclick="focusFirstField()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="sm:flex-1 inline-flex items-center justify-center gap-xs min-h-[52px] px-xl py-md rounded-md bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+        <span data-design-text-token="label-lg">Edit details</span>
+      </button>
+
+      <button type="button" id="confirm-btn" onclick="confirmReminder()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="sm:flex-1 inline-flex items-center justify-center gap-xs min-h-[52px] px-xl py-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-95 disabled:opacity-45 disabled:pointer-events-none">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+        <span data-design-text-token="label-lg">Confirm reminder</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    function formatTime12(val) {
+      if (!val || !val.includes(':')) return '—';
+      const [hStr, mStr] = val.split(':');
+      let h = parseInt(hStr, 10);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${h}:${mStr} ${ampm}`;
+    }
+
+    function validateAndSync() {
+      const nameEl = document.getElementById('field-name');
+      const doseEl = document.getElementById('field-dose');
+      const timeEl = document.getElementById('field-time');
+
+      const name = nameEl.value.trim();
+      const dose = doseEl.value.trim();
+      const time = timeEl.value.trim();
+
+      document.getElementById('sum-name').textContent = name || '[medicine name]';
+      document.getElementById('sum-dose').textContent = dose || '[dose]';
+      document.getElementById('sum-time').textContent = time ? formatTime12(time) : '[time]';
+
+      const errName = document.getElementById('err-name');
+      const errDose = document.getElementById('err-dose');
+      const errTime = document.getElementById('err-time');
+
+      errName.classList.toggle('hidden', !!name);
+      errName.classList.toggle('flex', !name);
+      errDose.classList.toggle('hidden', !!dose);
+      errDose.classList.toggle('flex', !dose);
+      errTime.classList.toggle('hidden', !!time);
+      errTime.classList.toggle('flex', !time);
+
+      const valid = !!(name && dose && time);
+      document.getElementById('confirm-btn').disabled = !valid;
+
+      try {
+        localStorage.setItem('dawadost_draft_reminder', JSON.stringify({ name, dose, time }));
+      } catch (e) {}
+    }
+
+    function focusFirstField() {
+      const el = document.getElementById('field-name');
+      el.focus();
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function readDetailsAloud() {
+      const name = document.getElementById('field-name').value.trim() || 'your medicine';
+      const dose = document.getElementById('field-dose').value.trim() || 'your dose';
+      const time = formatTime12(document.getElementById('field-time').value.trim());
+      const text = `I heard ${name}, ${dose}, at ${time}. Is that correct?`;
+      const lbl = document.getElementById('read-aloud-label');
+      lbl.textContent = 'Reading aloud…';
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.onend = () => { lbl.textContent = 'Read details aloud'; };
+          window.speechSynthesis.speak(u);
+          setTimeout(() => { lbl.textContent = 'Read details aloud'; }, 3500);
+          return;
+        }
+      } catch (e) {}
+      setTimeout(() => { lbl.textContent = 'Read details aloud'; }, 2000);
+    }
+
+    function confirmReminder() {
+      const name = document.getElementById('field-name').value.trim();
+      const dose = document.getElementById('field-dose').value.trim();
+      const time = formatTime12(document.getElementById('field-time').value.trim());
+      if (!name || !dose || !time) return;
+      try {
+        localStorage.setItem('dawadost_saved_reminder', JSON.stringify({ name, dose, time }));
+      } catch (e) {}
+      window.location.href = '../reminder-saved/ReminderSaved.html';
+    }
+
+    // Initialize from URL mode or draft
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get('mode');
+      let draft = null;
+      try {
+        const raw = localStorage.getItem('dawadost_draft_reminder');
+        if (raw) draft = JSON.parse(raw);
+      } catch (e) {}
+
+      if (mode === 'type') {
+        // Never pre-fill medicine or dose automatically when typing fresh
+        document.getElementById('field-name').value = '';
+        document.getElementById('field-dose').value = '';
+        document.getElementById('field-time').value = '';
+      } else if (draft && (draft.name || draft.dose || draft.time)) {
+        document.getElementById('field-name').value = draft.name || '';
+        document.getElementById('field-dose').value = draft.dose || '';
+        document.getElementById('field-time').value = draft.time || '';
+      } else {
+        document.getElementById('field-name').value = 'Vitamin D3 60000 IU';
+        document.getElementById('field-dose').value = '1 capsule after lunch';
+        document.getElementById('field-time').value = '13:30';
+      }
+      validateAndSync();
+    })();
+  </script>
+
+
+</body></html>

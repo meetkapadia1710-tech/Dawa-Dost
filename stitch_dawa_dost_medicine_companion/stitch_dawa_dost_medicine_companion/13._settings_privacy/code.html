@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings &amp; Privacy — Dawa Dost</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E5A55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E2F1EF',
+        'on-primary-container': '#093E3A',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E8EFFD',
+        'on-secondary-container': '#163A9E',
+        'surface': '#FAF8F4',
+        'on-surface': '#18201F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE7',
+        'surface-container': '#EBE6DC',
+        'surface-container-high': '#E2DDD1',
+        'on-surface-variant': '#4A5452',
+        'outline': '#687270',
+        'outline-variant': '#D7D1C5',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F3EB',
+        'on-success-container': '#0D4B2E',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FDF2DC',
+        'on-warning-container': '#6B3F00',
+        'destructive': '#9F3A2C',
+        'on-destructive': '#FFFFFF',
+        'destructive-container': '#FBECE9',
+        'on-destructive-container': '#6E2319',
+        'scrim': '#18201F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Desktop Side Rail -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:min-h-[884px] bg-surface-container-lowest border-r border-outline-variant p-xl justify-between" data-stitch-vh="lg:min-h-[884px]===lg:min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <div class="flex items-center gap-md">
+          <div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">record_voice_over</span>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Dawa Dost</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-xs">
+          <a href="../today-dashboard/TodayDashboard.html" class="flex items-center gap-md min-h-[48px] px-lg py-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span>
+            <span data-design-text-token="label-lg">Today</span>
+          </a>
+          <a href="../reminders-list/RemindersList.html" class="flex items-center gap-md min-h-[48px] px-lg py-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-lg">Reminders</span>
+          </a>
+          <a href="../family-caregiver/FamilyCaregiver.html" class="flex items-center gap-md min-h-[48px] px-lg py-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Family</span>
+          </a>
+          <a href="../settings-privacy/SettingsPrivacy.html" aria-current="page" class="flex items-center gap-md min-h-[48px] px-lg py-sm rounded-md bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md rounded-md bg-surface-container-low border border-outline-variant">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Demo data only • Stored in this browser</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 pb-24 lg:pb-2xl">
+      <!-- Shared Header -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md lg:px-2xl">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm lg:hidden">
+            <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
+            </div>
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Dawa Dost</span>
+          </div>
+
+          <div class="hidden lg:flex items-center gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Helping:</span>
+          </div>
+
+          <div class="flex items-center gap-sm ml-auto lg:ml-0 lg:w-full lg:justify-between">
+            <a href="../caregiver-setup/CaregiverSetup.html" class="inline-flex items-center gap-xs min-h-10 px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">person</span>
+              <span id="header-member-name" data-design-text-token="label-md">Maa (Sunita)</span>
+            </a>
+
+            <button type="button" onclick="toggleLang()" aria-label="Switch language between English and Hindi" class="inline-flex items-center gap-xs min-h-10 px-md py-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">translate</span>
+              <span id="lang-label" data-design-text-token="label-md">EN / हिं</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="px-lg py-xl lg:px-2xl max-w-3xl mx-auto w-full flex flex-col gap-xl">
+
+        <section class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+            Settings &amp; privacy
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Manage language, spoken prompts, and demo data on this device.
+          </p>
+        </section>
+
+        <!-- Preferences Group -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-lg divide-y divide-outline-variant shadow-sm">
+          <!-- Language Preference -->
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Language preference</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">English or Hindi for voice prompts and labels</span>
+            </div>
+            <div class="inline-flex rounded-md border border-outline-variant bg-surface-container-low p-xs gap-xs">
+              <button type="button" id="pref-en" onclick="setPrefLang(&#39;en&#39;)" class="px-md py-xs rounded-sm bg-primary text-on-primary font-label text-label-md">English</button>
+              <button type="button" id="pref-hi" onclick="setPrefLang(&#39;hi&#39;)" class="px-md py-xs rounded-sm text-on-surface font-label text-label-md">हिन्दी</button>
+            </div>
+          </div>
+
+          <!-- Spoken Prompt Preference -->
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Spoken reminder prompts</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Read reminders aloud when they are due</span>
+            </div>
+            <button type="button" id="spoken-toggle" role="switch" aria-checked="true" onclick="toggleSpoken()" class="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full bg-primary p-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span id="spoken-knob" class="inline-block h-6 w-6 translate-x-6 rounded-full bg-on-primary transition-transform duration-state-change"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Demo Data Explanation -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl flex flex-col gap-md shadow-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">devices</span>
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">About demo data</h2>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            All reminders, family member names, and responses in this prototype are stored locally in your browser on this device. Nothing is uploaded to the cloud or shared with third parties.
+          </p>
+        </section>
+
+        <!-- Safety Note -->
+        <section class="bg-primary-container/50 border border-primary/25 rounded-lg p-xl flex items-start gap-md">
+          <span class="material-symbols-outlined text-[22px] text-primary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+          <p class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">
+            Dawa Dost is a reminder tool. Follow instructions from your healthcare professional.
+          </p>
+        </section>
+
+        <!-- Destructive Action Isolated at Bottom -->
+        <section class="pt-md border-t border-outline-variant flex flex-col gap-md">
+          <button type="button" onclick="document.getElementById(&#39;clear-dialog&#39;).showModal()" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center gap-sm w-full sm:w-auto self-start min-h-[48px] px-xl py-md rounded-md bg-destructive-container text-on-destructive-container border border-destructive/20 font-label text-label-lg hover:bg-destructive hover:text-on-destructive transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_sweep</span>
+            <span data-design-text-token="label-lg">Clear demo data from this device</span>
+          </button>
+
+          <p id="cleared-toast" role="status" class="hidden items-center gap-xs font-body text-body-sm text-success">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            <span>Demo data cleared from this browser.</span>
+          </p>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Clear Demo Data Confirmation Dialog -->
+    <dialog id="clear-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="clear-dialog-title" aria-describedby="clear-dialog-body" class="rounded-lg p-0 bg-surface-container-lowest border border-outline-variant shadow-lg max-w-sm w-[90%] backdrop:bg-scrim/40">
+      <div class="p-xl flex flex-col gap-lg">
+        <header class="flex items-start gap-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-destructive-container text-on-destructive-container shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_sweep</span>
+          </span>
+          <h2 id="clear-dialog-title" class="font-title text-title-lg text-on-surface pt-xs" data-design-text-token="title-lg">Clear demo data?</h2>
+        </header>
+        <p id="clear-dialog-body" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          This will reset your family member name, custom reminders, and demo responses stored in this browser.
+        </p>
+        <footer class="flex items-center justify-end gap-sm">
+          <button type="button" onclick="document.getElementById(&#39;clear-dialog&#39;).close()" class="min-h-[44px] px-lg py-sm rounded-md bg-surface-container-low text-on-surface font-label text-label-md">Cancel</button>
+          <button type="button" onclick="clearDemoData()" class="min-h-[44px] px-lg py-sm rounded-md bg-destructive text-on-destructive font-label text-label-md">Clear data</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Bottom navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-sm py-xs">
+      <div class="grid grid-cols-4 gap-xs max-w-md mx-auto">
+        <a href="../today-dashboard/TodayDashboard.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span>
+          <span data-design-text-token="label-sm">Today</span>
+        </a>
+        <a href="../reminders-list/RemindersList.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+          <span data-design-text-token="label-sm">Reminders</span>
+        </a>
+        <a href="../family-caregiver/FamilyCaregiver.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+          <span data-design-text-token="label-sm">Family</span>
+        </a>
+        <a href="../settings-privacy/SettingsPrivacy.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-primary bg-primary-container/60 font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    function setPrefLang(lang) {
+      try { localStorage.setItem('dawadost_lang', lang); } catch (e) {}
+      document.getElementById('lang-label').textContent = lang === 'hi' ? 'हिं / EN' : 'EN / हिं';
+      const enBtn = document.getElementById('pref-en');
+      const hiBtn = document.getElementById('pref-hi');
+      if (lang === 'en') {
+        enBtn.className = 'px-md py-xs rounded-sm bg-primary text-on-primary font-label text-label-md';
+        hiBtn.className = 'px-md py-xs rounded-sm text-on-surface font-label text-label-md';
+      } else {
+        hiBtn.className = 'px-md py-xs rounded-sm bg-primary text-on-primary font-label text-label-md';
+        enBtn.className = 'px-md py-xs rounded-sm text-on-surface font-label text-label-md';
+      }
+    }
+
+    function toggleLang() {
+      let cur = 'en';
+      try { cur = localStorage.getItem('dawadost_lang') || 'en'; } catch (e) {}
+      setPrefLang(cur === 'en' ? 'hi' : 'en');
+    }
+
+    function toggleSpoken() {
+      const btn = document.getElementById('spoken-toggle');
+      const knob = document.getElementById('spoken-knob');
+      const checked = btn.getAttribute('aria-checked') === 'true';
+      const next = !checked;
+      btn.setAttribute('aria-checked', String(next));
+      if (next) {
+        btn.classList.replace('bg-outline-variant', 'bg-primary');
+        knob.classList.replace('translate-x-0', 'translate-x-6');
+      } else {
+        btn.classList.replace('bg-primary', 'bg-outline-variant');
+        knob.classList.replace('translate-x-6', 'translate-x-0');
+      }
+    }
+
+    function clearDemoData() {
+      try {
+        localStorage.removeItem('dawadost_member');
+        localStorage.removeItem('dawadost_lang');
+        localStorage.removeItem('dawadost_demo_status');
+        localStorage.removeItem('dawadost_demo_snooze_time');
+        localStorage.removeItem('dawadost_draft_reminder');
+        localStorage.removeItem('dawadost_saved_reminder');
+      } catch (e) {}
+      document.getElementById('clear-dialog').close();
+      document.getElementById('header-member-name').textContent = 'Maa (Sunita)';
+      setPrefLang('en');
+      const toast = document.getElementById('cleared-toast');
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+    }
+
+    try {
+      const member = localStorage.getItem('dawadost_member') || 'Maa (Sunita)';
+      document.getElementById('header-member-name').textContent = member;
+      const lang = localStorage.getItem('dawadost_lang') || 'en';
+      setPrefLang(lang);
+    } catch (e) {}
+  </script>
+
+
+</body></html>

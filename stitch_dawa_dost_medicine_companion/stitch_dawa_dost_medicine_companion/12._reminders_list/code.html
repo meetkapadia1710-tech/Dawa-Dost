@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reminders List — Dawa Dost</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E5A55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E2F1EF',
+        'on-primary-container': '#093E3A',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E8EFFD',
+        'on-secondary-container': '#163A9E',
+        'surface': '#FAF8F4',
+        'on-surface': '#18201F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE7',
+        'surface-container': '#EBE6DC',
+        'surface-container-high': '#E2DDD1',
+        'on-surface-variant': '#4A5452',
+        'outline': '#687270',
+        'outline-variant': '#D7D1C5',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F3EB',
+        'on-success-container': '#0D4B2E',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FDF2DC',
+        'on-warning-container': '#6B3F00',
+        'destructive': '#9F3A2C',
+        'on-destructive': '#FFFFFF',
+        'destructive-container': '#FBECE9',
+        'on-destructive-container': '#6E2319',
+        'scrim': '#18201F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Desktop Side Rail -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:min-h-[884px] bg-surface-container-lowest border-r border-outline-variant p-xl justify-between" data-stitch-vh="lg:min-h-[884px]===lg:min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <div class="flex items-center gap-md">
+          <div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">record_voice_over</span>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Dawa Dost</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-xs">
+          <a href="../today-dashboard/TodayDashboard.html" class="flex items-center gap-md min-h-[48px] px-lg py-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span>
+            <span data-design-text-token="label-lg">Today</span>
+          </a>
+          <a href="../reminders-list/RemindersList.html" aria-current="page" class="flex items-center gap-md min-h-[48px] px-lg py-sm rounded-md bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-lg">Reminders</span>
+          </a>
+          <a href="../family-caregiver/FamilyCaregiver.html" class="flex items-center gap-md min-h-[48px] px-lg py-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Family</span>
+          </a>
+          <a href="../settings-privacy/SettingsPrivacy.html" class="flex items-center gap-md min-h-[48px] px-lg py-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md rounded-md bg-surface-container-low border border-outline-variant">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Demo data only • Stored in this browser</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 pb-24 lg:pb-2xl">
+      <!-- Shared Header -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md lg:px-2xl">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm lg:hidden">
+            <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
+            </div>
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Dawa Dost</span>
+          </div>
+
+          <div class="hidden lg:flex items-center gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Helping:</span>
+          </div>
+
+          <div class="flex items-center gap-sm ml-auto lg:ml-0 lg:w-full lg:justify-between">
+            <a href="../caregiver-setup/CaregiverSetup.html" class="inline-flex items-center gap-xs min-h-10 px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">person</span>
+              <span id="header-member-name" data-design-text-token="label-md">Maa (Sunita)</span>
+            </a>
+
+            <button type="button" onclick="toggleLang()" aria-label="Switch language between English and Hindi" class="inline-flex items-center gap-xs min-h-10 px-md py-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">translate</span>
+              <span id="lang-label" data-design-text-token="label-md">EN / हिं</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="px-lg py-xl lg:px-2xl max-w-3xl mx-auto w-full flex flex-col gap-xl">
+
+        <section class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Reminders
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Edit, pause, or remove scheduled reminders.
+            </p>
+          </div>
+          <a href="../add-reminder-method/AddReminderMethod.html" class="inline-flex items-center gap-xs min-h-[44px] px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Add reminder</span>
+          </a>
+        </section>
+
+        <!-- Active Reminders List -->
+        <section id="reminders-container" class="flex flex-col gap-md">
+          <!-- Card 1 -->
+          <article id="rem-1" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col gap-md shadow-sm">
+            <header class="flex items-start justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Metformin 500 mg</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">1 tablet after breakfast • 8:00 AM daily</p>
+              </div>
+              <span class="pause-badge inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Active</span>
+            </header>
+            <footer class="flex flex-wrap items-center gap-sm pt-sm border-t border-outline-variant/60">
+              <a href="../add-reminder-review/AddReminderReview.html?mode=edit" class="inline-flex items-center gap-xs min-h-[40px] px-md py-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                <span data-design-text-token="label-md">Edit</span>
+              </a>
+              <button type="button" onclick="togglePause(&#39;rem-1&#39;, this)" class="inline-flex items-center gap-xs min-h-[40px] px-md py-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pause</span>
+                <span data-design-text-token="label-md">Pause</span>
+              </button>
+              <button type="button" onclick="askRemove(&#39;rem-1&#39;, &#39;Metformin 500 mg&#39;)" class="inline-flex items-center gap-xs min-h-[40px] px-md py-xs rounded-md bg-destructive-container text-on-destructive-container font-label text-label-md hover:bg-destructive hover:text-on-destructive">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_outline</span>
+                <span data-design-text-token="label-md">Remove</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 2 -->
+          <article id="rem-2" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col gap-md shadow-sm">
+            <header class="flex items-start justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Amlodipine 5 mg</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">1 tablet with water after lunch • 1:30 PM daily</p>
+              </div>
+              <span class="pause-badge inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Active</span>
+            </header>
+            <footer class="flex flex-wrap items-center gap-sm pt-sm border-t border-outline-variant/60">
+              <a href="../add-reminder-review/AddReminderReview.html?mode=edit" class="inline-flex items-center gap-xs min-h-[40px] px-md py-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                <span data-design-text-token="label-md">Edit</span>
+              </a>
+              <button type="button" onclick="togglePause(&#39;rem-2&#39;, this)" class="inline-flex items-center gap-xs min-h-[40px] px-md py-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pause</span>
+                <span data-design-text-token="label-md">Pause</span>
+              </button>
+              <button type="button" onclick="askRemove(&#39;rem-2&#39;, &#39;Amlodipine 5 mg&#39;)" class="inline-flex items-center gap-xs min-h-[40px] px-md py-xs rounded-md bg-destructive-container text-on-destructive-container font-label text-label-md hover:bg-destructive hover:text-on-destructive">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_outline</span>
+                <span data-design-text-token="label-md">Remove</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 3 -->
+          <article id="rem-3" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col gap-md shadow-sm">
+            <header class="flex items-start justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Atorvastatin 10 mg</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">1 tablet before sleep • 9:00 PM daily</p>
+              </div>
+              <span class="pause-badge inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Active</span>
+            </header>
+            <footer class="flex flex-wrap items-center gap-sm pt-sm border-t border-outline-variant/60">
+              <a href="../add-reminder-review/AddReminderReview.html?mode=edit" class="inline-flex items-center gap-xs min-h-[40px] px-md py-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                <span data-design-text-token="label-md">Edit</span>
+              </a>
+              <button type="button" onclick="togglePause(&#39;rem-3&#39;, this)" class="inline-flex items-center gap-xs min-h-[40px] px-md py-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pause</span>
+                <span data-design-text-token="label-md">Pause</span>
+              </button>
+              <button type="button" onclick="askRemove(&#39;rem-3&#39;, &#39;Atorvastatin 10 mg&#39;)" class="inline-flex items-center gap-xs min-h-[40px] px-md py-xs rounded-md bg-destructive-container text-on-destructive-container font-label text-label-md hover:bg-destructive hover:text-on-destructive">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_outline</span>
+                <span data-design-text-token="label-md">Remove</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Empty State (shown when all removed or toggled) -->
+        <section id="empty-state" class="hidden flex-col items-center text-center gap-lg bg-surface-container-lowest border border-outline-variant rounded-lg p-2xl shadow-sm">
+          <div class="w-16 h-16 rounded-full bg-surface-container-low text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[32px]" aria-hidden="true">notifications_none</span>
+          </div>
+          <div class="flex flex-col gap-xs max-w-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">No reminders yet</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Add your first medicine reminder by speaking or typing the details from your prescription.
+            </p>
+          </div>
+          <a href="../add-reminder-method/AddReminderMethod.html" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-sm rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+            <span data-design-text-token="label-lg">Add reminder</span>
+          </a>
+        </section>
+
+        <!-- Demo State Toggle for Empty State -->
+        <div class="flex items-center justify-center pt-sm">
+          <button type="button" id="empty-toggle-btn" onclick="toggleEmptyPreview()" class="font-label text-label-sm text-outline underline hover:text-primary">
+            Preview empty state
+          </button>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Confirmation Dialog -->
+    <dialog id="remove-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="remove-dialog-title" aria-describedby="remove-dialog-body" class="rounded-lg p-0 bg-surface-container-lowest border border-outline-variant shadow-lg max-w-sm w-[90%] backdrop:bg-scrim/40">
+      <div class="p-xl flex flex-col gap-lg">
+        <header class="flex items-start gap-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-destructive-container text-on-destructive-container shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_outline</span>
+          </span>
+          <h2 id="remove-dialog-title" class="font-title text-title-lg text-on-surface pt-xs" data-design-text-token="title-lg">Remove this reminder?</h2>
+        </header>
+        <p id="remove-dialog-body" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          This will remove <strong id="remove-med-name" class="text-on-surface">this reminder</strong> from this device.
+        </p>
+        <footer class="flex items-center justify-end gap-sm">
+          <button type="button" onclick="closeRemoveDialog()" class="min-h-[44px] px-lg py-sm rounded-md bg-surface-container-low text-on-surface font-label text-label-md">Keep reminder</button>
+          <button type="button" onclick="confirmRemove()" class="min-h-[44px] px-lg py-sm rounded-md bg-destructive text-on-destructive font-label text-label-md">Remove</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Bottom navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-sm py-xs">
+      <div class="grid grid-cols-4 gap-xs max-w-md mx-auto">
+        <a href="../today-dashboard/TodayDashboard.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span>
+          <span data-design-text-token="label-sm">Today</span>
+        </a>
+        <a href="../reminders-list/RemindersList.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-primary bg-primary-container/60 font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications</span>
+          <span data-design-text-token="label-sm">Reminders</span>
+        </a>
+        <a href="../family-caregiver/FamilyCaregiver.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+          <span data-design-text-token="label-sm">Family</span>
+        </a>
+        <a href="../settings-privacy/SettingsPrivacy.html" class="flex flex-col items-center justify-center min-h-[56px] rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    let pendingRemoveId = null;
+    let showingEmpty = false;
+
+    function toggleLang() {
+      try {
+        const cur = localStorage.getItem('dawadost_lang') || 'en';
+        const next = cur === 'en' ? 'hi' : 'en';
+        localStorage.setItem('dawadost_lang', next);
+        document.getElementById('lang-label').textContent = next === 'hi' ? 'हिं / EN' : 'EN / हिं';
+      } catch (e) {}
+    }
+
+    function togglePause(cardId, btn) {
+      const card = document.getElementById(cardId);
+      const badge = card.querySelector('.pause-badge');
+      const isPaused = badge.textContent.trim() === 'Paused';
+      if (isPaused) {
+        badge.textContent = 'Active';
+        badge.className = 'pause-badge inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm';
+        btn.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">pause</span><span data-design-text-token="label-md">Pause</span>';
+      } else {
+        badge.textContent = 'Paused';
+        badge.className = 'pause-badge inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm';
+        btn.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span><span data-design-text-token="label-md">Resume</span>';
+      }
+    }
+
+    function askRemove(cardId, medName) {
+      pendingRemoveId = cardId;
+      document.getElementById('remove-med-name').textContent = medName;
+      document.getElementById('remove-dialog').showModal();
+    }
+
+    function closeRemoveDialog() {
+      pendingRemoveId = null;
+      document.getElementById('remove-dialog').close();
+    }
+
+    function confirmRemove() {
+      if (pendingRemoveId) {
+        const el = document.getElementById(pendingRemoveId);
+        if (el) el.remove();
+      }
+      closeRemoveDialog();
+      const remaining = document.querySelectorAll('#reminders-container article').length;
+      if (remaining === 0) {
+        document.getElementById('reminders-container').classList.add('hidden');
+        document.getElementById('empty-state').classList.remove('hidden');
+        document.getElementById('empty-state').classList.add('flex');
+      }
+    }
+
+    function toggleEmptyPreview() {
+      showingEmpty = !showingEmpty;
+      const list = document.getElementById('reminders-container');
+      const empty = document.getElementById('empty-state');
+      const btn = document.getElementById('empty-toggle-btn');
+      if (showingEmpty) {
+        list.classList.add('hidden');
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+        btn.textContent = 'Show sample reminders';
+      } else {
+        list.classList.remove('hidden');
+        empty.classList.add('hidden');
+        empty.classList.remove('flex');
+        btn.textContent = 'Preview empty state';
+      }
+    }
+
+    try {
+      const member = localStorage.getItem('dawadost_member') || 'Maa (Sunita)';
+      document.getElementById('header-member-name').textContent = member;
+      const lang = localStorage.getItem('dawadost_lang') || 'en';
+      document.getElementById('lang-label').textContent = lang === 'hi' ? 'हिं / EN' : 'EN / हिं';
+    } catch (e) {}
+  </script>
+
+
+</body></html>
