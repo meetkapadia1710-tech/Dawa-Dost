@@ -244,21 +244,21 @@ export function FamilyCaregiverPage() {
   return (
     <AppLayout mode="app">
       {/* Page Title & Same-Device Badge */}
-      <section className="flex flex-col gap-sm">
-        <div className="flex flex-wrap items-center justify-between gap-sm">
-          <h1 className="font-headline text-headline-lg text-on-surface">
+      <section className="flex flex-col gap-sm min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-sm min-w-0">
+          <h1 className="font-headline text-headline-lg text-on-surface min-w-0 [overflow-wrap:anywhere]">
             {t.family.heading}
           </h1>
-          <div className="flex flex-wrap items-center gap-xs">
+          <div className="flex flex-wrap items-center gap-xs max-w-full">
             <HideDetailsControl />
-            <span className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
-              <Icon name="devices" className="w-3.5 h-3.5" />
-              <span>{t.family.demoDeviceBadge}</span>
+            <span className="inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+              <Icon name="devices" className="w-3.5 h-3.5 shrink-0" />
+              <span className="min-w-0 [overflow-wrap:anywhere]">{t.family.demoDeviceBadge}</span>
             </span>
           </div>
         </div>
 
-        <p className="font-body text-body-md text-on-surface-variant">
+        <p className="font-body text-body-md text-on-surface-variant max-w-prose [overflow-wrap:anywhere]">
           {hasProfile
             ? t.family.subtitleWithMember(displayMemberName)
             : t.family.subtitleNoMember}
@@ -416,29 +416,29 @@ export function FamilyCaregiverPage() {
         <>
           <section
             aria-label={t.family.summaryAria}
-            className="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md shadow-whisper"
+            className="bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-lg flex flex-col md:flex-row md:items-center justify-between gap-md min-w-0 shadow-whisper"
           >
-            <div className="flex items-start gap-md min-w-0">
+            <div className="flex items-start gap-sm sm:gap-md min-w-0 flex-1">
               <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-container text-on-primary-container shrink-0">
                 <Icon name="group" className="w-5 h-5" />
               </span>
-              <div className="flex flex-col gap-xs min-w-0">
+              <div className="flex flex-col gap-xs min-w-0 flex-1">
                 <h2 className="font-title text-title-md text-on-surface [overflow-wrap:anywhere]">
                   {t.family.recordedActivityHeading(displayMemberName)}
                 </h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
+                <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
                   {summaryText}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-sm shrink-0">
+            <div className="flex flex-wrap items-center gap-sm max-w-full md:shrink-0">
               <ButtonLink
                 to={ROUTES.today}
                 variant="secondary"
                 size="sm"
                 leadingIcon="today"
-                className="min-h-[44px] px-lg shrink-0"
+                className="w-full sm:w-auto min-h-[44px] px-lg"
               >
                 {t.family.openToday}
               </ButtonLink>
@@ -456,7 +456,7 @@ export function FamilyCaregiverPage() {
                         : t.common.demoResetEmptyMessage,
                     );
                   }}
-                  className="min-h-[44px] px-md shrink-0"
+                  className="w-full sm:w-auto min-h-[44px] px-md"
                 >
                   {t.common.resetDemo}
                 </Button>
@@ -466,21 +466,25 @@ export function FamilyCaregiverPage() {
 
           <section
             aria-labelledby="family-reminders-heading"
-            className="flex flex-col gap-md"
+            className="flex flex-col gap-md min-w-0"
           >
-            <div className="flex flex-wrap items-center justify-between gap-xs">
+            <div className="flex flex-wrap items-center justify-between gap-xs min-w-0">
               <h2
                 id="family-reminders-heading"
-                className="font-label text-label-md text-on-surface-variant uppercase tracking-wider"
+                className="font-label text-label-md text-on-surface-variant uppercase tracking-wider [overflow-wrap:anywhere]"
               >
                 {t.family.listHeading}
               </h2>
-              <span className="font-body text-body-sm text-outline">
+              <span className="font-body text-body-sm text-outline [overflow-wrap:anywhere]">
                 {t.family.localRecordNote}
               </span>
             </div>
 
-            <ul className="grid grid-cols-1 xl:grid-cols-2 gap-md">
+            <ul
+              className={`grid gap-md ${
+                sortedTodayItems.length > 1 ? 'grid-cols-1 xl:grid-cols-2' : 'grid-cols-1'
+              }`}
+            >
               {sortedTodayItems.map(
                 ({
                   occurrence,

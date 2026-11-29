@@ -134,7 +134,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-lg bg-scrim/45"
+      className="fixed inset-0 z-50 flex items-center justify-center p-[max(0.75rem,env(safe-area-inset-top))] pr-[max(0.75rem,env(safe-area-inset-right))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] sm:p-lg bg-scrim/45"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onCancel();
@@ -148,7 +148,7 @@ export function ConfirmDialog({
         aria-labelledby={titleId}
         aria-describedby={bodyId}
         tabIndex={-1}
-        className="w-full max-w-md max-h-[calc(100vh-2rem)] overflow-y-auto rounded-xl bg-surface-container-lowest border border-outline-variant p-lg sm:p-xl shadow-lg flex flex-col gap-lg focus:outline-none"
+        className="w-full max-w-md max-h-[calc(100dvh-1.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] sm:max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-xl bg-surface-container-lowest border border-outline-variant p-lg sm:p-xl shadow-lg flex flex-col gap-md sm:gap-lg focus:outline-none"
       >
         <header className="flex items-start gap-md min-w-0">
           <span
@@ -182,7 +182,7 @@ export function ConfirmDialog({
           </div>
         ) : null}
 
-        <footer className="flex flex-col-reverse sm:flex-row sm:justify-end gap-sm">
+        <footer className="flex flex-col-reverse sm:flex-row sm:flex-wrap sm:justify-end gap-sm shrink-0">
           <Button
             ref={cancelBtnRef}
             type="button"

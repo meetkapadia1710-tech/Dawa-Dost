@@ -242,14 +242,14 @@ export function VoiceResponsePanel({
     return (
       <section
         aria-label={t.reminderDue.voiceResponseAria}
-        className="w-full rounded-lg border border-outline-variant bg-surface-container-low/80 p-md text-left flex items-start gap-sm"
+        className="w-full min-w-0 rounded-lg border border-outline-variant bg-surface-container-low/80 p-md text-left flex items-start gap-sm"
       >
         <Icon name="micOff" className="w-5 h-5 text-outline shrink-0 mt-0.5" />
-        <div className="flex flex-col gap-0.5 min-w-0">
-          <p className="font-title text-title-sm text-on-surface">
+        <div className="flex flex-col gap-0.5 min-w-0 flex-1">
+          <p className="font-title text-title-sm text-on-surface [overflow-wrap:anywhere]">
             {t.reminderDue.voiceUnsupportedTitle}
           </p>
-          <p className="font-body text-body-sm text-on-surface-variant">
+          <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
             {t.reminderDue.voiceUnsupportedBody}
           </p>
         </div>
@@ -285,14 +285,14 @@ export function VoiceResponsePanel({
   return (
     <section
       aria-label={t.reminderDue.voiceResponseAria}
-      className="w-full rounded-lg border border-outline-variant bg-surface-container-low/80 p-lg flex flex-col gap-md text-left"
+      className="w-full min-w-0 rounded-lg border border-outline-variant bg-surface-container-low/80 p-md sm:p-lg flex flex-col gap-md text-left"
     >
       <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
         {politeAnnouncement}
       </p>
 
       {voiceState.status === 'ready' && (
-        <div className="flex flex-col gap-sm items-center text-center">
+        <div className="flex flex-col gap-sm items-center text-center min-w-0">
           <Button
             type="button"
             variant="secondary"
@@ -303,13 +303,13 @@ export function VoiceResponsePanel({
           >
             {t.reminderDue.sayResponseBtn}
           </Button>
-          <p className="font-body text-body-sm text-on-surface-variant">
+          <p className="font-body text-body-sm text-on-surface-variant max-w-full [overflow-wrap:anywhere]">
             {t.reminderDue.voiceCommandsHint(speechLocale)}
           </p>
           {!isOnline ? (
             <p
               role="status"
-              className="font-body text-body-sm text-secondary font-medium"
+              className="font-body text-body-sm text-secondary font-medium max-w-full [overflow-wrap:anywhere]"
             >
               {t.pwa.dueVoiceOfflineNotice}
             </p>
@@ -318,20 +318,20 @@ export function VoiceResponsePanel({
       )}
 
       {voiceState.status === 'listening' && (
-        <div className="flex flex-col gap-md items-center text-center">
-          <div className="inline-flex items-center gap-sm px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-primary motion-safe:animate-pulse" />
-            <span>{t.reminderDue.voiceListeningHeading}</span>
+        <div className="flex flex-col gap-md items-center text-center min-w-0">
+          <div className="inline-flex flex-wrap items-center justify-center gap-sm max-w-full px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
+            <span className="inline-block w-2.5 h-2.5 rounded-full bg-primary shrink-0 motion-safe:animate-pulse" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">{t.reminderDue.voiceListeningHeading}</span>
           </div>
 
-          <p className="font-body text-body-sm text-on-surface-variant">
+          <p className="font-body text-body-sm text-on-surface-variant max-w-full [overflow-wrap:anywhere]">
             {t.reminderDue.voiceListeningHint}
           </p>
 
           {voiceState.interimTranscript && (
             <p
               aria-live="off"
-              className="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-md py-sm font-body text-body-md text-on-surface break-words"
+              className="w-full min-w-0 rounded-md bg-surface-container-lowest border border-outline-variant px-md py-sm font-body text-body-md text-on-surface [overflow-wrap:anywhere]"
             >
               {t.reminderDue.voiceInterimPrefix} {voiceState.interimTranscript}
             </p>
@@ -343,6 +343,7 @@ export function VoiceResponsePanel({
             size="md"
             leadingIcon="close"
             onClick={cancelListening}
+            className="w-full sm:w-auto"
           >
             {t.reminderDue.voiceCancelBtn}
           </Button>
@@ -350,7 +351,7 @@ export function VoiceResponsePanel({
       )}
 
       {voiceState.status === 'confirm' && (
-        <div className="flex flex-col gap-md">
+        <div className="flex flex-col gap-md min-w-0">
           <div className="rounded-md bg-surface-container-lowest border border-primary/30 px-md py-sm flex flex-col gap-xs min-w-0">
             <span className="font-label text-label-sm text-primary [overflow-wrap:anywhere]">
               {t.reminderDue.voiceHeardLabel(voiceState.transcript)}
@@ -375,7 +376,7 @@ export function VoiceResponsePanel({
             ) : null}
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-sm">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-sm">
             <Button
               type="button"
               variant="primary"
@@ -384,7 +385,7 @@ export function VoiceResponsePanel({
                 voiceState.command === 'taken' ? 'checkCircle' : 'snooze'
               }
               onClick={() => handleConfirmCommand(voiceState.command)}
-              className="flex-1"
+              className="w-full sm:w-auto sm:flex-1"
             >
               {voiceState.command === 'taken'
                 ? t.reminderDue.voiceConfirmTakenBtn
@@ -397,6 +398,7 @@ export function VoiceResponsePanel({
               size="md"
               leadingIcon="refresh"
               onClick={startListening}
+              className="w-full sm:w-auto"
             >
               {t.reminderDue.voiceTryAgainBtn}
             </Button>
@@ -406,6 +408,7 @@ export function VoiceResponsePanel({
               variant="secondary"
               size="md"
               onClick={cancelListening}
+              className="w-full sm:w-auto"
             >
               {t.reminderDue.voiceCancelBtn}
             </Button>
@@ -414,19 +417,19 @@ export function VoiceResponsePanel({
       )}
 
       {voiceState.status === 'unrecognized' && (
-        <div className="flex flex-col gap-md">
+        <div className="flex flex-col gap-md min-w-0">
           <div className="rounded-md bg-warning-container/60 border border-outline-variant px-md py-sm flex flex-col gap-xs min-w-0">
             <p className="font-label text-label-md text-on-warning-container [overflow-wrap:anywhere]">
               {t.reminderDue.voiceHeardLabel(voiceState.transcript)}
             </p>
-            <p className="font-title text-title-sm text-on-surface">
+            <p className="font-title text-title-sm text-on-surface [overflow-wrap:anywhere]">
               {t.reminderDue.voiceUnclearHeading}
             </p>
-            <p className="font-body text-body-sm text-on-surface-variant">
+            <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
               {t.reminderDue.voiceUnclearBody}
             </p>
             {voiceState.confidence !== null ? (
-              <p className="font-label text-label-sm text-on-warning-container">
+              <p className="font-label text-label-sm text-on-warning-container [overflow-wrap:anywhere]">
                 {t.addVoice.confidenceReportedLabel(
                   Math.round(voiceState.confidence * 100),
                 )}
@@ -434,13 +437,14 @@ export function VoiceResponsePanel({
             ) : null}
           </div>
 
-          <div className="flex flex-wrap gap-sm">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-sm">
             <Button
               type="button"
               variant="secondary"
               size="md"
               leadingIcon="mic"
               onClick={startListening}
+              className="w-full sm:w-auto"
             >
               {t.reminderDue.voiceTryAgainBtn}
             </Button>
@@ -450,6 +454,7 @@ export function VoiceResponsePanel({
               size="md"
               leadingIcon="translate"
               onClick={toggleLanguage}
+              className="w-full sm:w-auto"
             >
               {t.addVoice.switchToOtherLangBtn(isHindi)}
             </Button>
@@ -458,6 +463,7 @@ export function VoiceResponsePanel({
               variant="secondary"
               size="md"
               onClick={cancelListening}
+              className="w-full sm:w-auto"
             >
               {t.reminderDue.voiceCancelBtn}
             </Button>
@@ -466,7 +472,7 @@ export function VoiceResponsePanel({
       )}
 
       {voiceState.status === 'error' && (
-        <div className="flex flex-col gap-md">
+        <div className="flex flex-col gap-md min-w-0">
           {(() => {
             const info = classifySpeechError(voiceState.errorCode, language);
             const messageText =
@@ -474,24 +480,25 @@ export function VoiceResponsePanel({
                 ? t.reminderDue.voiceMicDeniedMessage
                 : `${info.message} ${t.reminderDue.voiceUseButtonsInstead}`;
             return (
-              <div className="rounded-md bg-warning-container/60 border border-outline-variant px-md py-sm flex flex-col gap-xs">
-                <p className="font-title text-title-sm text-on-surface">
+              <div className="rounded-md bg-warning-container/60 border border-outline-variant px-md py-sm flex flex-col gap-xs min-w-0">
+                <p className="font-title text-title-sm text-on-surface [overflow-wrap:anywhere]">
                   {info.title}
                 </p>
-                <p className="font-body text-body-sm text-on-surface-variant">
+                <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
                   {messageText}
                 </p>
               </div>
             );
           })()}
 
-          <div className="flex flex-wrap gap-sm">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-sm">
             <Button
               type="button"
               variant="secondary"
               size="md"
               leadingIcon="mic"
               onClick={startListening}
+              className="w-full sm:w-auto"
             >
               {t.reminderDue.voiceTryAgainBtn}
             </Button>
@@ -503,6 +510,7 @@ export function VoiceResponsePanel({
                 size="md"
                 leadingIcon="translate"
                 onClick={toggleLanguage}
+                className="w-full sm:w-auto"
               >
                 {t.addVoice.switchToOtherLangBtn(isHindi)}
               </Button>
@@ -512,6 +520,7 @@ export function VoiceResponsePanel({
               variant="secondary"
               size="md"
               onClick={cancelListening}
+              className="w-full sm:w-auto"
             >
               {t.reminderDue.voiceCancelBtn}
             </Button>

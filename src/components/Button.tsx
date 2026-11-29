@@ -33,7 +33,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center gap-sm font-label transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-45 disabled:pointer-events-none';
+  'inline-flex items-center justify-center gap-sm max-w-full text-center whitespace-normal leading-snug font-label transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-45 disabled:pointer-events-none';
 
 function getButtonClasses(
   variant: ButtonVariant,
@@ -92,9 +92,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={getButtonClasses(variant, size, fullWidth, pill, className)}
         {...props}
       >
-        {leadingIcon ? <Icon name={leadingIcon} className="w-5 h-5" /> : null}
-        <span>{children}</span>
-        {trailingIcon ? <Icon name={trailingIcon} className="w-5 h-5" /> : null}
+        {leadingIcon ? <Icon name={leadingIcon} className="w-5 h-5 shrink-0" /> : null}
+        <span className="min-w-0 [overflow-wrap:anywhere]">{children}</span>
+        {trailingIcon ? <Icon name={trailingIcon} className="w-5 h-5 shrink-0" /> : null}
       </button>
     );
   },
@@ -117,9 +117,9 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   return (
     <Link className={getButtonClasses(variant, size, fullWidth, pill, className)} {...props}>
-      {leadingIcon ? <Icon name={leadingIcon} className="w-5 h-5" /> : null}
-      <span>{children}</span>
-      {trailingIcon ? <Icon name={trailingIcon} className="w-5 h-5" /> : null}
+      {leadingIcon ? <Icon name={leadingIcon} className="w-5 h-5 shrink-0" /> : null}
+      <span className="min-w-0 [overflow-wrap:anywhere]">{children}</span>
+      {trailingIcon ? <Icon name={trailingIcon} className="w-5 h-5 shrink-0" /> : null}
     </Link>
   );
 }

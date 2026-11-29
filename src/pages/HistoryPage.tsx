@@ -140,24 +140,24 @@ export function HistoryPage() {
 
   return (
     <AppLayout mode="app">
-      <div className="flex flex-col gap-sm">
+      <div className="flex flex-col gap-sm min-w-0">
         <div>
           <Link
             to={ROUTES.reminders}
-            className="inline-flex items-center gap-xs min-h-[44px] pr-md rounded-md font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            className="inline-flex items-center gap-xs min-h-[44px] max-w-full pr-md rounded-md font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
           >
-            <Icon name="arrowBack" className="w-4 h-4" />
-            <span>{t.history.backToReminders}</span>
+            <Icon name="arrowBack" className="w-4 h-4 shrink-0" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">{t.history.backToReminders}</span>
           </Link>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-sm">
-          <h1 className="font-headline text-headline-lg text-on-surface">
+        <div className="flex flex-wrap items-center justify-between gap-sm min-w-0">
+          <h1 className="font-headline text-headline-lg text-on-surface min-w-0 [overflow-wrap:anywhere]">
             {t.history.heading}
           </h1>
-          <span className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
-            <Icon name="devices" className="w-3.5 h-3.5" />
-            <span>
+          <span className="inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+            <Icon name="devices" className="w-3.5 h-3.5 shrink-0" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">
               {isSessionOnlyStorage
                 ? t.history.sessionOnlyBadge
                 : t.history.localBadge}
@@ -165,7 +165,7 @@ export function HistoryPage() {
           </span>
         </div>
 
-        <p className="font-body text-body-md text-on-surface-variant">
+        <p className="font-body text-body-md text-on-surface-variant max-w-prose [overflow-wrap:anywhere]">
           {t.history.subtitle}
         </p>
       </div>
@@ -229,7 +229,11 @@ export function HistoryPage() {
                   {dateHeading}
                 </h2>
 
-                <ul className="grid grid-cols-1 xl:grid-cols-2 gap-md">
+                <ul
+                  className={`grid gap-md ${
+                    group.entries.length > 1 ? 'grid-cols-1 xl:grid-cols-2' : 'grid-cols-1'
+                  }`}
+                >
                   {group.entries.map(({ occurrence, reminder, status }) => {
                     const isDemo = isDemoReminder(reminder);
                     const snapshotMedicineName =
@@ -257,8 +261,8 @@ export function HistoryPage() {
 
                     return (
                       <li key={occurrence.id}>
-                        <article className="min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col gap-sm shadow-whisper">
-                          <header className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-sm sm:gap-md min-w-0">
+                        <article className="min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-lg flex flex-col gap-sm shadow-whisper">
+                          <header className="flex flex-wrap items-start justify-between gap-xs sm:gap-md min-w-0">
                             <div className="flex flex-col gap-0.5 min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-xs min-w-0">
                                 <h3 className="font-title text-title-md text-on-surface min-w-0 max-w-full [overflow-wrap:anywhere]">
@@ -280,12 +284,12 @@ export function HistoryPage() {
                               </p>
                             </div>
 
-                            <span className="inline-flex items-center gap-xs font-label text-label-md text-on-surface-variant tabular-nums shrink-0 [overflow-wrap:anywhere]">
+                            <span className="inline-flex items-center gap-xs max-w-full font-label text-label-md text-on-surface-variant tabular-nums [overflow-wrap:anywhere]">
                               <Icon
                                 name="schedule"
                                 className="w-4 h-4 text-primary shrink-0"
                               />
-                              <span>
+                              <span className="min-w-0">
                                 {t.history.scheduledTimeLabel(
                                   isDemo
                                     ? t.reminderCard.sampleTimeLabel(

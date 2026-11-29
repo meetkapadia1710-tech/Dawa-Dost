@@ -113,8 +113,8 @@ export function ScreenPlaceholder({ screenId }: { screenId: ScreenId }) {
       ],
       preview: sampleReminder ? (
         <div className="flex flex-col gap-sm">
-          <div className="flex items-center justify-between gap-sm">
-            <span className="font-mono text-label-sm text-outline">
+          <div className="flex flex-wrap items-center justify-between gap-sm min-w-0">
+            <span className="font-mono text-label-sm text-outline min-w-0 [overflow-wrap:anywhere]">
               FOUNDATION PREVIEW • REMINDER CARD &amp; STATUS BADGE
             </span>
             <StatusBadge variant="demo" compact />
@@ -295,21 +295,21 @@ export function ScreenPlaceholder({ screenId }: { screenId: ScreenId }) {
 
   return (
     <AppLayout mode={screen.layout} flowHeader={config.flowHeader}>
-      <section className="flex flex-col gap-md">
-        <div className="flex flex-wrap items-center justify-between gap-sm">
-          <span className="inline-flex items-center px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">
+      <section className="flex flex-col gap-md min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-sm min-w-0">
+          <span className="inline-flex items-center max-w-full px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant [overflow-wrap:anywhere]">
             {t.placeholder.screenBadge(screen.number, SCREENS.length)}
           </span>
-          <span className="font-mono text-label-sm text-outline">
+          <span className="font-mono text-label-sm text-outline min-w-0 [overflow-wrap:anywhere]">
             {screen.stitchFolder}
           </span>
         </div>
 
-        <h1 className="font-headline text-display-lg-mobile lg:text-headline-lg text-on-surface">
+        <h1 className="font-headline text-display-lg-mobile lg:text-headline-lg text-on-surface [overflow-wrap:anywhere]">
           {resolvedTitle}
         </h1>
 
-        <p className="font-body text-body-lg text-on-surface-variant max-w-prose">
+        <p className="font-body text-body-lg text-on-surface-variant max-w-prose [overflow-wrap:anywhere]">
           {resolvedSummary}
         </p>
       </section>
@@ -323,14 +323,14 @@ export function ScreenPlaceholder({ screenId }: { screenId: ScreenId }) {
 
       <section
         aria-label={t.placeholder.actionsAria}
-        className="flex flex-col sm:flex-row flex-wrap gap-md pt-sm"
+        className="flex flex-col sm:flex-row flex-wrap gap-sm sm:gap-md pt-sm"
       >
         {config.actions.map((action) => (
           <ButtonLink
             key={`${action.to}-${action.label}`}
             to={action.to}
             variant={action.variant ?? 'primary'}
-            className={screen.layout === 'flow' ? 'sm:flex-1' : undefined}
+            className={screen.layout === 'flow' ? 'w-full sm:w-auto sm:flex-1' : 'w-full sm:w-auto'}
           >
             {action.label}
           </ButtonLink>

@@ -19,9 +19,9 @@ export function DemoDataLabel({ variant = 'badge', className = '' }: DemoDataLab
 
   if (variant === 'inline') {
     return (
-      <div className={`flex flex-wrap items-center gap-sm ${className}`}>
+      <div className={`flex flex-wrap items-center gap-sm min-w-0 ${className}`}>
         <StatusBadge variant="demo" compact />
-        <span className="font-mono text-label-sm text-on-surface-variant">
+        <span className="font-mono text-label-sm text-on-surface-variant min-w-0 [overflow-wrap:anywhere]">
           {t.common.demoDataBanner}
         </span>
       </div>
@@ -30,10 +30,10 @@ export function DemoDataLabel({ variant = 'badge', className = '' }: DemoDataLab
 
   return (
     <div
-      className={`p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-xs ${className}`}
+      className={`p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-xs min-w-0 ${className}`}
     >
       <StatusBadge variant="demo" compact className="self-start" />
-      <span className="font-mono text-label-sm text-on-surface-variant">
+      <span className="font-mono text-label-sm text-on-surface-variant min-w-0 [overflow-wrap:anywhere]">
         {t.common.demoDataBanner}
       </span>
     </div>

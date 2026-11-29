@@ -149,9 +149,9 @@ export function ReminderCard({
 
   return (
     <article
-      className={`min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col gap-md shadow-whisper ${className}`}
+      className={`min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-lg flex flex-col gap-md shadow-whisper ${className}`}
     >
-      <header className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-sm sm:gap-md min-w-0">
+      <header className="flex flex-wrap items-start justify-between gap-xs sm:gap-md min-w-0">
         <div className="flex flex-col gap-xs min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-xs min-w-0">
             <HeadingTag className="font-title text-title-lg text-on-surface min-w-0 max-w-full [overflow-wrap:anywhere]">
@@ -172,23 +172,23 @@ export function ReminderCard({
             {displayDoseText}
           </p>
           <div className="flex flex-wrap items-center gap-x-md gap-y-xs min-w-0">
-            <span className="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant min-w-0 [overflow-wrap:anywhere]">
+            <span className="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant min-w-0 max-w-full [overflow-wrap:anywhere]">
               <Icon name="repeat" className="w-3.5 h-3.5 text-primary shrink-0" />
-              <span>{repeatSummary}</span>
+              <span className="min-w-0">{repeatSummary}</span>
             </span>
             {hasScheduleDate ? (
-              <span className="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant min-w-0 [overflow-wrap:anywhere]">
+              <span className="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant min-w-0 max-w-full [overflow-wrap:anywhere]">
                 <Icon name="today" className="w-3.5 h-3.5 text-primary shrink-0" />
-                <span>
+                <span className="min-w-0">
                   {reminder.repeat.type === 'once' || badgeMode !== 'schedule'
                     ? t.reminderCard.onceDateLabel(formattedDate)
                     : t.reminderCard.startDateLabel(formattedDate)}
                 </span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm min-w-0 [overflow-wrap:anywhere]">
+              <span className="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm min-w-0 max-w-full [overflow-wrap:anywhere]">
                 <Icon name="info" className="w-3.5 h-3.5 shrink-0" />
-                <span>{t.reminderCard.missingDateBadge}</span>
+                <span className="min-w-0">{t.reminderCard.missingDateBadge}</span>
               </span>
             )}
           </div>
@@ -217,7 +217,7 @@ export function ReminderCard({
           ) : null}
         </div>
 
-        <span className="font-label text-label-md text-on-surface tabular-nums shrink-0 [overflow-wrap:anywhere]">
+        <span className="font-label text-label-md text-on-surface tabular-nums max-w-full [overflow-wrap:anywhere]">
           {isDemo ? t.reminderCard.sampleTimeLabel(displayTime) : displayTime}
         </span>
       </header>

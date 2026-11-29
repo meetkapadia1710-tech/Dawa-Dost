@@ -154,7 +154,11 @@ export function RemindersListPage() {
           {headerAction}
         </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-md">
+        <div
+          className={`grid gap-md ${
+            items.length > 1 ? 'grid-cols-1 xl:grid-cols-2' : 'grid-cols-1'
+          }`}
+        >
           {items.map((reminder) => {
             const isPaused = reminder.scheduleState === 'paused';
             const allOccurrences = occurrencesByReminderId.get(reminder.id) ?? [];
@@ -334,18 +338,18 @@ export function RemindersListPage() {
                 hideDetails={state.preferences.hideDetails}
                 extraSlot={occurrencesSection}
                 footerSlot={
-                  <div className="flex flex-wrap items-center gap-sm">
+                  <div className="w-full sm:w-auto flex flex-wrap items-center gap-xs sm:gap-sm min-w-0">
                     <button
                       type="button"
                       onClick={() => handleEdit(reminder)}
-                      className={`inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-md font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+                      className={`flex-1 sm:flex-initial justify-center inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-md font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
                         !reminder.scheduledDate
                           ? 'bg-primary text-on-primary hover:opacity-95'
                           : 'bg-surface-container-low text-on-surface hover:bg-surface-container'
                       }`}
                     >
-                      <Icon name="edit" className="w-4 h-4" />
-                      <span>
+                      <Icon name="edit" className="w-4 h-4 shrink-0" />
+                      <span className="min-w-0 [overflow-wrap:anywhere]">
                         {!reminder.scheduledDate
                           ? t.reminderCard.reviewScheduleBtn
                           : t.remindersList.editBtn}
@@ -375,13 +379,13 @@ export function RemindersListPage() {
                         );
                       }}
                       aria-pressed={isPaused}
-                      className="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                      className="flex-1 sm:flex-initial justify-center inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                     >
                       <Icon
                         name={isPaused ? 'checkCircleOutline' : 'pause'}
-                        className="w-4 h-4"
+                        className="w-4 h-4 shrink-0"
                       />
-                      <span>
+                      <span className="min-w-0 [overflow-wrap:anywhere]">
                         {isPaused
                           ? t.remindersList.resumeBtn
                           : t.remindersList.pauseBtn}
@@ -394,10 +398,10 @@ export function RemindersListPage() {
                         lastRemoveButtonRef.current = event.currentTarget;
                         setPendingRemove(reminder);
                       }}
-                      className="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-md bg-destructive-container text-on-destructive-container font-label text-label-md hover:bg-destructive hover:text-on-destructive transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                      className="flex-1 sm:flex-initial justify-center inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-md bg-destructive-container text-on-destructive-container font-label text-label-md hover:bg-destructive hover:text-on-destructive transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                     >
-                      <Icon name="delete" className="w-4 h-4" />
-                      <span>{t.remindersList.removeBtn}</span>
+                      <Icon name="delete" className="w-4 h-4 shrink-0" />
+                      <span className="min-w-0 [overflow-wrap:anywhere]">{t.remindersList.removeBtn}</span>
                     </button>
                   </div>
                 }
@@ -411,21 +415,21 @@ export function RemindersListPage() {
 
   return (
     <AppLayout mode="app">
-      <section className="flex flex-wrap items-center justify-between gap-md">
-        <div className="flex flex-col gap-xs">
+      <section className="flex flex-col md:flex-row md:flex-wrap md:items-center justify-between gap-md min-w-0">
+        <div className="flex flex-col gap-xs min-w-0">
           <h1
             ref={pageHeadingRef}
             tabIndex={-1}
-            className="font-headline text-headline-lg text-on-surface focus:outline-none"
+            className="font-headline text-headline-lg text-on-surface [overflow-wrap:anywhere] focus:outline-none"
           >
             {t.remindersList.heading}
           </h1>
-          <p className="font-body text-body-md text-on-surface-variant">
+          <p className="font-body text-body-md text-on-surface-variant max-w-prose [overflow-wrap:anywhere]">
             {t.remindersList.subtitle}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-sm shrink-0">
+        <div className="flex flex-wrap items-center gap-xs sm:gap-sm max-w-full">
           <HideDetailsControl />
 
           <ButtonLink

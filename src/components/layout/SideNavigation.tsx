@@ -33,21 +33,21 @@ export function SideNavigation() {
   return (
     <aside
       aria-label={t.nav.sideBarAria}
-      className="hidden lg:flex lg:flex-col lg:w-60 xl:w-64 lg:shrink-0 lg:min-h-screen bg-surface-container-lowest border-r border-outline-variant p-xl justify-between"
+      className="hidden lg:flex lg:flex-col lg:w-60 xl:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-[100dvh] lg:overflow-y-auto bg-surface-container-lowest border-r border-outline-variant p-xl gap-xl justify-between"
     >
-      <div className="flex flex-col gap-xl">
+      <div className="flex flex-col gap-xl min-w-0">
         <Link
           to={ROUTES.today}
-          className="flex items-center gap-md rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-lowest"
+          className="flex items-center gap-md min-h-[44px] min-w-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-lowest"
         >
-          <div className="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-whisper">
+          <div className="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-whisper shrink-0">
             <Icon name="voice" className="w-[22px] h-[22px]" />
           </div>
-          <div className="flex flex-col">
-            <span className="font-headline text-title-lg text-on-surface">
+          <div className="flex flex-col min-w-0">
+            <span className="font-headline text-title-lg text-on-surface [overflow-wrap:anywhere]">
               {t.common.brandName}
             </span>
-            <span className="font-mono text-label-sm text-outline tracking-wide">
+            <span className="font-mono text-label-sm text-outline tracking-wide [overflow-wrap:anywhere]">
               {t.common.taglineSide}
             </span>
           </div>
@@ -79,8 +79,8 @@ export function SideNavigation() {
                     : 'text-on-surface-variant hover:bg-surface-container-low'
                 }`}
               >
-                <Icon name={item.icon} filled={active} className="w-[22px] h-[22px]" />
-                <span>{getNavLabel(t, item.id, item.label)}</span>
+                <Icon name={item.icon} filled={active} className="w-[22px] h-[22px] shrink-0" />
+                <span className="min-w-0 [overflow-wrap:anywhere]">{getNavLabel(t, item.id, item.label)}</span>
               </Link>
             );
           })}
@@ -91,8 +91,8 @@ export function SideNavigation() {
             to={ROUTES.welcome}
             className="flex items-center justify-between gap-sm min-h-[44px] px-md py-xs rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
           >
-            <span>{t.common.onboardingFlow}</span>
-            <Icon name="chevronRight" className="w-4 h-4" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">{t.common.onboardingFlow}</span>
+            <Icon name="chevronRight" className="w-4 h-4 shrink-0" />
           </Link>
         </div>
       </div>

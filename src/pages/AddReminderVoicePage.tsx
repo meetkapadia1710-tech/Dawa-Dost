@@ -864,9 +864,9 @@ export function AddReminderVoicePage() {
       }}
     >
       {/* Guided 3-step voice progress + active speech language */}
-      <section aria-label={t.addVoice.guidedAria} className="flex flex-col gap-sm">
-        <div className="flex flex-wrap items-center justify-between gap-sm">
-          <span className="font-label text-label-md text-on-surface-variant">
+      <section aria-label={t.addVoice.guidedAria} className="flex flex-col gap-sm min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-sm min-w-0">
+          <span className="font-label text-label-md text-on-surface-variant min-w-0 [overflow-wrap:anywhere]">
             {t.addVoice.fieldOf(stepIndex + 1, voiceSteps.length)}{' '}
             <strong className="text-on-surface">{currentStep.shortLabel}</strong>
           </span>
@@ -874,54 +874,54 @@ export function AddReminderVoicePage() {
           <div
             role="group"
             aria-label={t.addVoice.languageChooserLabel}
-            className="inline-flex flex-wrap items-center gap-xs"
+            className="inline-flex flex-wrap items-center gap-xs max-w-full"
           >
             <button
               type="button"
               aria-pressed={language === 'en'}
               onClick={() => handleSelectSpeechLanguage('en')}
-              className={`inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-full border font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+              className={`inline-flex items-center gap-xs min-h-[44px] max-w-full px-md py-xs rounded-full border font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
                 language === 'en'
                   ? 'bg-primary text-on-primary border-primary'
                   : 'bg-surface-container-low border-outline-variant text-on-surface hover:bg-surface-container'
               }`}
             >
               <Icon name="translate" className="w-4 h-4 shrink-0" />
-              <span>{t.addVoice.englishOption}</span>
+              <span className="min-w-0 [overflow-wrap:anywhere]">{t.addVoice.englishOption}</span>
             </button>
             <button
               type="button"
               aria-pressed={language === 'hi'}
               onClick={() => handleSelectSpeechLanguage('hi')}
-              className={`inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-full border font-label text-label-sm font-devanagari transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+              className={`inline-flex items-center gap-xs min-h-[44px] max-w-full px-md py-xs rounded-full border font-label text-label-sm font-devanagari transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
                 language === 'hi'
                   ? 'bg-primary text-on-primary border-primary'
                   : 'bg-surface-container-low border-outline-variant text-on-surface hover:bg-surface-container'
               }`}
             >
               <Icon name="translate" className="w-4 h-4 shrink-0" />
-              <span>{t.addVoice.hindiOption}</span>
+              <span className="min-w-0 [overflow-wrap:anywhere]">{t.addVoice.hindiOption}</span>
             </button>
           </div>
         </div>
 
-        <p className="font-body text-body-sm text-outline">
+        <p className="font-body text-body-sm text-outline [overflow-wrap:anywhere]">
           {t.addVoice.browserSpeechNote}
         </p>
 
-        {/* 5-step field chips (wraps neatly on narrow phones, 5 columns on sm+) */}
-        <ol className="flex flex-wrap gap-xs sm:grid sm:grid-cols-5" aria-label={t.addVoice.progressAria}>
+        {/* 5-step field chips (fluid grid avoids squeezed narrow columns on phones or zoomed screens) */}
+        <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.25rem),1fr))] gap-xs min-w-0" aria-label={t.addVoice.progressAria}>
           {voiceSteps.map((step, idx) => {
             const isCurrent = idx === stepIndex;
             const isDone = isStepComplete(step.field) && !isCurrent;
             return (
-              <li key={step.field} className="min-w-[calc(50%-4px)] sm:min-w-0 flex-1">
+              <li key={step.field} className="min-w-0">
                 <button
                   type="button"
                   disabled={!isDone}
                   aria-current={isCurrent ? 'step' : undefined}
                   onClick={() => handleGoBackToField(idx)}
-                  className={`w-full min-h-[44px] px-sm py-xs rounded-md font-label text-label-sm flex items-center justify-center gap-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+                  className={`w-full min-h-[44px] h-full px-sm py-xs rounded-md font-label text-label-sm flex items-center justify-center gap-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
                     isCurrent
                       ? 'bg-primary-container text-on-primary-container border-2 border-primary'
                       : isDone
@@ -930,9 +930,9 @@ export function AddReminderVoicePage() {
                   }`}
                 >
                   {isDone ? (
-                    <Icon name="checkCircle" filled className="w-3.5 h-3.5" />
+                    <Icon name="checkCircle" filled className="w-3.5 h-3.5 shrink-0" />
                   ) : null}
-                  <span className="text-center leading-tight">
+                  <span className="text-center leading-tight min-w-0 [overflow-wrap:anywhere]">
                     {idx + 1}. {step.shortLabel}
                   </span>
                 </button>
@@ -976,42 +976,42 @@ export function AddReminderVoicePage() {
       </section>
 
       {/* Main Prompt + Capture Area */}
-      <div className="flex-1 flex flex-col justify-center gap-xl my-sm">
+      <div className="flex-1 flex flex-col justify-center gap-lg sm:gap-xl my-sm min-w-0">
         {captureState === 'permission-intro' && (
           <section
             aria-labelledby="voice-permission-intro-heading"
             aria-label={t.addVoice.permissionIntro.sectionAria}
-            className="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg sm:p-xl flex flex-col gap-lg shadow-whisper"
+            className="w-full min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-xl flex flex-col gap-lg shadow-whisper"
           >
-            <div className="flex items-start gap-md">
+            <div className="flex items-start gap-md min-w-0">
               <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-container text-on-primary-container shrink-0">
                 <Icon name="mic" className="w-6 h-6" />
               </span>
-              <div className="flex flex-col gap-xs min-w-0">
-                <span className="font-label text-label-sm uppercase tracking-wider text-primary">
+              <div className="flex flex-col gap-xs min-w-0 flex-1">
+                <span className="font-label text-label-sm uppercase tracking-wider text-primary [overflow-wrap:anywhere]">
                   {t.addVoice.permissionIntro.badge}
                 </span>
                 <h1
                   id="voice-permission-intro-heading"
-                  className="font-headline text-headline-md sm:text-headline-lg text-on-surface"
+                  className="font-headline text-headline-md sm:text-headline-lg text-on-surface [overflow-wrap:anywhere]"
                 >
                   {t.addVoice.permissionIntro.heading}
                 </h1>
               </div>
             </div>
 
-            <p className="font-body text-body-md text-on-surface-variant">
+            <p className="font-body text-body-md text-on-surface-variant min-w-0 [overflow-wrap:anywhere]">
               {t.addVoice.permissionIntro.micRuleBody}
             </p>
 
-            <div className="bg-surface-container-low border border-outline-variant rounded-md p-md sm:p-lg flex flex-col gap-sm">
-              <h2 className="font-title text-title-sm text-on-surface">
+            <div className="bg-surface-container-low border border-outline-variant rounded-md p-md sm:p-lg flex flex-col gap-sm min-w-0">
+              <h2 className="font-title text-title-sm text-on-surface [overflow-wrap:anywhere]">
                 {t.addVoice.permissionIntro.processingHeading}
               </h2>
-              <p className="font-body text-body-sm text-on-surface-variant">
+              <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
                 {t.addVoice.permissionIntro.processingBody(speechLocale)}
               </p>
-              <p className="font-body text-body-sm text-on-surface-variant">
+              <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
                 {t.addVoice.permissionIntro.reviewAndStorageBody}
               </p>
             </div>
@@ -1056,12 +1056,12 @@ export function AddReminderVoicePage() {
         {(captureState === 'ready' || captureState === 'listening') && (
           <section
             aria-label={t.addVoice.promptAria}
-            className="flex flex-col items-center text-center gap-xl"
+            className="flex flex-col items-center text-center gap-lg sm:gap-xl [@media(max-height:520px)]:gap-md w-full min-w-0"
           >
-            <div className="flex flex-col gap-sm">
+            <div className="flex flex-col gap-sm w-full min-w-0 items-center">
               <span
                 role={captureState === 'listening' ? 'status' : undefined}
-                className={`inline-flex items-center justify-center gap-xs self-center px-md py-xs rounded-full font-label text-label-md ${
+                className={`inline-flex items-center justify-center gap-xs self-center max-w-full px-md py-xs rounded-full font-label text-label-md [overflow-wrap:anywhere] ${
                   captureState === 'listening'
                     ? 'bg-primary-container text-on-primary-container'
                     : 'bg-surface-container-low border border-outline-variant text-on-surface-variant'
@@ -1069,35 +1069,35 @@ export function AddReminderVoicePage() {
               >
                 <Icon
                   name={captureState === 'listening' ? 'hearing' : 'mic'}
-                  className="w-4 h-4"
+                  className="w-4 h-4 shrink-0"
                 />
-                <span>
+                <span className="min-w-0">
                   {captureState === 'listening'
                     ? t.addVoice.listening
                     : t.addVoice.tapMicToSpeak}
                 </span>
               </span>
 
-              <h1 className="font-headline text-headline-lg text-on-surface">
+              <h1 className="font-headline text-headline-lg text-on-surface max-w-full [overflow-wrap:anywhere]">
                 {currentStepPrompt}
               </h1>
 
               <p
-                className={`font-body text-body-md text-on-surface-variant ${
+                className={`font-body text-body-md text-on-surface-variant max-w-full [overflow-wrap:anywhere] ${
                   isHindi ? 'font-devanagari' : ''
                 }`}
               >
                 {currentStep.example}
               </p>
 
-              <div className="flex flex-col items-center gap-xs pt-xs">
-                <div className="flex flex-wrap items-center justify-center gap-xs">
+              <div className="flex flex-col items-center gap-xs pt-xs w-full min-w-0">
+                <div className="flex flex-wrap items-center justify-center gap-xs max-w-full">
                   {spokenPromptsEnabled ? (
                     <>
                       <button
                         type="button"
                         onClick={handleTogglePromptSpeech}
-                        className={`inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-full border font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+                        className={`inline-flex items-center gap-xs min-h-[44px] max-w-full px-md py-xs rounded-full border font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
                           isPromptSpeaking
                             ? 'bg-secondary border-secondary text-on-secondary'
                             : 'bg-surface-container-low border-outline-variant text-primary hover:bg-primary-container/40'
@@ -1105,9 +1105,9 @@ export function AddReminderVoicePage() {
                       >
                         <Icon
                           name={isPromptSpeaking ? 'close' : 'volumeUp'}
-                          className="w-4 h-4"
+                          className="w-4 h-4 shrink-0"
                         />
-                        <span>
+                        <span className="min-w-0 [overflow-wrap:anywhere]">
                           {isPromptSpeaking
                             ? t.addVoice.stopPrompt
                             : t.addVoice.hearPrompt}
@@ -1117,23 +1117,23 @@ export function AddReminderVoicePage() {
                       <button
                         type="button"
                         onClick={muteSpokenPrompts}
-                        className="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                        className="inline-flex items-center gap-xs min-h-[44px] max-w-full px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                       >
-                        <span>{t.addVoice.muteAudio}</span>
+                        <span className="min-w-0 [overflow-wrap:anywhere]">{t.addVoice.muteAudio}</span>
                       </button>
                     </>
                   ) : (
                     <>
-                      <span className="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">
+                      <span className="inline-flex items-center gap-xs min-h-[44px] max-w-full px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant [overflow-wrap:anywhere]">
                         {t.addVoice.spokenPromptsOff}
                       </span>
                       <button
                         type="button"
                         onClick={unmuteSpokenPrompts}
-                        className="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-primary hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                        className="inline-flex items-center gap-xs min-h-[44px] max-w-full px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-primary hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                       >
-                        <Icon name="volumeUp" className="w-4 h-4" />
-                        <span>{t.addVoice.unmuteAudio}</span>
+                        <Icon name="volumeUp" className="w-4 h-4 shrink-0" />
+                        <span className="min-w-0 [overflow-wrap:anywhere]">{t.addVoice.unmuteAudio}</span>
                       </button>
                     </>
                   )}
@@ -1142,12 +1142,12 @@ export function AddReminderVoicePage() {
                 {speechStatus === 'unsupported' || speechStatus === 'error' ? (
                   <p
                     role="status"
-                    className="font-body text-body-sm text-on-surface-variant max-w-sm"
+                    className="font-body text-body-sm text-on-surface-variant max-w-sm [overflow-wrap:anywhere]"
                   >
                     {t.addVoice.speechUnavailableNotice}
                   </p>
                 ) : spokenPromptsEnabled ? (
-                  <p className="font-body text-body-sm text-outline max-w-sm">
+                  <p className="font-body text-body-sm text-outline max-w-sm [overflow-wrap:anywhere]">
                     {t.addVoice.guidanceAudioHint}
                   </p>
                 ) : null}
@@ -1165,7 +1165,7 @@ export function AddReminderVoicePage() {
             </div>
 
             {/* Large Signature Microphone Button */}
-            <div className="flex flex-col items-center gap-lg py-sm">
+            <div className="flex flex-col items-center gap-lg py-sm w-full min-w-0">
               <button
                 type="button"
                 onClick={
@@ -1176,13 +1176,13 @@ export function AddReminderVoicePage() {
                     ? t.addVoice.stopListeningAria(currentStep.shortLabel)
                     : t.addVoice.startListeningAria(currentStep.shortLabel)
                 }
-                className={`relative w-32 h-32 rounded-full flex items-center justify-center shadow-md ring-8 transition-transform duration-state-change motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary ${
+                className={`relative w-28 h-28 sm:w-32 sm:h-32 [@media(max-height:520px)]:w-24 [@media(max-height:520px)]:h-24 rounded-full flex items-center justify-center shadow-md ring-8 transition-transform duration-state-change motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary ${
                   captureState === 'listening'
                     ? 'bg-secondary text-on-secondary ring-secondary-container'
                     : 'bg-primary text-on-primary ring-primary-container'
                 }`}
               >
-                <Icon name="mic" filled className="w-12 h-12" />
+                <Icon name="mic" filled className="w-11 h-11 sm:w-12 sm:h-12 [@media(max-height:520px)]:w-9 [@media(max-height:520px)]:h-9" />
               </button>
 
               {captureState === 'listening' ? (
@@ -1201,7 +1201,7 @@ export function AddReminderVoicePage() {
                   {interimTranscript ? (
                     <p
                       aria-live="off"
-                      className="max-w-md px-lg py-sm rounded-md bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface-variant"
+                      className="w-full max-w-md px-md sm:px-lg py-sm rounded-md bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface-variant [overflow-wrap:anywhere]"
                     >
                       {t.addVoice.hearingPrefix}{' '}
                       <span className="text-on-surface">{interimTranscript}</span>
@@ -1286,17 +1286,17 @@ export function AddReminderVoicePage() {
         {captureState === 'review' && (
           <section
             aria-label={t.addVoice.reviewAria}
-            className="bg-surface-container-lowest border-2 border-primary/35 rounded-lg p-lg sm:p-xl flex flex-col gap-lg shadow-whisper"
+            className="w-full min-w-0 bg-surface-container-lowest border-2 border-primary/35 rounded-lg p-md sm:p-xl flex flex-col gap-lg shadow-whisper"
           >
-            <div className="flex flex-col gap-xs">
-              <div className="flex flex-wrap items-center justify-between gap-xs">
-                <span className="font-mono text-label-sm text-primary">
+            <div className="flex flex-col gap-xs min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-xs min-w-0">
+                <span className="font-mono text-label-sm text-primary min-w-0 [overflow-wrap:anywhere]">
                   {t.addVoice.recognizedTag(currentStep.shortLabel)}
                 </span>
                 {speechConfidence !== null ? (
                   <span
                     data-testid="voice-confidence-pill"
-                    className={`inline-flex items-center px-sm py-0.5 rounded-full font-label text-label-sm ${
+                    className={`inline-flex items-center max-w-full px-sm py-0.5 rounded-full font-label text-label-sm [overflow-wrap:anywhere] ${
                       isLowSpeechConfidence(speechConfidence)
                         ? 'bg-warning-container text-on-warning-container'
                         : 'bg-surface-container-low border border-outline-variant text-on-surface-variant'
@@ -1308,7 +1308,7 @@ export function AddReminderVoicePage() {
                   </span>
                 ) : null}
               </div>
-              <h1 className="font-headline text-headline-md text-on-surface">
+              <h1 className="font-headline text-headline-md text-on-surface [overflow-wrap:anywhere]">
                 {currentStepPrompt}
               </h1>
             </div>
@@ -1502,8 +1502,8 @@ export function AddReminderVoicePage() {
               </>
             ) : (
               <>
-                <div className="bg-primary-container/50 border border-primary/25 rounded-lg p-lg flex flex-col gap-xs">
-                  <span className="font-label text-label-sm text-on-primary-container">
+                <div className="bg-primary-container/50 border border-primary/25 rounded-lg p-md sm:p-lg flex flex-col gap-xs min-w-0">
+                  <span className="font-label text-label-sm text-on-primary-container [overflow-wrap:anywhere]">
                     {t.addVoice.recognizedIntro}
                   </span>
                   <p
@@ -1557,7 +1557,7 @@ export function AddReminderVoicePage() {
                   </InfoAlert>
                 ) : null}
 
-                <p className="font-body text-body-sm text-on-surface-variant">
+                <p className="font-body text-body-sm text-on-surface-variant min-w-0 [overflow-wrap:anywhere]">
                   {t.addVoice.recognizedNote}
                 </p>
               </>
@@ -1613,32 +1613,32 @@ export function AddReminderVoicePage() {
           <section
             role="alert"
             aria-live="polite"
-            className="flex flex-col items-center text-center gap-xl bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-whisper"
+            className="flex flex-col items-center text-center gap-lg sm:gap-xl min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg sm:p-xl shadow-whisper"
           >
             <div
-              className={`w-20 h-20 rounded-full flex items-center justify-center ${
+              className={`w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center shrink-0 ${
                 captureState === 'unsupported'
                   ? 'bg-secondary-container text-on-secondary-container'
                   : 'bg-warning-container text-on-warning-container'
               }`}
             >
-              <Icon name={errorIcon} className="w-9 h-9" />
+              <Icon name={errorIcon} className="w-8 h-8 sm:w-9 sm:h-9" />
             </div>
 
-            <div className="flex flex-col gap-sm">
-              <h1 className="font-headline text-headline-md text-on-surface">
+            <div className="flex flex-col gap-sm min-w-0 w-full">
+              <h1 className="font-headline text-headline-md text-on-surface [overflow-wrap:anywhere]">
                 {captureState === 'unsupported'
                   ? t.addVoice.unsupportedHeading
                   : errorDetails?.title ?? t.addVoice.unavailableFallbackTitle}
               </h1>
-              <p className="font-body text-body-md text-on-surface-variant max-w-prose">
+              <p className="font-body text-body-md text-on-surface-variant max-w-prose mx-auto [overflow-wrap:anywhere]">
                 {captureState === 'unsupported'
                   ? t.addVoice.unsupportedBody
                   : errorDetails?.message ?? t.addVoice.unavailableFallbackBody}
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row flex-wrap gap-md w-full">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-sm sm:gap-md w-full">
               {captureState !== 'unsupported' ? (
                 <Button
                   variant="primary"
@@ -1647,7 +1647,7 @@ export function AddReminderVoicePage() {
                     captureState === 'mic-denied' ? 'refresh' : 'mic'
                   }
                   onClick={handleRetryField}
-                  className="sm:flex-1"
+                  className="w-full sm:w-auto sm:flex-1"
                 >
                   {captureState === 'mic-denied'
                     ? t.addVoice.tryMicAgain
@@ -1662,7 +1662,7 @@ export function AddReminderVoicePage() {
                   size="md"
                   leadingIcon="translate"
                   onClick={handleSwitchLanguage}
-                  className="sm:flex-1"
+                  className="w-full sm:w-auto sm:flex-1"
                 >
                   {t.addVoice.switchToOtherLangBtn(isHindi)}
                 </Button>
@@ -1673,7 +1673,7 @@ export function AddReminderVoicePage() {
                 size="md"
                 leadingIcon="keyboard"
                 onClick={handleTypeInstead}
-                className="sm:flex-1"
+                className="w-full sm:w-auto sm:flex-1"
               >
                 {captureState === 'unsupported'
                   ? t.addVoice.typeDetailsInstead

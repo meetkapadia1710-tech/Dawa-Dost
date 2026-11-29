@@ -155,6 +155,7 @@ export function StorageStatusBanner() {
                     message: t.storage.keepUntouchedDoneBanner,
                   });
                 }}
+                className="w-full sm:w-auto"
               >
                 {t.storage.keepUntouchedBtn}
               </Button>
@@ -166,6 +167,7 @@ export function StorageStatusBanner() {
                 size="md"
                 leadingIcon="delete"
                 onClick={() => setConfirmClearOpen(true)}
+                className="w-full sm:w-auto"
               >
                 {t.settings.clearConfirmBtn}
               </Button>
@@ -247,6 +249,7 @@ export function StorageStatusBanner() {
                 });
               }
             }}
+            className="w-full sm:w-auto"
           >
             {t.storage.retrySaveBtn}
           </Button>
@@ -259,6 +262,7 @@ export function StorageStatusBanner() {
               size="md"
               leadingIcon="delete"
               onClick={() => setConfirmClearOpen(true)}
+              className="w-full sm:w-auto"
             >
               {t.settings.clearConfirmBtn}
             </Button>

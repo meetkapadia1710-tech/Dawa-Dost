@@ -16,10 +16,10 @@ export function SafetyNote({ variant = 'banner', className = '' }: SafetyNotePro
     return (
       <p
         role="note"
-        className={`flex items-start gap-sm font-body text-body-sm text-on-primary-container bg-primary-container/50 border border-primary/20 rounded-md px-md py-sm ${className}`}
+        className={`flex items-start gap-sm min-w-0 font-body text-body-sm text-on-primary-container bg-primary-container/50 border border-primary/20 rounded-md px-md py-sm ${className}`}
       >
-        <Icon name="verified" className="w-4 h-4 text-primary mt-0.5" />
-        <span>{t.common.safetyNotice}</span>
+        <Icon name="verified" className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+        <span className="min-w-0 [overflow-wrap:anywhere]">{t.common.safetyNotice}</span>
       </p>
     );
   }
@@ -27,10 +27,10 @@ export function SafetyNote({ variant = 'banner', className = '' }: SafetyNotePro
   return (
     <aside
       aria-label={t.common.safetyNoteAria}
-      className={`flex items-start gap-md p-lg rounded-lg bg-primary-container/50 border border-primary/25 text-on-primary-container ${className}`}
+      className={`flex items-start gap-md min-w-0 p-md sm:p-lg rounded-lg bg-primary-container/50 border border-primary/25 text-on-primary-container ${className}`}
     >
-      <Icon name="verified" className="w-5 h-5 text-primary mt-0.5" />
-      <p className="font-body text-body-md text-on-primary-container">
+      <Icon name="verified" className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+      <p className="font-body text-body-md text-on-primary-container min-w-0 [overflow-wrap:anywhere]">
         {t.common.safetyNotice}
       </p>
     </aside>

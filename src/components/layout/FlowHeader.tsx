@@ -62,39 +62,39 @@ export function FlowHeader({
   }
 
   return (
-    <header className="flex items-center justify-between gap-md pb-lg">
-      <div>
+    <header className="flex flex-wrap items-center justify-between gap-sm sm:gap-md pb-md sm:pb-lg min-w-0">
+      <div className="min-w-0">
         {backTo ? (
           <Link
             to={backTo}
             state={backState}
             onClick={onBackClick}
             aria-label={backAriaLabel}
-            className="inline-flex items-center gap-xs min-h-[44px] px-md py-sm rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            className="inline-flex items-center gap-xs min-h-[44px] max-w-full px-sm sm:px-md py-sm rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
           >
-            <Icon name="arrowBack" className="w-5 h-5" />
-            <span>{resolvedBackLabel}</span>
+            <Icon name="arrowBack" className="w-5 h-5 shrink-0" />
+            <span className="[overflow-wrap:anywhere]">{resolvedBackLabel}</span>
           </Link>
         ) : (
-          <span className="font-mono text-label-sm text-outline tracking-wider">
+          <span className="font-mono text-label-sm text-outline tracking-wider [overflow-wrap:anywhere]">
             {t.common.brandName.toUpperCase()}
           </span>
         )}
       </div>
 
-      <div className="flex items-center gap-sm">
+      <div className="flex flex-wrap items-center justify-end gap-xs sm:gap-sm min-w-0 ml-auto max-w-full">
         {stepBadgeText ? (
-          <span className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">
+          <span className="inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant [overflow-wrap:anywhere]">
             {stepBadgeText}
           </span>
         ) : null}
 
         {stepCurrent && stepTotal ? (
-          <div className="flex items-center gap-sm">
-            <span className="font-label text-label-sm text-on-surface-variant">
+          <div className="flex flex-wrap items-center gap-xs sm:gap-sm min-w-0">
+            <span className="font-label text-label-sm text-on-surface-variant whitespace-nowrap">
               {t.common.stepOf(stepCurrent, stepTotal)}
             </span>
-            <div className="flex items-center gap-xs" aria-hidden="true">
+            <div className="flex items-center gap-xs shrink-0" aria-hidden="true">
               {Array.from({ length: stepTotal }, (_, idx) => {
                 const stepNum = idx + 1;
                 const isCurrent = stepNum === stepCurrent;
@@ -122,7 +122,7 @@ export function FlowHeader({
           <Link
             to={closeTo}
             aria-label={t.common.closeAndReturn}
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors duration-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
           >
             <Icon name="close" className="w-5 h-5" />
           </Link>

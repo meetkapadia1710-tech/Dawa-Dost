@@ -611,17 +611,17 @@ export function AddReminderReviewPage() {
         stepTotal: 3,
       }}
     >
-      <section className="flex flex-col gap-xs">
-        <div className="flex flex-wrap items-center justify-between gap-sm">
-          <h1 className="font-headline text-headline-lg text-on-surface">
+      <section className="flex flex-col gap-xs min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-sm min-w-0">
+          <h1 className="font-headline text-headline-lg text-on-surface min-w-0 [overflow-wrap:anywhere]">
             {t.addReview.heading}
           </h1>
-          <span className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">
-            <Icon name="editNote" className="w-4 h-4 text-primary" />
-            <span>{t.addReview.userProvidedBadge}</span>
+          <span className="inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">
+            <Icon name="editNote" className="w-4 h-4 text-primary shrink-0" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">{t.addReview.userProvidedBadge}</span>
           </span>
         </div>
-        <p className="font-body text-body-md text-on-surface-variant">
+        <p className="font-body text-body-md text-on-surface-variant [overflow-wrap:anywhere]">
           {t.addReview.subtitle}
         </p>
       </section>
@@ -629,18 +629,18 @@ export function AddReminderReviewPage() {
       {/* Read-back Confirmation Summary Card */}
       <section
         aria-label={t.addReview.summaryAria}
-        className="w-full min-w-0 bg-primary-container/50 border border-primary/25 rounded-lg p-lg sm:p-xl flex flex-col gap-md"
+        className="w-full min-w-0 bg-primary-container/50 border border-primary/25 rounded-lg p-md sm:p-xl flex flex-col gap-md"
       >
         <p className="font-title text-title-lg text-on-primary-container [overflow-wrap:anywhere]">
           {summarySentence}
         </p>
 
         {isDateValid || validRepeat ? (
-          <div className="flex flex-wrap items-center gap-xs">
+          <div className="flex flex-wrap items-center gap-xs min-w-0">
             {isDateValid ? (
-              <span className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-lowest border border-primary/25 font-label text-label-sm text-on-primary-container">
-                <Icon name="today" className="w-3.5 h-3.5 text-primary" />
-                <span>
+              <span className="inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full bg-surface-container-lowest border border-primary/25 font-label text-label-sm text-on-primary-container">
+                <Icon name="today" className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span className="min-w-0 [overflow-wrap:anywhere]">
                   {isRecurringRepeat
                     ? t.addReview.startDateBadgeLabel
                     : t.addReview.dateBadgeLabel}
@@ -649,9 +649,9 @@ export function AddReminderReviewPage() {
               </span>
             ) : null}
             {validRepeat ? (
-              <span className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-lowest border border-primary/25 font-label text-label-sm text-on-primary-container">
-                <Icon name="repeat" className="w-3.5 h-3.5 text-primary" />
-                <span>
+              <span className="inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full bg-surface-container-lowest border border-primary/25 font-label text-label-sm text-on-primary-container">
+                <Icon name="repeat" className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span className="min-w-0 [overflow-wrap:anywhere]">
                   {t.repeat.summaryBadgeLabel}: {displayRepeat}
                 </span>
               </span>
@@ -665,7 +665,7 @@ export function AddReminderReviewPage() {
               <button
                 type="button"
                 onClick={handleReadAloud}
-                className={`inline-flex items-center gap-xs min-h-[44px] px-lg py-sm rounded-md border font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+                className={`inline-flex items-center gap-xs min-h-[44px] max-w-full px-md sm:px-lg py-sm rounded-md border font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
                   isSpeakingNow
                     ? 'bg-secondary border-secondary text-on-secondary'
                     : 'bg-surface-container-lowest border-primary/30 text-primary hover:bg-surface-container-low'
@@ -673,9 +673,9 @@ export function AddReminderReviewPage() {
               >
                 <Icon
                   name={isSpeakingNow ? 'close' : 'volumeUp'}
-                  className="w-[18px] h-[18px]"
+                  className="w-[18px] h-[18px] shrink-0"
                 />
-                <span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">
                   {isSpeakingNow
                     ? t.addReview.stopReading
                     : t.addReview.readAloud}
@@ -685,25 +685,25 @@ export function AddReminderReviewPage() {
               <button
                 type="button"
                 onClick={muteSpokenPrompts}
-                className="inline-flex items-center gap-xs min-h-[44px] px-md py-sm rounded-md bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface-variant hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                className="inline-flex items-center gap-xs min-h-[44px] max-w-full px-md py-sm rounded-md bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface-variant hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
               >
-                <span>{t.addReview.muteAudio}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">{t.addReview.muteAudio}</span>
               </button>
             </>
           ) : (
             <>
-              <span className="inline-flex items-center gap-xs min-h-[44px] px-lg py-sm rounded-md border bg-surface-container-low border-outline-variant text-on-surface-variant font-label text-label-md">
-                <Icon name="hearingDisabled" className="w-[18px] h-[18px]" />
-                <span>{t.addReview.readAloudOff}</span>
+              <span className="inline-flex items-center gap-xs min-h-[44px] max-w-full px-md sm:px-lg py-sm rounded-md border bg-surface-container-low border-outline-variant text-on-surface-variant font-label text-label-md">
+                <Icon name="hearingDisabled" className="w-[18px] h-[18px] shrink-0" />
+                <span className="min-w-0 [overflow-wrap:anywhere]">{t.addReview.readAloudOff}</span>
               </span>
 
               <button
                 type="button"
                 onClick={unmuteSpokenPrompts}
-                className="inline-flex items-center gap-xs min-h-[44px] px-md py-sm rounded-md bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                className="inline-flex items-center gap-xs min-h-[44px] max-w-full px-md py-sm rounded-md bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary hover:bg-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
               >
-                <Icon name="volumeUp" className="w-4 h-4" />
-                <span>{t.addReview.unmuteAudio}</span>
+                <Icon name="volumeUp" className="w-4 h-4 shrink-0" />
+                <span className="min-w-0 [overflow-wrap:anywhere]">{t.addReview.unmuteAudio}</span>
               </button>
             </>
           )}
@@ -845,14 +845,14 @@ export function AddReminderReviewPage() {
         />
 
         {/* Actions Footer */}
-        <div className="flex flex-col sm:flex-row gap-md pt-md">
+        <div className="flex flex-col sm:flex-row gap-sm sm:gap-md pt-md">
           <Button
             type="button"
             variant="secondary"
             size="lg"
             leadingIcon="edit"
             onClick={handleEditDetails}
-            className="sm:flex-1"
+            className="w-full sm:w-auto sm:flex-1"
           >
             {t.addReview.editDetails}
           </Button>
@@ -863,7 +863,7 @@ export function AddReminderReviewPage() {
             variant="primary"
             size="lg"
             leadingIcon="check"
-            className="sm:flex-1"
+            className="w-full sm:w-auto sm:flex-1"
           >
             {t.addReview.confirmAndSave}
           </Button>

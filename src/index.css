@@ -6,13 +6,14 @@
 
 @layer base {
   html {
-    font-size: clamp(16px, calc(15.75px + 0.09vw), 17px);
+    font-size: clamp(1rem, calc(0.984rem + 0.09vw), 1.0625rem);
     background-color: var(--dd-color-surface);
     color: var(--dd-color-on-surface);
     font-family: 'Instrument Sans', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: clamp(4.5rem, 12vh, 7.5rem);
+    scroll-padding-bottom: calc(9.5rem + env(safe-area-inset-bottom));
     scroll-behavior: smooth;
   }
 
@@ -20,6 +21,7 @@
     margin: 0;
     min-height: 100vh;
     min-height: 100svh;
+    min-height: 100dvh;
     background-color: var(--dd-color-surface);
     color: var(--dd-color-on-surface);
     overflow-x: clip;
@@ -28,6 +30,43 @@
   #root {
     min-height: 100vh;
     min-height: 100svh;
+    min-height: 100dvh;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-bottom: 2rem;
+    }
+  }
+
+  @media (max-height: 500px) and (max-width: 1023px) {
+    html {
+      scroll-padding-top: 1.5rem;
+      scroll-padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  main a[href],
+  main button,
+  main input,
+  main select,
+  main textarea,
+  footer button,
+  footer a[href] {
+    scroll-margin-top: clamp(5.5rem, 15vh, 9rem);
+    scroll-margin-bottom: calc(10rem + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 1024px) {
+    main a[href],
+    main button,
+    main input,
+    main select,
+    main textarea,
+    footer button,
+    footer a[href] {
+      scroll-margin-bottom: 2.5rem;
+    }
   }
 
   html[lang='hi'] body {

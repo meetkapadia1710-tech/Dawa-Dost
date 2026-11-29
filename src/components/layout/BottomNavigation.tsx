@@ -29,9 +29,9 @@ export function BottomNavigation() {
   return (
     <nav
       aria-label={t.nav.bottomAria}
-      className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant pl-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))] pt-xs pb-[max(0.25rem,env(safe-area-inset-bottom))]"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant pl-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))] pt-xs pb-[max(0.25rem,env(safe-area-inset-bottom))] [@media(max-height:500px)]:py-0.5"
     >
-      <div className="grid grid-cols-4 gap-xs max-w-md mx-auto">
+      <div className="grid grid-cols-4 gap-xs max-w-2xl mx-auto">
         {PRIMARY_NAV_ITEMS.map((item) => {
           const active = isRouteActive(location.pathname, item.to);
           return (
@@ -39,14 +39,18 @@ export function BottomNavigation() {
               key={item.to}
               to={item.to}
               aria-current={active ? 'page' : undefined}
-              className={`flex flex-col items-center justify-center gap-0.5 min-h-[56px] px-xs py-xs rounded-md font-label text-[12px] leading-tight text-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-inset ${
+              className={`min-w-0 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-sm [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:gap-xs min-h-[52px] sm:min-h-[48px] [@media(max-height:500px)]:min-h-[44px] px-1 sm:px-md py-xs [@media(max-height:500px)]:py-0.5 rounded-md font-label text-[0.75rem] sm:text-label-md leading-tight text-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-inset ${
                 active
                   ? 'text-primary bg-primary-container/60'
                   : 'text-on-surface-variant hover:bg-surface-container-low'
               }`}
             >
-              <Icon name={item.icon} filled={active} className="w-[22px] h-[22px]" />
-              <span className="max-w-full break-words leading-tight">
+              <Icon
+                name={item.icon}
+                filled={active}
+                className="w-[21px] h-[21px] [@media(max-height:500px)]:w-[18px] [@media(max-height:500px)]:h-[18px] shrink-0"
+              />
+              <span className="max-w-full min-w-0 break-words leading-tight">
                 {getBottomNavLabel(t, item.id, item.label)}
               </span>
             </Link>

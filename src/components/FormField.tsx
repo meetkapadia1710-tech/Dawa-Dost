@@ -50,8 +50,8 @@ export function FormField({
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
           className={[
-            'w-full min-w-0 max-w-full min-h-[48px] py-md rounded-md bg-surface-container-lowest border text-on-surface placeholder:text-outline font-body text-body-lg transition-colors duration-state-change ease-state-change focus:outline-none focus:ring-2',
-            leadingIcon ? 'pl-3xl pr-lg' : 'px-lg',
+            'box-border w-full min-w-0 max-w-full min-h-[48px] py-md rounded-md bg-surface-container-lowest border text-on-surface placeholder:text-outline font-body text-body-lg transition-colors duration-state-change ease-state-change focus:outline-none focus:ring-2',
+            leadingIcon ? 'pl-[2.75rem] pr-md sm:pr-lg' : 'px-md sm:px-lg',
             tabular || type === 'time' ? 'tabular-nums' : '',
             error
               ? 'border-destructive focus:border-destructive focus:ring-destructive/20'
@@ -75,7 +75,7 @@ export function FormField({
           aria-live="polite"
           className="inline-flex items-start gap-xs font-body text-body-sm text-destructive [overflow-wrap:anywhere]"
         >
-          <Icon name="info" className="w-4 h-4 mt-0.5" />
+          <Icon name="info" className="w-4 h-4 mt-0.5 shrink-0" />
           <span className="min-w-0 [overflow-wrap:anywhere]">{error}</span>
         </span>
       ) : null}

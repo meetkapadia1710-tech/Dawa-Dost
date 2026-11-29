@@ -38,12 +38,12 @@ export function InfoAlert({
   return (
     <div
       role={tone === 'info' ? 'note' : undefined}
-      className={`flex items-start gap-md p-lg rounded-lg border ${TONE_CLASSES[tone]} ${className}`}
+      className={`flex items-start gap-sm sm:gap-md min-w-0 p-md sm:p-lg rounded-lg border ${TONE_CLASSES[tone]} ${className}`}
     >
-      <Icon name={icon} className={`w-5 h-5 mt-0.5 ${TONE_ICON_COLOR[tone]}`} />
+      <Icon name={icon} className={`w-5 h-5 mt-0.5 shrink-0 ${TONE_ICON_COLOR[tone]}`} />
       <div className="flex-1 flex flex-col gap-xs min-w-0">
-        {title ? <span className="font-label text-label-md">{title}</span> : null}
-        <div className="font-body text-body-sm">{children}</div>
+        {title ? <span className="font-label text-label-md [overflow-wrap:anywhere]">{title}</span> : null}
+        <div className="font-body text-body-sm min-w-0 [overflow-wrap:anywhere]">{children}</div>
       </div>
     </div>
   );

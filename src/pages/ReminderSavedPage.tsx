@@ -120,11 +120,11 @@ export function ReminderSavedPage() {
           {savedReminder ? (
             <article
               aria-label={t.reminderSaved.cardAria}
-              className="w-full min-w-0 text-left bg-surface-container-lowest border border-outline-variant rounded-lg p-lg sm:p-xl flex flex-col gap-md shadow-whisper"
+              className="w-full min-w-0 text-left bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-xl flex flex-col gap-md shadow-whisper"
             >
-              <header className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-sm sm:gap-md min-w-0">
+              <header className="flex flex-wrap items-start justify-between gap-sm sm:gap-md min-w-0">
                 <div className="flex flex-col gap-xs min-w-0 flex-1">
-                  <span className="font-mono text-label-sm text-primary">
+                  <span className="font-mono text-label-sm text-primary [overflow-wrap:anywhere]">
                     {isDemoReminder(savedReminder)
                       ? t.reminderSaved.demoTag
                       : persisted
@@ -139,17 +139,17 @@ export function ReminderSavedPage() {
                   </p>
                 </div>
 
-                  <span className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md tabular-nums shrink-0">
-                    <Icon name="schedule" className="w-4 h-4" />
-                    <span>{formatTime12Hour(savedReminder.scheduledTime)}</span>
+                  <span className="inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md tabular-nums">
+                    <Icon name="schedule" className="w-4 h-4 shrink-0" />
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{formatTime12Hour(savedReminder.scheduledTime)}</span>
                   </span>
                 </header>
 
-                <div className="pt-sm border-t border-outline-variant/60 flex flex-wrap items-center gap-sm">
+                <div className="pt-sm border-t border-outline-variant/60 flex flex-wrap items-center gap-sm min-w-0">
                   {savedReminder.scheduledDate ? (
-                    <span className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">
-                      <Icon name="today" className="w-3.5 h-3.5 text-primary" />
-                      <span>
+                    <span className="inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">
+                      <Icon name="today" className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <span className="min-w-0 [overflow-wrap:anywhere]">
                         {savedReminder.repeat.type === 'once'
                           ? t.reminderSaved.dateFieldLabel
                           : t.reminderSaved.startDateFieldLabel}
@@ -157,9 +157,9 @@ export function ReminderSavedPage() {
                       </span>
                     </span>
                   ) : null}
-                  <span className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container/60 text-on-primary-container font-label text-label-sm">
-                    <Icon name="repeat" className="w-3.5 h-3.5 text-primary" />
-                    <span>
+                  <span className="inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full bg-primary-container/60 text-on-primary-container font-label text-label-sm">
+                    <Icon name="repeat" className="w-3.5 h-3.5 text-primary shrink-0" />
+                    <span className="min-w-0 [overflow-wrap:anywhere]">
                       {t.reminderSaved.repeatFieldLabel}:{' '}
                       {formatRepeatScheduleLabel(savedReminder.repeat, t)}
                     </span>

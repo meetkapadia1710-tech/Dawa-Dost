@@ -73,11 +73,11 @@ export function AddReminderMethodPage() {
         stepTotal: 3,
       }}
     >
-      <section className="flex flex-col gap-md">
-        <h1 className="font-headline text-headline-lg text-on-surface">
+      <section className="flex flex-col gap-md min-w-0">
+        <h1 className="font-headline text-headline-lg text-on-surface [overflow-wrap:anywhere]">
           {t.addMethod.heading}
         </h1>
-        <p className="font-body text-body-md text-on-surface-variant">
+        <p className="font-body text-body-md text-on-surface-variant [overflow-wrap:anywhere]">
           {t.addMethod.subtitle}
         </p>
       </section>
@@ -88,7 +88,7 @@ export function AddReminderMethodPage() {
         </InfoAlert>
       ) : null}
 
-      <section aria-label={t.addMethod.optionsAria} className="grid grid-cols-1 gap-lg">
+      <section aria-label={t.addMethod.optionsAria} className="grid grid-cols-1 gap-md sm:gap-lg min-w-0">
         {inputMethodOptions.map((option) => {
           const isHighlighted = activeMethod === option.method;
           const wasPreviouslyChosen = state.selectedInputMethod === option.method;
@@ -106,14 +106,14 @@ export function AddReminderMethodPage() {
                 draftReminder: preservedDraft ?? undefined,
               }}
               onClick={() => handleSelectMethod(option.method)}
-              className={`min-h-[88px] rounded-lg p-xl flex items-center gap-lg shadow-whisper border-2 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
+              className={`min-h-[84px] min-w-0 rounded-lg p-md sm:p-xl flex items-center gap-md sm:gap-lg shadow-whisper border-2 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                 isHighlighted
                   ? 'bg-surface-container-lowest border-primary hover:bg-primary-container/30'
                   : 'bg-surface-container-lowest border-outline-variant hover:border-primary hover:bg-surface-container-low/50'
               }`}
             >
               <span
-                className={`inline-flex items-center justify-center w-14 h-14 rounded-full shrink-0 ${
+                className={`inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full shrink-0 ${
                   isHighlighted
                     ? 'bg-primary text-on-primary shadow-whisper'
                     : 'bg-surface-container-low text-primary'
@@ -121,29 +121,29 @@ export function AddReminderMethodPage() {
               >
                 <Icon
                   name={option.icon}
-                  className={option.method === 'voice' ? 'w-7 h-7' : 'w-[26px] h-[26px]'}
+                  className={option.method === 'voice' ? 'w-6 h-6 sm:w-7 sm:h-7' : 'w-6 h-6 sm:w-[26px] sm:h-[26px]'}
                 />
               </span>
 
               <div className="flex-1 flex flex-col gap-xs min-w-0">
-                <div className="flex flex-wrap items-center gap-sm">
-                  <span className="font-title text-title-lg text-on-surface">
+                <div className="flex flex-wrap items-center gap-xs sm:gap-sm min-w-0">
+                  <span className="font-title text-title-lg text-on-surface min-w-0 [overflow-wrap:anywhere]">
                     {option.title}
                   </span>
                   {wasPreviouslyChosen ? (
-                    <span className="inline-flex items-center px-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                    <span className="inline-flex items-center max-w-full px-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm [overflow-wrap:anywhere]">
                       {t.addMethod.selectedTag}
                     </span>
                   ) : null}
                 </div>
-                <span className="font-body text-body-md text-on-surface-variant">
+                <span className="font-body text-body-md text-on-surface-variant min-w-0 [overflow-wrap:anywhere]">
                   {option.description}
                 </span>
               </div>
 
               <Icon
                 name="chevronRight"
-                className={`w-[22px] h-[22px] ${
+                className={`w-[22px] h-[22px] shrink-0 ${
                   isHighlighted ? 'text-primary' : 'text-on-surface-variant'
                 }`}
               />

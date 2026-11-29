@@ -72,14 +72,14 @@ export function StatusBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-xs px-md py-xs rounded-full font-label ${textTokenClass} shrink-0 ${cfg.classes} ${className}`}
+      className={`inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full font-label ${textTokenClass} whitespace-normal text-left ${cfg.classes} ${className}`}
     >
       <Icon
         name={cfg.icon}
         filled={cfg.filledIcon}
-        className={compact ? 'w-3.5 h-3.5' : 'w-4 h-4'}
+        className={`${compact ? 'w-3.5 h-3.5' : 'w-4 h-4'} shrink-0`}
       />
-      <span>{labelOverride ?? getStatusLabel(t, variant)}</span>
+      <span className="min-w-0 [overflow-wrap:anywhere]">{labelOverride ?? getStatusLabel(t, variant)}</span>
     </span>
   );
 }

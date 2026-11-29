@@ -64,8 +64,8 @@ export function WelcomeLanguagePage() {
         {statusAnnouncement}
       </p>
 
-      <div className="flex-1 flex flex-col justify-center gap-2xl my-sm">
-        <section className="flex flex-col gap-md">
+      <div className="flex-1 flex flex-col justify-center gap-xl sm:gap-2xl my-sm [@media(max-height:500px)]:gap-lg">
+        <section className="flex flex-col gap-md min-w-0">
           <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance [overflow-wrap:anywhere]">
             {t.welcome.headline}
           </h1>
@@ -76,11 +76,11 @@ export function WelcomeLanguagePage() {
 
         <section
           aria-labelledby="welcome-lang-heading"
-          className="flex flex-col gap-md"
+          className="flex flex-col gap-md min-w-0"
         >
           <h2
             id="welcome-lang-heading"
-            className="font-title text-title-md text-on-surface"
+            className="font-title text-title-md text-on-surface [overflow-wrap:anywhere]"
           >
             {t.welcome.chooseLangHeading}
           </h2>

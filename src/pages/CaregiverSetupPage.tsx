@@ -76,8 +76,8 @@ export function CaregiverSetupPage() {
         {statusAnnouncement}
       </p>
 
-      <div className="flex-1 flex flex-col justify-center gap-2xl my-sm">
-        <section className="flex flex-col gap-md">
+      <div className="flex-1 flex flex-col justify-center gap-xl sm:gap-2xl my-sm [@media(max-height:500px)]:gap-lg">
+        <section className="flex flex-col gap-md min-w-0">
           <h1 className="font-headline text-display-lg-mobile lg:text-headline-lg text-on-surface text-balance [overflow-wrap:anywhere]">
             {t.caregiverSetup.heading}
           </h1>
@@ -86,8 +86,8 @@ export function CaregiverSetupPage() {
           </p>
         </section>
 
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-xl">
-          <div className="flex flex-col gap-lg">
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-lg sm:gap-xl min-w-0">
+          <div className="flex flex-col gap-lg min-w-0">
             <FormField
               id="caregiver-member-name"
               name="memberDisplayName"
@@ -107,9 +107,9 @@ export function CaregiverSetupPage() {
             <div
               role="group"
               aria-label={t.caregiverSetup.suggestionsAria}
-              className="flex flex-wrap items-center gap-sm"
+              className="flex flex-wrap items-center gap-xs sm:gap-sm min-w-0"
             >
-              <span className="font-label text-label-sm text-outline">
+              <span className="font-label text-label-sm text-outline w-full sm:w-auto">
                 {t.caregiverSetup.quickFillLabel}
               </span>
               {t.caregiverSetup.suggestions.map((suggestion) => {
@@ -120,7 +120,7 @@ export function CaregiverSetupPage() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleSelectChip(suggestion)}
-                    className={`min-h-[44px] px-lg py-xs rounded-full border font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
+                    className={`min-h-[44px] max-w-full px-md sm:px-lg py-xs rounded-full border font-label text-label-md [overflow-wrap:anywhere] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                       isSelected
                         ? 'bg-primary-container text-on-primary-container border-primary'
                         : 'bg-surface-container-low border-outline-variant text-on-surface hover:bg-primary-container/50 hover:border-primary/40'

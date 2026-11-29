@@ -352,11 +352,11 @@ export function AddReminderTypePage() {
         stepTotal: 3,
       }}
     >
-      <section className="flex flex-col gap-xs">
-        <h1 className="font-headline text-headline-lg text-on-surface">
+      <section className="flex flex-col gap-xs min-w-0">
+        <h1 className="font-headline text-headline-lg text-on-surface [overflow-wrap:anywhere]">
           {t.addType.heading}
         </h1>
-        <p className="font-body text-body-md text-on-surface-variant">
+        <p className="font-body text-body-md text-on-surface-variant [overflow-wrap:anywhere]">
           {t.addType.subtitle}
         </p>
       </section>
@@ -370,7 +370,7 @@ export function AddReminderTypePage() {
       <form
         onSubmit={handleContinue}
         noValidate
-        className="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg sm:p-xl shadow-whisper flex flex-col gap-lg"
+        className="w-full min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-xl shadow-whisper flex flex-col gap-lg"
       >
         <ActionFeedbackBanner
           variant="error"

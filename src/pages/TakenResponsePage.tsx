@@ -54,17 +54,17 @@ export function TakenResponsePage() {
         <div className="flex-1 flex flex-col justify-between gap-2xl my-md">
           <section
             aria-label={t.takenResponse.notFoundAria}
-            className="flex flex-col items-center text-center gap-xl my-auto py-xl bg-surface-container-lowest border border-outline-variant rounded-lg p-2xl shadow-whisper"
+            className="flex flex-col items-center text-center gap-lg sm:gap-xl my-auto py-xl bg-surface-container-lowest border border-outline-variant rounded-lg p-lg sm:p-2xl shadow-whisper min-w-0"
           >
-            <div className="w-16 h-16 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
               <Icon name="info" className="w-8 h-8" />
             </div>
 
-            <div className="flex flex-col gap-sm max-w-sm">
-              <h1 className="font-headline text-headline-md text-on-surface">
+            <div className="flex flex-col gap-sm max-w-sm min-w-0">
+              <h1 className="font-headline text-headline-md text-on-surface [overflow-wrap:anywhere]">
                 {t.takenResponse.notFoundHeading}
               </h1>
-              <p className="font-body text-body-md text-on-surface-variant">
+              <p className="font-body text-body-md text-on-surface-variant [overflow-wrap:anywhere]">
                 {t.takenResponse.notFoundBody}
               </p>
             </div>
@@ -143,7 +143,7 @@ export function TakenResponsePage() {
           {/* Neutral Response Details Card */}
           <div
             aria-label={t.takenResponse.detailsAria}
-            className="w-full min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg sm:p-xl flex flex-col gap-sm shadow-whisper text-left"
+            className="w-full min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-xl flex flex-col gap-sm shadow-whisper text-left"
           >
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-xs sm:gap-md min-w-0">
               <span className="font-body text-body-md text-on-surface-variant shrink-0">
@@ -154,34 +154,34 @@ export function TakenResponsePage() {
               </span>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-xs sm:gap-md pt-sm border-t border-outline-variant/60">
-              <span className="font-body text-body-md text-on-surface-variant">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-xs sm:gap-md pt-sm border-t border-outline-variant/60 min-w-0">
+              <span className="font-body text-body-md text-on-surface-variant shrink-0">
                 {t.takenResponse.occurrenceDateField}
               </span>
-              <span className="font-title text-title-md text-on-surface">
+              <span className="font-title text-title-md text-on-surface sm:text-right min-w-0 [overflow-wrap:anywhere]">
                 {occurrenceDateDisplay}
               </span>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-xs sm:gap-md pt-sm border-t border-outline-variant/60">
-              <span className="font-body text-body-md text-on-surface-variant">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-xs sm:gap-md pt-sm border-t border-outline-variant/60 min-w-0">
+              <span className="font-body text-body-md text-on-surface-variant shrink-0">
                 {t.takenResponse.scheduledTimeField}
               </span>
-              <span className="font-title text-title-md text-on-surface tabular-nums [overflow-wrap:anywhere]">
+              <span className="font-title text-title-md text-on-surface tabular-nums sm:text-right min-w-0 [overflow-wrap:anywhere]">
                 {scheduledTimeDisplay}
               </span>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-xs sm:gap-md pt-sm border-t border-outline-variant/60">
-              <span className="font-body text-body-md text-on-surface-variant">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-xs sm:gap-md pt-sm border-t border-outline-variant/60 min-w-0">
+              <span className="font-body text-body-md text-on-surface-variant shrink-0">
                 {t.takenResponse.recordedAtField}
               </span>
-              <span className="font-title text-title-md text-on-surface tabular-nums">
+              <span className="font-title text-title-md text-on-surface tabular-nums sm:text-right min-w-0 [overflow-wrap:anywhere]">
                 {targetOccurrence.respondedAt ?? t.takenResponse.justNow}
               </span>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-xs sm:gap-md pt-sm border-t border-outline-variant/60">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-xs sm:gap-md pt-sm border-t border-outline-variant/60 min-w-0">
               <span className="font-body text-body-sm text-outline shrink-0">
                 {t.takenResponse.recordedFromField}
               </span>

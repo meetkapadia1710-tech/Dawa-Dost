@@ -179,15 +179,15 @@ export function SettingsPrivacyPage() {
         className="bg-surface-container-lowest border border-outline-variant rounded-lg divide-y divide-outline-variant shadow-whisper"
       >
         {/* App Language */}
-        <div className="p-lg sm:p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md">
-          <div className="flex flex-col gap-xs min-w-0">
+        <div className="p-md sm:p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md min-w-0">
+          <div className="flex flex-col gap-xs min-w-0 flex-1">
             <span
               id="settings-language-label"
-              className="font-title text-title-md text-on-surface"
+              className="font-title text-title-md text-on-surface [overflow-wrap:anywhere]"
             >
               {t.settings.languageLabel}
             </span>
-            <span className="font-body text-body-sm text-on-surface-variant">
+            <span className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
               {isHindi ? t.settings.languageDescHi : t.settings.languageDescEn}
             </span>
           </div>
@@ -195,7 +195,7 @@ export function SettingsPrivacyPage() {
           <div
             role="group"
             aria-labelledby="settings-language-label"
-            className="inline-flex self-start sm:self-center shrink-0 rounded-md border border-outline-variant bg-surface-container-low p-xs gap-xs"
+            className="inline-flex flex-wrap w-full sm:w-auto sm:shrink-0 rounded-md border border-outline-variant bg-surface-container-low p-xs gap-xs max-w-full"
           >
             <button
               type="button"
@@ -205,7 +205,7 @@ export function SettingsPrivacyPage() {
                 setStatusVariant('success');
                 setStatusAnnouncement(t.settings.englishBtn);
               }}
-              className={`min-h-[44px] px-lg py-xs rounded-sm font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+              className={`flex-1 sm:flex-initial min-h-[44px] px-md sm:px-lg py-xs rounded-sm font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
                 !isHindi
                   ? 'bg-primary text-on-primary shadow-whisper'
                   : 'text-on-surface hover:bg-surface-container'
@@ -221,7 +221,7 @@ export function SettingsPrivacyPage() {
                 setStatusVariant('success');
                 setStatusAnnouncement(t.settings.hindiBtn);
               }}
-              className={`min-h-[44px] px-lg py-xs rounded-sm font-label text-label-md font-devanagari transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+              className={`flex-1 sm:flex-initial min-h-[44px] px-md sm:px-lg py-xs rounded-sm font-label text-label-md font-devanagari transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
                 isHindi
                   ? 'bg-primary text-on-primary shadow-whisper'
                   : 'text-on-surface hover:bg-surface-container'
@@ -233,7 +233,7 @@ export function SettingsPrivacyPage() {
         </div>
 
         {/* Spoken Prompts */}
-        <div className="p-lg sm:p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <div className="p-md sm:p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md min-w-0">
           <div className="flex flex-col gap-xs min-w-0">
             <span
               id="settings-spoken-label"
@@ -292,18 +292,18 @@ export function SettingsPrivacyPage() {
         </div>
 
         {/* Browser Notifications (Optional, Privacy-Preserving) */}
-        <div className="p-lg sm:p-xl flex flex-col gap-md">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
-            <div className="flex flex-col gap-xs min-w-0">
+        <div className="p-md sm:p-xl flex flex-col gap-md min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-md min-w-0">
+            <div className="flex flex-col gap-xs min-w-0 flex-1">
               <span
                 id="settings-notifications-label"
-                className="font-title text-title-md text-on-surface"
+                className="font-title text-title-md text-on-surface [overflow-wrap:anywhere]"
               >
                 {t.settings.notificationsLabel}
               </span>
               <span
                 id="settings-notifications-desc"
-                className="font-body text-body-sm text-on-surface-variant"
+                className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]"
               >
                 {t.settings.notificationsDesc}{' '}
                 <span className="text-outline">{notificationsStatusNote}</span>
@@ -347,22 +347,22 @@ export function SettingsPrivacyPage() {
                 </button>
               </div>
             ) : (
-              <span className="self-start sm:self-center shrink-0 rounded-full bg-surface-container-low border border-outline-variant px-md py-xs font-label text-label-md text-on-surface-variant">
+              <span className="self-start sm:self-center max-w-full rounded-full bg-surface-container-low border border-outline-variant px-md py-xs font-label text-label-md text-on-surface-variant [overflow-wrap:anywhere]">
                 {t.settings.notificationsUnavailableBadge}
               </span>
             )}
           </div>
 
-          <div className="rounded-md bg-surface-container-low px-md py-sm flex items-start gap-sm">
+          <div className="rounded-md bg-surface-container-low px-md py-sm flex items-start gap-sm min-w-0">
             <Icon
               name="schedule"
               className="w-5 h-5 text-secondary shrink-0 mt-0.5"
             />
-            <div className="flex flex-col gap-0.5 min-w-0">
-              <span className="font-label text-label-md text-on-surface">
+            <div className="flex flex-col gap-0.5 min-w-0 flex-1">
+              <span className="font-label text-label-md text-on-surface [overflow-wrap:anywhere]">
                 {t.settings.tabOpenLimitHeading}
               </span>
-              <span className="font-body text-body-sm text-on-surface-variant">
+              <span className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
                 {t.settings.tabOpenLimitBody}
               </span>
             </div>
@@ -370,18 +370,18 @@ export function SettingsPrivacyPage() {
         </div>
 
         {/* Hide Medicine Details (Display Setting Only) */}
-        <div className="p-lg sm:p-xl flex flex-col gap-md">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
-            <div className="flex flex-col gap-xs min-w-0">
+        <div className="p-md sm:p-xl flex flex-col gap-md min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-md min-w-0">
+            <div className="flex flex-col gap-xs min-w-0 flex-1">
               <span
                 id="settings-hide-details-label"
-                className="font-title text-title-md text-on-surface"
+                className="font-title text-title-md text-on-surface [overflow-wrap:anywhere]"
               >
                 {t.hideDetails.settingsLabel}
               </span>
               <span
                 id="settings-hide-details-desc"
-                className="font-body text-body-sm text-on-surface-variant"
+                className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]"
               >
                 {t.hideDetails.settingsDesc}
               </span>
@@ -429,44 +429,44 @@ export function SettingsPrivacyPage() {
       {/* Demo Data Storage Explanation */}
       <section
         aria-labelledby="about-demo-data-heading"
-        className="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl flex flex-col gap-md shadow-whisper"
+        className="bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-xl flex flex-col gap-md shadow-whisper min-w-0"
       >
-        <div className="flex items-center gap-sm">
-          <Icon name="devices" className="w-5 h-5 text-secondary" />
+        <div className="flex items-center gap-sm min-w-0">
+          <Icon name="devices" className="w-5 h-5 text-secondary shrink-0" />
           <h2
             id="about-demo-data-heading"
-            className="font-title text-title-md text-on-surface"
+            className="font-title text-title-md text-on-surface [overflow-wrap:anywhere]"
           >
             {t.settings.aboutHeading}
           </h2>
         </div>
 
-        <p className="font-body text-body-md text-on-surface-variant">
+        <p className="font-body text-body-md text-on-surface-variant [overflow-wrap:anywhere]">
           {t.settings.aboutBody}
         </p>
 
-        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-sm pt-sm border-t border-outline-variant/60 font-body text-body-sm">
-          <div className="rounded-md bg-surface-container-low px-md py-sm">
-            <dt className="font-label text-label-sm text-outline">
+        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-sm pt-sm border-t border-outline-variant/60 font-body text-body-sm min-w-0">
+          <div className="rounded-md bg-surface-container-low px-md py-sm min-w-0">
+            <dt className="font-label text-label-sm text-outline [overflow-wrap:anywhere]">
               {t.settings.profileStatLabel}
             </dt>
             <dd className="font-semibold text-on-surface [overflow-wrap:anywhere]">
               {memberName || t.settings.noneSet}
             </dd>
           </div>
-          <div className="rounded-md bg-surface-container-low px-md py-sm">
-            <dt className="font-label text-label-sm text-outline">
+          <div className="rounded-md bg-surface-container-low px-md py-sm min-w-0">
+            <dt className="font-label text-label-sm text-outline [overflow-wrap:anywhere]">
               {t.settings.remindersStatLabel}
             </dt>
             <dd className="font-semibold text-on-surface tabular-nums">
               {state.reminders.length}
             </dd>
           </div>
-          <div className="rounded-md bg-surface-container-low px-md py-sm">
-            <dt className="font-label text-label-sm text-outline">
+          <div className="rounded-md bg-surface-container-low px-md py-sm min-w-0">
+            <dt className="font-label text-label-sm text-outline [overflow-wrap:anywhere]">
               {t.settings.spokenStatLabel}
             </dt>
-            <dd className="font-semibold text-on-surface">
+            <dd className="font-semibold text-on-surface [overflow-wrap:anywhere]">
               {spokenPromptsEnabled ? t.settings.onText : t.settings.offText}
             </dd>
           </div>
@@ -476,21 +476,21 @@ export function SettingsPrivacyPage() {
       {/* Browser Storage Status & Recovery */}
       <section
         aria-labelledby="storage-status-heading"
-        className="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg sm:p-xl flex flex-col gap-md shadow-whisper"
+        className="bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-xl flex flex-col gap-md shadow-whisper min-w-0"
       >
-        <div className="flex flex-wrap items-center justify-between gap-sm">
-          <div className="flex items-center gap-sm min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-sm min-w-0">
+          <div className="flex items-center gap-sm min-w-0 flex-1">
             <Icon name="devices" className="w-5 h-5 text-secondary shrink-0" />
             <h2
               id="storage-status-heading"
-              className="font-title text-title-md text-on-surface"
+              className="font-title text-title-md text-on-surface [overflow-wrap:anywhere]"
             >
               {t.storage.settingsCardHeading}
             </h2>
           </div>
 
           <span
-            className={`inline-flex items-center gap-xs px-md py-xs rounded-full font-label text-label-sm ${
+            className={`inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full font-label text-label-sm [overflow-wrap:anywhere] ${
               storageHealth.mode === 'ok'
                 ? 'bg-success-container text-on-success-container'
                 : 'bg-warning-container text-on-warning-container'
@@ -569,52 +569,52 @@ export function SettingsPrivacyPage() {
       {/* Voice Input & Microphone Privacy Explanation */}
       <section
         aria-labelledby="voice-privacy-heading"
-        className="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg sm:p-xl flex flex-col gap-md shadow-whisper"
+        className="bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-xl flex flex-col gap-md shadow-whisper min-w-0"
       >
-        <div className="flex items-center gap-sm">
-          <Icon name="mic" className="w-5 h-5 text-secondary" />
+        <div className="flex items-center gap-sm min-w-0">
+          <Icon name="mic" className="w-5 h-5 text-secondary shrink-0" />
           <h2
             id="voice-privacy-heading"
-            className="font-title text-title-md text-on-surface"
+            className="font-title text-title-md text-on-surface [overflow-wrap:anywhere]"
           >
             {t.settings.voicePrivacyHeading}
           </h2>
         </div>
 
-        <div className="flex flex-col gap-sm">
-          <div className="rounded-md bg-surface-container-low px-md py-sm flex flex-col gap-0.5">
-            <span className="font-label text-label-md text-on-surface">
+        <div className="flex flex-col gap-sm min-w-0">
+          <div className="rounded-md bg-surface-container-low px-md py-sm flex flex-col gap-0.5 min-w-0">
+            <span className="font-label text-label-md text-on-surface [overflow-wrap:anywhere]">
               {t.settings.voicePrivacyMicTitle}
             </span>
-            <p className="font-body text-body-sm text-on-surface-variant">
+            <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
               {t.settings.voicePrivacyMicBody}
             </p>
           </div>
 
-          <div className="rounded-md bg-surface-container-low px-md py-sm flex flex-col gap-0.5">
-            <span className="font-label text-label-md text-on-surface">
+          <div className="rounded-md bg-surface-container-low px-md py-sm flex flex-col gap-0.5 min-w-0">
+            <span className="font-label text-label-md text-on-surface [overflow-wrap:anywhere]">
               {t.settings.voicePrivacySpeechTitle}
             </span>
-            <p className="font-body text-body-sm text-on-surface-variant">
+            <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
               {t.settings.voicePrivacySpeechBody}
             </p>
           </div>
 
-          <div className="rounded-md bg-surface-container-low px-md py-sm flex flex-col gap-0.5">
-            <span className="font-label text-label-md text-on-surface">
+          <div className="rounded-md bg-surface-container-low px-md py-sm flex flex-col gap-0.5 min-w-0">
+            <span className="font-label text-label-md text-on-surface [overflow-wrap:anywhere]">
               {t.settings.voicePrivacyFallbackTitle}
             </span>
-            <p className="font-body text-body-sm text-on-surface-variant">
+            <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
               {t.settings.voicePrivacyFallbackBody}
             </p>
           </div>
         </div>
 
-        <div className="rounded-md border border-outline-variant/80 px-md py-sm flex flex-col gap-0.5">
-          <span className="font-label text-label-sm text-outline">
+        <div className="rounded-md border border-outline-variant/80 px-md py-sm flex flex-col gap-0.5 min-w-0">
+          <span className="font-label text-label-sm text-outline [overflow-wrap:anywhere]">
             {t.settings.voicePrivacyStatusLabel}
           </span>
-          <span className="font-body text-body-sm font-medium text-on-surface">
+          <span className="font-body text-body-sm font-medium text-on-surface [overflow-wrap:anywhere]">
             {!speechInputSupported
               ? t.settings.voiceStatusUnsupported
               : micPermission === 'granted'
@@ -631,24 +631,24 @@ export function SettingsPrivacyPage() {
       {/* Offline Use & App Installation */}
       <section
         aria-labelledby="offline-install-heading"
-        className="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg sm:p-xl flex flex-col gap-md shadow-whisper"
+        className="bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-xl flex flex-col gap-md shadow-whisper min-w-0"
       >
-        <div className="flex flex-wrap items-center justify-between gap-sm">
-          <div className="flex items-center gap-sm min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-sm min-w-0">
+          <div className="flex items-center gap-sm min-w-0 flex-1">
             <Icon
               name={isOnline ? 'devices' : 'wifiOff'}
               className="w-5 h-5 text-secondary shrink-0"
             />
             <h2
               id="offline-install-heading"
-              className="font-title text-title-md text-on-surface"
+              className="font-title text-title-md text-on-surface [overflow-wrap:anywhere]"
             >
               {t.pwa.settingsHeading}
             </h2>
           </div>
           <span
             data-testid="settings-connection-status"
-            className={`inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm ${
+            className={`inline-flex items-center max-w-full px-sm py-xs rounded-full font-label text-label-sm [overflow-wrap:anywhere] ${
               isOnline
                 ? 'bg-success-container text-on-success-container'
                 : 'bg-secondary-container text-on-secondary-container'
@@ -658,29 +658,29 @@ export function SettingsPrivacyPage() {
           </span>
         </div>
 
-        <div className="flex flex-col gap-sm">
-          <div className="rounded-md bg-surface-container-low px-md py-sm">
-            <p className="font-body text-body-sm text-on-surface-variant">
+        <div className="flex flex-col gap-sm min-w-0">
+          <div className="rounded-md bg-surface-container-low px-md py-sm min-w-0">
+            <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
               {t.pwa.offlineCapabilitiesBody}
             </p>
           </div>
 
-          <div className="rounded-md bg-surface-container-low px-md py-sm">
-            <p className="font-body text-body-sm text-on-surface-variant">
+          <div className="rounded-md bg-surface-container-low px-md py-sm min-w-0">
+            <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
               {t.pwa.voiceOfflineSettingsNote}
             </p>
           </div>
 
-          <div className="rounded-md bg-surface-container-low px-md py-sm">
-            <p className="font-body text-body-sm text-on-surface-variant">
+          <div className="rounded-md bg-surface-container-low px-md py-sm min-w-0">
+            <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
               {t.pwa.closedAppLimitationNote}
             </p>
           </div>
         </div>
 
         {swUpdateAvailable ? (
-          <div className="rounded-md border border-primary/25 bg-primary-container/35 px-md py-sm flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
-            <p className="font-body text-body-sm text-on-surface">
+          <div className="rounded-md border border-primary/25 bg-primary-container/35 px-md py-sm flex flex-col sm:flex-row sm:items-center justify-between gap-sm min-w-0">
+            <p className="font-body text-body-sm text-on-surface min-w-0 [overflow-wrap:anywhere]">
               {t.pwa.updateReadyBody}
             </p>
             <Button
@@ -689,7 +689,7 @@ export function SettingsPrivacyPage() {
               size="sm"
               leadingIcon="refresh"
               onClick={applyServiceWorkerUpdate}
-              className="self-start sm:self-center shrink-0"
+              className="w-full sm:w-auto sm:shrink-0"
             >
               {t.pwa.reloadToUpdateBtn}
             </Button>
@@ -698,11 +698,11 @@ export function SettingsPrivacyPage() {
 
         <div
           aria-label={t.pwa.installCardAria}
-          className="rounded-md border border-outline-variant/80 px-md py-sm flex flex-col gap-sm"
+          className="rounded-md border border-outline-variant/80 px-md py-sm flex flex-col gap-sm min-w-0"
         >
           {canInstall ? (
             <>
-              <p className="font-body text-body-sm text-on-surface-variant">
+              <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
                 {t.pwa.installAvailableNote}
               </p>
               <div>
@@ -721,17 +721,18 @@ export function SettingsPrivacyPage() {
                       setStatusAnnouncement(t.pwa.installDismissedBanner);
                     }
                   }}
+                  className="w-full sm:w-auto"
                 >
                   {t.pwa.installAppBtn}
                 </Button>
               </div>
             </>
           ) : isStandalone ? (
-            <p className="font-body text-body-sm text-on-surface font-medium">
+            <p className="font-body text-body-sm text-on-surface font-medium [overflow-wrap:anywhere]">
               {t.pwa.installedStatusNote}
             </p>
           ) : (
-            <p className="font-body text-body-sm text-on-surface-variant">
+            <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
               {t.pwa.installGuidanceNote}
             </p>
           )}

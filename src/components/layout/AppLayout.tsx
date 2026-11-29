@@ -37,30 +37,30 @@ export function AppLayout({ mode, flowHeader, children }: AppLayoutProps) {
 
   if (mode === 'app') {
     return (
-      <div className="min-h-screen flex flex-col lg:flex-row bg-surface text-on-surface">
+      <div className="min-h-screen min-h-[100dvh] flex flex-col lg:flex-row bg-surface text-on-surface">
         {skipLink}
         <SideNavigation />
 
-        <div className="flex-1 flex flex-col min-w-0 pb-40 sm:pb-24 lg:pb-2xl">
+        <div className="flex-1 flex flex-col min-w-0 pb-[calc(11.5rem+env(safe-area-inset-bottom))] sm:pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:pb-2xl [@media(max-height:500px)]:pb-[calc(8.5rem+env(safe-area-inset-bottom))] sm:[@media(max-height:500px)]:pb-[calc(5.25rem+env(safe-area-inset-bottom))]">
           <AppHeader />
 
           <main
             id="main-content"
             tabIndex={-1}
-            className="flex-1 px-[clamp(1rem,3vw,2rem)] py-xl max-w-4xl mx-auto w-full flex flex-col gap-xl focus:outline-none"
+            className="flex-1 pl-[max(clamp(1rem,3vw,2rem),env(safe-area-inset-left))] pr-[max(clamp(1rem,3vw,2rem),env(safe-area-inset-right))] py-lg sm:py-xl max-w-5xl mx-auto w-full min-w-0 flex flex-col gap-lg sm:gap-xl focus:outline-none"
           >
             <OfflineSupportBanner />
             <StorageStatusBanner />
             {children}
           </main>
 
-          <div className="px-[clamp(1rem,3vw,2rem)] max-w-4xl mx-auto w-full">
+          <div className="pl-[max(clamp(1rem,3vw,2rem),env(safe-area-inset-left))] pr-[max(clamp(1rem,3vw,2rem),env(safe-area-inset-right))] max-w-5xl mx-auto w-full min-w-0">
             <AppFooter compact />
           </div>
         </div>
 
         {/* Prominent Add reminder action docked cleanly above mobile bottom navigation */}
-        <div className="sm:hidden fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-20">
+        <div className="sm:hidden fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] [@media(max-height:500px)]:bottom-[calc(3.75rem+env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-20 max-w-[calc(100vw-2rem-env(safe-area-inset-left)-env(safe-area-inset-right))]">
           <ButtonLink
             to={ROUTES.addMethod}
             state={{ freshAdd: true }}
@@ -69,7 +69,7 @@ export function AppLayout({ mode, flowHeader, children }: AppLayoutProps) {
             size="md"
             pill
             leadingIcon="mic"
-            className="shadow-md px-lg"
+            className="shadow-md px-lg [@media(max-height:500px)]:min-h-[44px] [@media(max-height:500px)]:py-xs"
           >
             {t.common.addReminder}
           </ButtonLink>
@@ -81,15 +81,15 @@ export function AppLayout({ mode, flowHeader, children }: AppLayoutProps) {
   }
 
   return (
-    <div className="min-h-screen bg-surface text-on-surface">
+    <div className="min-h-screen min-h-[100dvh] bg-surface text-on-surface">
       {skipLink}
-      <div className="min-h-screen flex flex-col justify-between px-[clamp(1rem,4vw,2rem)] py-xl max-w-xl mx-auto">
+      <div className="min-h-screen min-h-[100dvh] flex flex-col justify-between pl-[max(clamp(1rem,4vw,2rem),env(safe-area-inset-left))] pr-[max(clamp(1rem,4vw,2rem),env(safe-area-inset-right))] pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:py-xl [@media(max-height:500px)]:py-md max-w-[38rem] mx-auto w-full min-w-0">
         {flowHeader ? <FlowHeader {...flowHeader} /> : <FlowHeader />}
 
         <main
           id="main-content"
           tabIndex={-1}
-          className="flex-1 flex flex-col gap-xl my-lg focus:outline-none"
+          className="flex-1 flex flex-col gap-lg sm:gap-xl my-md sm:my-lg min-w-0 focus:outline-none"
         >
           <OfflineSupportBanner />
           <StorageStatusBanner />

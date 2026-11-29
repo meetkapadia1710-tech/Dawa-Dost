@@ -25,7 +25,7 @@ export function HideDetailsControl({ className = '' }: HideDetailsControlProps) 
       aria-label={
         isHidden ? t.hideDetails.showAriaLabel : t.hideDetails.hideAriaLabel
       }
-      className={`inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-full border font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
+      className={`inline-flex items-center gap-xs min-h-[44px] max-w-full text-left px-md py-xs rounded-full border font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
         isHidden
           ? 'bg-secondary-container border-secondary/40 text-on-secondary-container hover:opacity-95'
           : 'bg-surface-container-lowest border-outline-variant text-on-surface hover:bg-surface-container-low'
@@ -35,7 +35,7 @@ export function HideDetailsControl({ className = '' }: HideDetailsControlProps) 
         name={isHidden ? 'visibility' : 'visibilityOff'}
         className="w-4 h-4 shrink-0"
       />
-      <span>
+      <span className="min-w-0 [overflow-wrap:anywhere]">
         {isHidden ? t.hideDetails.showDetailsBtn : t.hideDetails.hideDetailsBtn}
       </span>
     </button>
@@ -60,8 +60,8 @@ export function HideDetailsNotice() {
       icon="visibilityOff"
       title={t.hideDetails.noticeTitle}
     >
-      <div className="flex flex-col gap-sm">
-        <p>{t.hideDetails.noticeBody}</p>
+      <div className="flex flex-col gap-sm min-w-0">
+        <p className="min-w-0 [overflow-wrap:anywhere]">{t.hideDetails.noticeBody}</p>
         <div>
           <Button
             type="button"

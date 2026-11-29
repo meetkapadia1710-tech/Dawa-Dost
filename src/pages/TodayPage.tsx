@@ -270,12 +270,12 @@ export function TodayPage() {
   return (
     <AppLayout mode="app">
       {/* Greeting & Demo Profile Context */}
-      <section className="flex flex-col gap-sm">
-        <div className="flex flex-wrap items-center justify-between gap-sm">
-          <h1 className="font-headline text-headline-lg text-on-surface">
+      <section className="flex flex-col gap-sm min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-sm min-w-0">
+          <h1 className="font-headline text-headline-lg text-on-surface min-w-0 [overflow-wrap:anywhere]">
             {greeting}
           </h1>
-          <div className="flex flex-wrap items-center gap-xs">
+          <div className="flex flex-wrap items-center gap-xs max-w-full">
             {canInstall ? (
               <Button
                 type="button"
@@ -291,7 +291,7 @@ export function TodayPage() {
             <DemoDataLabel variant="badge" />
           </div>
         </div>
-        <p className="font-body text-body-md text-on-surface-variant [overflow-wrap:anywhere]">
+        <p className="font-body text-body-md text-on-surface-variant max-w-prose [overflow-wrap:anywhere]">
           {isDemoProfile
             ? t.today.demoProfileSubline(memberName)
             : memberName
@@ -330,20 +330,20 @@ export function TodayPage() {
       {state.reminders.length > 0 && !previewEmpty ? (
         <section
           aria-label={t.today.summaryAria}
-          className="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md shadow-whisper"
+          className="bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-lg flex flex-col md:flex-row md:items-center justify-between gap-md min-w-0 shadow-whisper"
         >
-          <div className="flex items-start gap-md min-w-0">
+          <div className="flex items-start gap-sm sm:gap-md min-w-0 flex-1">
             <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-container text-on-primary-container shrink-0">
               <Icon name="eventNote" className="w-5 h-5" />
             </span>
-            <div className="flex flex-col gap-xs min-w-0">
-              <h2 className="font-title text-title-md text-on-surface">
+            <div className="flex flex-col gap-xs min-w-0 flex-1">
+              <h2 className="font-title text-title-md text-on-surface [overflow-wrap:anywhere]">
                 {t.today.summaryHeading}
               </h2>
-              <p className="font-body text-body-sm text-on-surface-variant">
+              <p className="font-body text-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
                 {summaryText}
               </p>
-              <p className="font-body text-body-sm text-outline">
+              <p className="font-body text-body-sm text-outline [overflow-wrap:anywhere]">
                 {state.preferences.spokenPromptsEnabled
                   ? t.today.demoAudioNoteOn
                   : t.today.demoAudioNoteMuted}
@@ -351,7 +351,7 @@ export function TodayPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-sm shrink-0">
+          <div className="flex flex-wrap items-center gap-sm max-w-full md:shrink-0">
             {demoTargetItem ? (
               <ButtonLink
                 to={`${ROUTES.reminderDue}?occurrenceId=${encodeURIComponent(demoTargetItem.occurrence.id)}&id=${encodeURIComponent(demoTargetItem.reminder.id)}`}
@@ -374,7 +374,7 @@ export function TodayPage() {
                 variant="accent"
                 size="sm"
                 leadingIcon="notificationsActive"
-                className="min-h-[44px] px-lg shrink-0"
+                className="w-full sm:w-auto min-h-[44px] px-lg"
               >
                 {t.today.tryDemoCta}
               </ButtonLink>
@@ -387,7 +387,7 @@ export function TodayPage() {
                 size="sm"
                 leadingIcon="refresh"
                 onClick={handleResetDemo}
-                className="min-h-[44px] px-md shrink-0"
+                className="w-full sm:w-auto min-h-[44px] px-md"
               >
                 {t.common.resetDemo}
               </Button>
@@ -506,7 +506,11 @@ export function TodayPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 xl:grid-cols-2 gap-md">
+              <div
+                className={`grid gap-md ${
+                  dueTodayItems.length > 1 ? 'grid-cols-1 xl:grid-cols-2' : 'grid-cols-1'
+                }`}
+              >
                 {dueTodayItems.map(
                   ({
                     occurrence,
@@ -564,7 +568,11 @@ export function TodayPage() {
                   {t.timeGroups[groupKey]}
                 </h2>
 
-                <div className="grid grid-cols-1 xl:grid-cols-2 gap-md">
+                <div
+                  className={`grid gap-md ${
+                    items.length > 1 ? 'grid-cols-1 xl:grid-cols-2' : 'grid-cols-1'
+                  }`}
+                >
                   {items.map(
                     ({
                       occurrence,

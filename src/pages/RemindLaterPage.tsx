@@ -130,20 +130,20 @@ export function RemindLaterPage() {
         <div className="flex-1 flex flex-col justify-between gap-2xl my-md">
           <section
             aria-labelledby="remind-later-missing-heading"
-            className="flex flex-col items-center text-center gap-xl my-auto bg-surface-container-lowest border border-outline-variant rounded-lg p-2xl shadow-whisper"
+            className="flex flex-col items-center text-center gap-lg sm:gap-xl my-auto bg-surface-container-lowest border border-outline-variant rounded-lg p-lg sm:p-2xl shadow-whisper min-w-0"
           >
-            <div className="w-16 h-16 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
               <Icon name="schedule" className="w-8 h-8" />
             </div>
 
-            <div className="flex flex-col gap-sm max-w-sm">
+            <div className="flex flex-col gap-sm max-w-sm min-w-0">
               <h1
                 id="remind-later-missing-heading"
-                className="font-headline text-headline-md text-on-surface"
+                className="font-headline text-headline-md text-on-surface [overflow-wrap:anywhere]"
               >
                 {t.remindLater.notFoundHeading}
               </h1>
-              <p className="font-body text-body-md text-on-surface-variant">
+              <p className="font-body text-body-md text-on-surface-variant [overflow-wrap:anywhere]">
                 {t.remindLater.notFoundBody}
               </p>
             </div>
@@ -230,7 +230,7 @@ export function RemindLaterPage() {
               <span className="font-label text-label-sm uppercase tracking-wider text-outline">
                 {t.remindLater.detailsLabel}
               </span>
-              <dl className="flex flex-col gap-sm font-body text-body-md">
+              <dl className="flex flex-col gap-sm font-body text-body-md min-w-0">
                 <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-xs sm:gap-md min-w-0">
                   <dt className="text-on-surface-variant shrink-0">
                     {t.takenResponse.medicineField}
@@ -247,37 +247,37 @@ export function RemindLaterPage() {
                     {confirmedState.doseText}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-md">
-                  <dt className="text-on-surface-variant">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-xs sm:gap-md min-w-0">
+                  <dt className="text-on-surface-variant shrink-0">
                     {t.remindLater.occurrenceDateField}
                   </dt>
-                  <dd className="text-right text-on-surface">
+                  <dd className="sm:text-right text-on-surface min-w-0 [overflow-wrap:anywhere]">
                     {formatDateKeyDisplay(confirmedState.occurrenceDate, language)}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-md">
-                  <dt className="text-on-surface-variant">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-xs sm:gap-md min-w-0">
+                  <dt className="text-on-surface-variant shrink-0">
                     {t.remindLater.newTimeField}
                   </dt>
-                  <dd className="text-right font-semibold text-primary tabular-nums">
+                  <dd className="sm:text-right font-semibold text-primary tabular-nums min-w-0 [overflow-wrap:anywhere]">
                     {confirmedState.deferredDate !== confirmedState.occurrenceDate
                       ? `${formatDateKeyDisplay(confirmedState.deferredDate, language)}, ${deferredTimeFormatted}`
                       : deferredTimeFormatted}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-md">
-                  <dt className="text-on-surface-variant">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-xs sm:gap-md min-w-0">
+                  <dt className="text-on-surface-variant shrink-0">
                     {t.remindLater.originalTimeField}
                   </dt>
-                  <dd className="text-right text-on-surface tabular-nums">
+                  <dd className="sm:text-right text-on-surface tabular-nums min-w-0 [overflow-wrap:anywhere]">
                     {originalTimeFormatted}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-md">
-                  <dt className="text-on-surface-variant">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-xs sm:gap-md min-w-0">
+                  <dt className="text-on-surface-variant shrink-0">
                     {t.remindLater.responseRecordedField}
                   </dt>
-                  <dd className="text-right font-semibold text-on-warning-container">
+                  <dd className="sm:text-right font-semibold text-on-warning-container min-w-0 [overflow-wrap:anywhere]">
                     {t.remindLater.responseRecordedVal(confirmedState.recordedAt)}
                   </dd>
                 </div>
@@ -458,28 +458,28 @@ export function RemindLaterPage() {
         aria-labelledby="remind-later-heading"
         className="flex-1 flex flex-col gap-xl my-auto py-sm"
       >
-        <header className="flex flex-col gap-sm">
-          <div className="inline-flex items-center gap-sm self-start px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">
-            <Icon name="snooze" className="w-4 h-4" />
-            <span>{t.remindLater.badgeLabel}</span>
+        <header className="flex flex-col gap-sm min-w-0">
+          <div className="inline-flex items-center gap-sm self-start max-w-full px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">
+            <Icon name="snooze" className="w-4 h-4 shrink-0" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">{t.remindLater.badgeLabel}</span>
           </div>
           <h1
             id="remind-later-heading"
-            className="font-headline text-display-lg-mobile lg:text-headline-lg text-on-surface"
+            className="font-headline text-display-lg-mobile lg:text-headline-lg text-on-surface [overflow-wrap:anywhere]"
           >
             {t.remindLater.chooserHeading}
           </h1>
-          <p className="font-body text-body-md text-on-surface-variant">
+          <p className="font-body text-body-md text-on-surface-variant [overflow-wrap:anywhere]">
             {t.remindLater.chooserSubtitle}
           </p>
         </header>
 
         <div
           aria-label={t.remindLater.selectedReminderAria}
-          className="w-full min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg sm:p-xl shadow-whisper flex flex-col gap-xs"
+          className="w-full min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-xl shadow-whisper flex flex-col gap-xs"
         >
-          <div className="flex flex-wrap items-center justify-between gap-xs">
-            <span className="font-label text-label-sm uppercase tracking-wider text-outline">
+          <div className="flex flex-wrap items-center justify-between gap-xs min-w-0">
+            <span className="font-label text-label-sm uppercase tracking-wider text-outline [overflow-wrap:anywhere]">
               {t.remindLater.scheduledSectionLabel}
             </span>
             {isDemo ? (
@@ -494,7 +494,7 @@ export function RemindLaterPage() {
             <p className="font-title text-title-lg text-on-surface min-w-0 flex-1 [overflow-wrap:anywhere]">
               {reminder.medicineName}
             </p>
-            <p className="font-label text-label-lg text-primary tabular-nums shrink-0 [overflow-wrap:anywhere]">
+            <p className="font-label text-label-lg text-primary tabular-nums max-w-full [overflow-wrap:anywhere]">
               {originalScheduledDisplay}
             </p>
           </div>
@@ -522,7 +522,7 @@ export function RemindLaterPage() {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="w-full min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg sm:p-xl shadow-whisper flex flex-col gap-xl"
+          className="w-full min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-md sm:p-xl shadow-whisper flex flex-col gap-lg sm:gap-xl"
         >
           <FormField
             inputRef={dateInputRef}

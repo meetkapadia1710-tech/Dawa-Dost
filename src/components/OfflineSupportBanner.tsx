@@ -43,18 +43,18 @@ export function OfflineSupportBanner() {
           data-testid="due-nav-banner"
           className="flex flex-wrap items-center justify-between gap-sm rounded-lg border border-primary/30 bg-primary-container/35 px-md py-sm text-on-surface"
         >
-          <div className="flex items-center gap-sm min-w-0">
+          <div className="flex items-center gap-sm min-w-0 flex-1">
             <Icon
               name="notificationsActive"
               className="w-5 h-5 text-primary shrink-0"
             />
-            <span className="font-body text-body-sm font-medium text-on-surface">
+            <span className="font-body text-body-sm font-medium text-on-surface min-w-0 [overflow-wrap:anywhere]">
               {t.today.dueAlertBanner(dueTodayCount)}
             </span>
           </div>
           <Link
             to={ROUTES.today}
-            className="inline-flex items-center min-h-[44px] font-label text-label-md text-primary hover:underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            className="inline-flex items-center min-h-[44px] max-w-full font-label text-label-md text-primary hover:underline rounded-sm [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
           >
             {t.today.dueAlertChooseLink}
           </Link>
@@ -66,13 +66,13 @@ export function OfflineSupportBanner() {
           role="status"
           aria-live="polite"
           data-testid="offline-status-banner"
-          className="flex items-start gap-sm rounded-lg border border-outline-variant bg-surface-container-low px-md py-sm text-on-surface"
+          className="flex items-start gap-sm min-w-0 rounded-lg border border-outline-variant bg-surface-container-low px-md py-sm text-on-surface"
         >
           <Icon
             name="wifiOff"
             className="w-5 h-5 mt-0.5 text-secondary shrink-0"
           />
-          <p className="font-body text-body-sm text-on-surface-variant min-w-0">
+          <p className="font-body text-body-sm text-on-surface-variant min-w-0 [overflow-wrap:anywhere]">
             <span className="font-medium text-on-surface">
               {t.pwa.offlineBannerTitle}
               {' — '}
@@ -87,11 +87,11 @@ export function OfflineSupportBanner() {
           role="status"
           aria-live="polite"
           data-testid="sw-update-banner"
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-sm rounded-lg border border-primary/25 bg-primary-container/40 px-md py-sm text-on-surface"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-sm min-w-0 rounded-lg border border-primary/25 bg-primary-container/40 px-md py-sm text-on-surface"
         >
-          <div className="flex items-start gap-sm min-w-0">
+          <div className="flex items-start gap-sm min-w-0 flex-1">
             <Icon name="refresh" className="w-5 h-5 mt-0.5 text-primary shrink-0" />
-            <p className="font-body text-body-sm text-on-surface min-w-0">
+            <p className="font-body text-body-sm text-on-surface min-w-0 [overflow-wrap:anywhere]">
               <span className="font-medium">
                 {t.pwa.updateReadyTitle}
                 {' — '}

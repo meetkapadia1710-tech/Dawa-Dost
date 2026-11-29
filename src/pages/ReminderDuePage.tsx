@@ -185,16 +185,16 @@ export function ReminderDuePage() {
       flowHeader={{
         closeTo: ROUTES.today,
         rightSlot: (
-          <span className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
-            <Icon name="notificationsActive" className="w-4 h-4" />
-            <span>
+          <span className="inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+            <Icon name="notificationsActive" className="w-4 h-4 shrink-0" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">
               {isDemoEntry ? t.reminderDue.demoBadge : t.reminderDue.inAppBadge}
             </span>
           </span>
         ),
       }}
     >
-      <div className="flex-1 flex flex-col justify-center gap-xl my-sm">
+      <div className="flex-1 flex flex-col justify-center gap-lg sm:gap-xl my-sm [@media(max-height:500px)]:gap-md">
         <div className="flex flex-wrap items-center justify-end gap-sm">
           <HideDetailsControl />
         </div>
@@ -204,11 +204,11 @@ export function ReminderDuePage() {
         {/* Focused Reminder Card */}
         <article
           aria-label={t.reminderDue.cardAria}
-          className="w-full min-w-0 bg-surface-container-lowest border-2 border-primary/30 rounded-xl p-lg sm:p-2xl flex flex-col gap-xl shadow-whisper text-center items-center"
+          className="w-full min-w-0 bg-surface-container-lowest border-2 border-primary/30 rounded-xl p-md sm:p-2xl flex flex-col gap-lg sm:gap-xl shadow-whisper text-center items-center"
         >
-          <span className="inline-flex items-center gap-xs px-lg py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums">
-            <Icon name="schedule" className="w-4 h-4" />
-            <span>
+          <span className="inline-flex items-center gap-xs max-w-full px-lg py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums">
+            <Icon name="schedule" className="w-4 h-4 shrink-0" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">
               {isDemoEntry
                 ? t.reminderDue.sampleTimeBadge(displayTime12)
                 : displayTime12}
@@ -222,27 +222,27 @@ export function ReminderDuePage() {
             <p className="font-body text-body-sm text-outline [overflow-wrap:anywhere]">
               {t.reminderDue.sourceSubline(localizedSource)}
             </p>
-            <div className="flex flex-wrap justify-center gap-xs">
+            <div className="flex flex-wrap justify-center gap-xs min-w-0">
               {lifecycleStatus ? (
                 <StatusBadge variant={lifecycleStatus} compact />
               ) : null}
               {formattedScheduleDate ? (
-                <span className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">
-                  <Icon name="today" className="w-3.5 h-3.5 text-primary" />
-                  <span>
+                <span className="inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">
+                  <Icon name="today" className="w-3.5 h-3.5 text-primary shrink-0" />
+                  <span className="min-w-0 [overflow-wrap:anywhere]">
                     {selectedReminder.repeat.type === 'once' || targetOccurrence
                       ? t.reminderCard.onceDateLabel(formattedScheduleDate)
                       : t.reminderCard.startDateLabel(formattedScheduleDate)}
                   </span>
                 </span>
               ) : null}
-              <span className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">
-                <Icon name="repeat" className="w-3.5 h-3.5 text-primary" />
-                <span>{repeatSummary}</span>
+              <span className="inline-flex items-center gap-xs max-w-full px-md py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">
+                <Icon name="repeat" className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span className="min-w-0 [overflow-wrap:anywhere]">{repeatSummary}</span>
               </span>
             </div>
             {isDeferredOccurrence && targetOccurrence ? (
-              <p className="font-body text-body-sm text-on-warning-container">
+              <p className="font-body text-body-sm text-on-warning-container [overflow-wrap:anywhere]">
                 {t.reminderCard.deferredOriginal(
                   targetOccurrence.snoozedDate &&
                     targetOccurrence.snoozedDate !== targetOccurrence.scheduledDate
@@ -358,8 +358,8 @@ export function ReminderDuePage() {
             }
           />
 
-          {/* Two Large One-Handed Actions */}
-          <div className="flex flex-col gap-md w-full pt-xs">
+          {/* Two Large Actions: vertical stack on portrait phones, side-by-side on landscape & wider viewports */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 [@media(orientation:landscape)_and_(min-width:480px)]:grid-cols-2 gap-sm sm:gap-md w-full pt-xs">
             <ButtonLink
               to={`${ROUTES.taken}?${queryString}`}
               state={actionLinkState}
