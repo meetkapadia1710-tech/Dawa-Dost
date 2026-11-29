@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { ActionFeedbackBanner } from '../components/ActionFeedbackBanner';
+import { AddReminderButton } from '../components/AddReminderButton';
 import { Button, ButtonLink } from '../components/Button';
 import { EmptyState } from '../components/EmptyState';
 import {
@@ -263,6 +264,10 @@ export function FamilyCaregiverPage() {
             ? t.family.subtitleWithMember(displayMemberName)
             : t.family.subtitleNoMember}
         </p>
+
+        <div className="sm:hidden pt-xs">
+          <AddReminderButton className="shadow-whisper" />
+        </div>
       </section>
 
       <HideDetailsNotice />
@@ -343,7 +348,7 @@ export function FamilyCaregiverPage() {
                   variant="secondary"
                   size="md"
                   leadingIcon="mic"
-                  className="w-full sm:w-auto"
+                  className="hidden sm:inline-flex sm:w-auto"
                 >
                   {t.common.addReminder}
                 </ButtonLink>
@@ -371,7 +376,7 @@ export function FamilyCaregiverPage() {
                   variant="primary"
                   size="md"
                   leadingIcon="mic"
-                  className="w-full sm:w-auto"
+                  className="hidden sm:inline-flex sm:w-auto"
                 >
                   {t.common.addReminder}
                 </ButtonLink>

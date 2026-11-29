@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react';
-import { useAppState } from '../../context/AppStateContext';
 import { useTranslation } from '../../i18n/useTranslation';
-import { ROUTES, type ScreenLayoutMode } from '../../routes/screens';
-import { ButtonLink } from '../Button';
+import type { ScreenLayoutMode } from '../../routes/screens';
 import { OfflineSupportBanner } from '../OfflineSupportBanner';
 import { StorageStatusBanner } from '../StorageStatusBanner';
 import { AppFooter } from './AppFooter';
@@ -23,7 +21,6 @@ export interface AppLayoutProps {
  * - 'flow': Focused single-column task/onboarding container (max-w-xl) centered across viewports.
  */
 export function AppLayout({ mode, flowHeader, children }: AppLayoutProps) {
-  const { setDraftReminder } = useAppState();
   const { t } = useTranslation();
 
   const skipLink = (
@@ -41,7 +38,7 @@ export function AppLayout({ mode, flowHeader, children }: AppLayoutProps) {
         {skipLink}
         <SideNavigation />
 
-        <div className="flex-1 flex flex-col min-w-0 pb-[calc(11.5rem+env(safe-area-inset-bottom))] sm:pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:pb-2xl [@media(max-height:500px)]:pb-[calc(8.5rem+env(safe-area-inset-bottom))] sm:[@media(max-height:500px)]:pb-[calc(5.25rem+env(safe-area-inset-bottom))]">
+        <div className="flex-1 flex flex-col min-w-0 pb-[calc(6.25rem+env(safe-area-inset-bottom))] lg:pb-2xl [@media(max-height:500px)]:pb-[calc(4.75rem+env(safe-area-inset-bottom))]">
           <AppHeader />
 
           <main
@@ -57,22 +54,6 @@ export function AppLayout({ mode, flowHeader, children }: AppLayoutProps) {
           <div className="pl-[max(clamp(1rem,3vw,2rem),env(safe-area-inset-left))] pr-[max(clamp(1rem,3vw,2rem),env(safe-area-inset-right))] max-w-5xl mx-auto w-full min-w-0">
             <AppFooter compact />
           </div>
-        </div>
-
-        {/* Prominent Add reminder action docked cleanly above mobile bottom navigation */}
-        <div className="sm:hidden fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] [@media(max-height:500px)]:bottom-[calc(3.75rem+env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-20 max-w-[calc(100vw-2rem-env(safe-area-inset-left)-env(safe-area-inset-right))]">
-          <ButtonLink
-            to={ROUTES.addMethod}
-            state={{ freshAdd: true }}
-            onClick={() => setDraftReminder(null)}
-            variant="primary"
-            size="md"
-            pill
-            leadingIcon="mic"
-            className="shadow-md px-lg [@media(max-height:500px)]:min-h-[44px] [@media(max-height:500px)]:py-xs"
-          >
-            {t.common.addReminder}
-          </ButtonLink>
         </div>
 
         <BottomNavigation />

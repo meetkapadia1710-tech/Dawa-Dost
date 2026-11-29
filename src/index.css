@@ -13,7 +13,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-padding-top: clamp(4.5rem, 12vh, 7.5rem);
-    scroll-padding-bottom: calc(9.5rem + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
     scroll-behavior: smooth;
   }
 
@@ -42,7 +42,7 @@
   @media (max-height: 500px) and (max-width: 1023px) {
     html {
       scroll-padding-top: 1.5rem;
-      scroll-padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
+      scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
     }
   }
 
@@ -54,7 +54,7 @@
   footer button,
   footer a[href] {
     scroll-margin-top: clamp(5.5rem, 15vh, 9rem);
-    scroll-margin-bottom: calc(10rem + env(safe-area-inset-bottom));
+    scroll-margin-bottom: calc(6rem + env(safe-area-inset-bottom));
   }
 
   @media (min-width: 1024px) {

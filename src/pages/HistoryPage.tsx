@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { AddReminderButton } from '../components/AddReminderButton';
 import { ButtonLink } from '../components/Button';
 import { EmptyState } from '../components/EmptyState';
 import { Icon } from '../components/Icon';
@@ -168,6 +169,10 @@ export function HistoryPage() {
         <p className="font-body text-body-md text-on-surface-variant max-w-prose [overflow-wrap:anywhere]">
           {t.history.subtitle}
         </p>
+
+        <div className="sm:hidden pt-xs">
+          <AddReminderButton className="shadow-whisper" />
+        </div>
       </div>
 
       <InfoAlert tone="info" icon="info">

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ActionFeedbackBanner, type ActionFeedbackVariant } from '../components/ActionFeedbackBanner';
+import { AddReminderButton } from '../components/AddReminderButton';
 import { Button } from '../components/Button';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Icon } from '../components/Icon';
@@ -157,13 +158,16 @@ export function SettingsPrivacyPage() {
   return (
     <AppLayout mode="app">
       {/* Header */}
-      <section className="flex flex-col gap-xs">
-        <h1 className="font-headline text-headline-lg text-on-surface">
+      <section className="flex flex-col gap-xs min-w-0">
+        <h1 className="font-headline text-headline-lg text-on-surface [overflow-wrap:anywhere]">
           {t.settings.heading}
         </h1>
-        <p className="font-body text-body-md text-on-surface-variant">
+        <p className="font-body text-body-md text-on-surface-variant max-w-prose [overflow-wrap:anywhere]">
           {t.settings.subtitle}
         </p>
+        <div className="sm:hidden pt-xs">
+          <AddReminderButton className="shadow-whisper" />
+        </div>
       </section>
 
       <ActionFeedbackBanner

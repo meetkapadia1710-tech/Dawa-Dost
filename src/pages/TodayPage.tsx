@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ActionFeedbackBanner } from '../components/ActionFeedbackBanner';
+import { AddReminderButton } from '../components/AddReminderButton';
 import { Button, ButtonLink } from '../components/Button';
 import { EmptyState } from '../components/EmptyState';
 import {
@@ -94,7 +95,6 @@ export function TodayPage() {
     currentNow,
     loadDemoScenario,
     resetDemoScenario,
-    setDraftReminder,
     speakText,
     stopSpeaking,
   } = useAppState();
@@ -398,17 +398,7 @@ export function TodayPage() {
 
       {/* Prominent Primary Action: Add Reminder */}
       <section aria-label={t.today.addAria}>
-        <ButtonLink
-          to={ROUTES.addMethod}
-          state={{ freshAdd: true }}
-          onClick={() => setDraftReminder(null)}
-          variant="primary"
-          size="xl"
-          fullWidth
-          leadingIcon="mic"
-        >
-          {t.common.addReminder}
-        </ButtonLink>
+        <AddReminderButton size="xl" pill={false} fullWidth />
       </section>
 
       {/* Grouped Reminders or Empty State */}
@@ -436,17 +426,11 @@ export function TodayPage() {
           }
           actions={
             <>
-              <ButtonLink
-                to={ROUTES.addMethod}
-                state={{ freshAdd: true }}
-                onClick={() => setDraftReminder(null)}
-                variant="primary"
+              <AddReminderButton
                 size="md"
-                leadingIcon="mic"
-                className="w-full sm:w-auto"
-              >
-                {t.common.addReminder}
-              </ButtonLink>
+                pill={false}
+                className="hidden sm:inline-flex sm:w-auto"
+              />
 
               {previewEmpty ? (
                 <Button

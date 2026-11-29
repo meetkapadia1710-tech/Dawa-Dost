@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ActionFeedbackBanner, type ActionFeedbackVariant } from '../components/ActionFeedbackBanner';
+import { AddReminderButton } from '../components/AddReminderButton';
 import { Button, ButtonLink } from '../components/Button';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { EmptyState } from '../components/EmptyState';
@@ -441,6 +442,8 @@ export function RemindersListPage() {
             {t.remindersList.viewHistoryBtn}
           </ButtonLink>
 
+          <AddReminderButton className="sm:hidden shadow-whisper" />
+
           <ButtonLink
             to={ROUTES.addMethod}
             state={{ freshAdd: true }}
@@ -448,6 +451,7 @@ export function RemindersListPage() {
             size="md"
             leadingIcon="add"
             onClick={() => setDraftReminder(null)}
+            className="hidden sm:inline-flex"
           >
             {t.common.addReminder}
           </ButtonLink>
@@ -471,17 +475,11 @@ export function RemindersListPage() {
           description={t.remindersList.emptyBody}
           actions={
             <>
-              <ButtonLink
-                to={ROUTES.addMethod}
-                state={{ freshAdd: true }}
-                onClick={() => setDraftReminder(null)}
-                variant="primary"
+              <AddReminderButton
                 size="md"
-                leadingIcon="mic"
-                className="w-full sm:w-auto"
-              >
-                {t.common.addReminder}
-              </ButtonLink>
+                pill={false}
+                className="hidden sm:inline-flex sm:w-auto"
+              />
               <Button
                 variant="secondary"
                 size="md"
