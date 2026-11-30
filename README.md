@@ -85,7 +85,25 @@ Dawa Dost is built for family caregivers and adults helping manage everyday medi
 
 ---
 
-## Setup & Run Commands
+## Reviewer Quick Start (Docker & Live Demo)
+
+Run the prototype locally in one command using Docker Compose, or open the hosted GitHub Pages demo directly:
+
+- **Live GitHub Pages Demo:** https://meetkapadia1710-tech.github.io/Dawa-Dost/
+- **Prerequisites:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine with the `docker compose` v2 plugin). No Node.js install, API key, or `.env` file is required — the app runs completely client-side with built-in demo data in browser `localStorage`.
+- **Start locally (one command):**
+  ```bash
+  docker compose up --build
+  ```
+- **Open locally:** [http://localhost:3000/](http://localhost:3000/) (port `3000` mapped to container port `3000`, serving the SPA directly at `/` with client-side deep-route refresh support while leaving GitHub Pages' `/Dawa-Dost/` base path untouched).
+- **Stop the container:** Press `Ctrl+C` in the running terminal, or run:
+  ```bash
+  docker compose down
+  ```
+
+---
+
+## Setup & Run Commands (Local Node.js)
 
 Copied directly from `package.json` (`scripts`):
 
@@ -112,7 +130,7 @@ npm run preview
 
 ---
 
-## GitHub Pages Demo Setup (Not Yet Published)
+## GitHub Pages Demo Deployment
 
 This repository includes deployment configuration ready for GitHub Pages without pushing or publishing automatically:
 
@@ -130,7 +148,7 @@ This repository includes deployment configuration ready for GitHub Pages without
 
 ### Finding the Published URL (After Deployment Succeeds)
 
-The demo is **not live** until the steps above complete and the `deploy` job succeeds. Once GitHub Pages finishes publishing, find the live URL in any of these places on GitHub:
+The live GitHub Pages deployment is available at **https://meetkapadia1710-tech.github.io/Dawa-Dost/**. Whenever new commits trigger the workflow and the `deploy` job finishes, you can also verify the published URL in any of these places on GitHub:
 
 - **Actions** → the completed **Deploy static site to GitHub Pages** run summary (shown under the `deploy` job / `github-pages` environment card)
 - Repository **Settings** → **Pages** (banner at the top showing where the site is published)

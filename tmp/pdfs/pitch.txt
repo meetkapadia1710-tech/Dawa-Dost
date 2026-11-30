@@ -1,0 +1,217 @@
+  PROTOTYPE · NOT A MEDICAL SERVICE v0 · browser-only  Good morning
+DAWA DOST ·   · "Medicine Friend"
+                                                       Demo on this device
+Dawa Dost
+                                                          DUE TODAY
+A Calm Bilingual Voice Companion for                   Sample medicine · 1 tablet
+Daily Medicine Routines                                09:00 · Every day
+
+        ,                                              Taken  Remind me later
+
+English +  · no account · no backend                   Sample medicine
+                                                       Evening · No response yet
+LIVE meetkapadia1710-tech.github.io/Dawa-Dost/
+REPO github.com/meetkapadia1710-tech/Dawa-Dost         Say it one step at a time
+02 · THE PROBLEM
+
+Four everyday frictions in medicine reminders
+
+01                                                                   02                                         03
+
+Account walls on shared phones                                       Dictation errors on medicine               Anxious "Missed" labels
+                                                                     names
+Registration and patient-record forms get in the way                                                            Scores and "Missed" badges add pressure.
+when one household phone is used by several people.                  Continuous dictation mishears medicine     Unanswered reminders stay neutral.
+Dawa Dost asks only for a language and an optional                   names and English/Hindi mixing. We
+nickname, stored on the device.                                      capture one field at a time and keep text    Missed No response yet
+                                                                     editable.
+    TYPICAL APP
+                                                                     04
+   Sign up · verify · create profile
+                                                                     Software guessing on vague schedules
+    DAWA DOST
+                                                                     "9 o'clock" with no AM/PM, unclear intervals, or past times are flagged for you to choose, never
+   Pick language  Today                                              silently shifted.
+
+                                                                       "9 o'clock"  pick AM or PM
+
+Dawa Dost · Prototype pitch deck · Prototype, not a medical service                                             02 / 11
+03 · OUR INTENDED USERS
+
+Designed for two groups we have yet to test with
+
+  DESIGN ASSUMPTIONS · NOT RESEARCHED · NO USER STUDIES YET
+
+GROUP A · ASSUMED                                                    GROUP B · ASSUMED
+
+Adults managing daily medicine routines                              Family caregivers on a shared household
+                                                                     device
+Likely to want large tap targets (44­56px), readable text,
+English/Hindi switching, optional spoken prompts, and two simple     Helpers who set up schedules or check same-device tap records in
+due-time responses.                                                  Family caregiver view. Nickname chips reflect this assumption:
+
+  Large targets EN /  Spoken prompts                                 Maa (Sunita)  Papa (Rajesh)  Dadi   ()
+
+NEXT User testing is the next step, not a finished one. We claim no traction, pilots, clinical results, adherence figures or partnerships.
+
+Dawa Dost · Prototype pitch deck · Prototype, not a medical service                                                                         03 / 11
+04 · SOLUTION & CALM CARE PRINCIPLES
+
+A calm companion, not another tracker
+
+Say it. Check it. Confirm it.                                        Zero account                               Bilingual
+
+Guided field-by-field voice entry or a                               No sign-up. Language and an optional       Full English and  dictionaries; missing
+keyboard form, then calm in-app reminders                            nickname live on the device.               keys fall back to English.
+while the tab is open. You stay in control of
+every detail.
+
+                                                                     Neutral language                           Verbatim details
+
+                                                                     No "Missed", no adherence scores. "Taken"  Your medicine and dose text is kept exactly
+                                                                     records only an in-app tap.                as entered, never autocorrected or
+                                                                                                                translated.
+
+Taken -- reported by the user
+No response yet
+
+Dawa Dost · Prototype pitch deck · Prototype, not a medical service                                             04 / 11
+05 · VOICE-FIRST AND TYPING, END TO END
+
+From first launch to a calm response
+
+01                               02                                            03                                 04                               05
+
+Welcome                 Caregiver setup                               Today                              Add method                       Review & confirm
+                                Optional nickname                             Due, Morning, Afternoon,           Speak or Type                    "I heard ..." read-back
+Pick EN or                                                                    Evening
+
+06                               07                                            08                                 08                               09
+
+Saved                   Reminder due                                  Taken                              Remind me later                  History · Family
+                                Auto-opens while tab is                       In-app tap only                    You pick a future time           Same-device records
+Only if storage write           open
+succeeds
+
+Speak or Type                                                        Formatting is deterministic                                15 routes
+
+Voice opens with "Before we listen", then captures 5 fields          Explicit meal doses become 1-1-1;                          Rest of the app: Reminders, Settings &
+one at a time. Type this instead is always available and             clear EN/HI clock times become 24-                         privacy, and a persistent nav shell.
+keeps fields already captured.                                       hour times. Anything vague stays for
+                                                                     you to pick.
+
+Dawa Dost · Prototype pitch deck · Prototype, not a medical service                                                                                                        05 / 11
+05B · HOW VOICE ENTRY REALLY WORKS
+
+One field at a time, on purpose
+
+STEP 2 OF 3 · VOICE                      STEP 1                        STEP 2              STEP 3  STEP 4         STEP 5
+
+Say the medicine name              medicineName                      doseText  scheduledTimeText   repeat  scheduledDate
+
+  VERBATIM TRANSCRIPT              Meal dose  shorthand                                           Time, EN & 
+
+  8   500                          Only complete breakfast + lunch + dinner counts (0­5)           9   09:00. "9 o'clock" stays blank for you to
+ , 1                               become 1-1-1, with a confirmation note.                        choose.
+
+    Low confidence, please review
+
+                                      Honest boundary                                             Real confidence only
+
+                                       A single spoken sentence is not split into five fields.    Browser scores below 0.6 show a review warning.
+                                       There is no multi-sentence NLP extraction.                 Missing scores are never invented.
+
+Type this instead                  Web Speech en-IN / hi-IN · no raw audio is stored by the app.
+
+Dawa Dost · Prototype pitch deck · Prototype, not a medical service                                                                                06 / 11
+06 · PRIVACY, ACCESSIBILITY & SHARED DEVICES
+
+Built for a phone that gets passed around
+
+Hide details                                                         Before we listen                               SafetyNote
+
+Visually masks medicine and dose text, and                           The mic stays off until you tap Continue       Explicit non-medical notice: no dose
+mutes them in spoken prompts, on Today,                              with voice.                                    checks, no interaction screening.
+Reminders, Family and Reminder due.
+
+  ········· · ·····
+   09:00 · Every day
+
+  Masking only: not encryption or a PIN
+
+                                                                     320px  1280px+                                 Keyboard & motion
+
+                                                                     Fluid layout, safe areas, bottom or side nav.  Skip link, modal focus trap with Escape,
+                                                                     Touch targets 44­56px.                         and prefers-reduced-motion respected.
+
+Dawa Dost · Prototype pitch deck · Prototype, not a medical service                                                                                       07 / 11
+07 · WHAT IT DEPENDS ON
+
+Small stack, honest limits
+
+Core frontend                                                        Browser & runtime                                 Non-dependencies & limits
+
+   React 19                                                             localStorage schema v1, with corrupt / full /     No backend server
+   TypeScript 5.7 (strict)                                              unavailable recovery                              No encryption or PIN lock
+   Vite 6                                                               Web Speech recognition en-IN/hi-IN +              No closed-app alarms: reminders need
+   React Router v7                                                      speechSynthesis                                   the tab open
+   Tailwind CSS 3.4                                                     Optional open-tab Notification API                Speech depends on the browser
+   Static GitHub Pages deploy with                                      Static-shell sw.js (never caches your data)       vendor and may use cloud services
+   404.html SPA shell                                                   Google Fonts CDN (system fallback offline)        Not in Firefox desktop
+
+Dawa Dost · Prototype pitch deck · Prototype, not a medical service                                                    08 / 11
+08 · LIVE PROTOTYPE & VERIFICATION SNAPSHOT                                                              Static-shell PWA installable
+
+All 15 routes are built and live
+
+     LIVE ON GITHUB PAGES
+
+   meetkapadia1710-tech.github.io/Dawa-Dost/
+
+15                                                                    5             14                     2
+
+screens built                                                        voice steps  day occurrence window  languages: EN · 
+
+Demo Mode                                                                         Verified
+
+Tap Load demo scenario on Caregiver setup, then Try demo reminder                 Typecheck and build pass on HEAD 970e46f; live site serves the same
+now on Today. Reset demo keeps your own entries.                                  bundle. Automated tests are not yet written.
+
+Dawa Dost · Prototype pitch deck · Prototype, not a medical service                                                                                    09 / 11
+09 · LAUNCH PLAN & NEXT STEPS
+
+Validate first, then decide what to build
+
+PHASE 1                            PHASE 2                            PHASE 3                         PHASE 4
+
+Automated QA                       Bilingual usability                Offline &                       Architecture
+baseline                           testing                            accessibility polish            decision gate
+
+   Vitest: storage, occurrences,      Task-based sessions in EN          Self-host core webfonts         Web Push, native wrapper or
+   parsers                            and HI                                                             sync
+                                                                         Screen-reader audits: NVDA,
+   Playwright E2E                     Adults and caregivers              TalkBack, VoiceOver             Auth, encryption, regulatory
+                                                                                                         review
+   axe accessibility checks in CI     Voice recovery, 1-1-1 confirm,     Remove legacy placeholder
+                                      Hide details                       strings                         Only if real user feedback
+                                                                                                         validates the need
+
+Dawa Dost · Prototype pitch deck · Prototype, not a medical service                                   10 / 11
+10 · TRY IT                       LIVE PROTOTYPE
+
+Dawa Dost                         meetkapadia1710-tech.github.io/Dawa-Dost/
+
+  ·                               Load demo scenario  Try demo reminder now
+
+A calm bilingual voice companion  GITHUB REPOSITORY
+
+                                  github.com/meetkapadia1710-tech/Dawa-Dost
+
+                                  Prototype boundaries
+
+                                  A reminder tool, not a medical service. No medical advice. Reminders fire only while the
+                                  browser tab is open. Data is unencrypted JSON on this device. "Taken" records an in-app tap,
+                                  not proof of ingestion.
+
+                                  Dawa Dost · Prototype pitch deck  11 / 11
+

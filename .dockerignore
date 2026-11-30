@@ -1,0 +1,12 @@
+.git
+.github
+.playwright-mcp
+node_modules
+dist
+tmp
+submission
+stitch_dawa_dost_medicine_companion
+stitch_dawa_dost_medicine_companion.zip
+*.md
+*.tsbuildinfo
+.DS_Store

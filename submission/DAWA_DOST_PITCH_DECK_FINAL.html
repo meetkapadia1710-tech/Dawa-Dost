@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dawa Dost — Hackathon Pitch Deck (Final)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: 13.333333in 7.5in;
+      margin: 0;
+    }
+
+    :root {
+      --bg-canvas: #FAF8F4;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #F2EFE9;
+      --bg-teal: #E2F1EF;
+      --bg-cobalt: #E8EFFD;
+      --bg-amber: #FDF2DC;
+      --bg-coral: #FBECE9;
+      --bg-green: #E4F4EB;
+
+      --teal: #0E5A55;
+      --teal-dark: #093E3A;
+      --teal-border: #B7DAD6;
+      --cobalt: #1D4ED8;
+      --cobalt-dark: #163A9E;
+      --cobalt-border: #C4D6FB;
+      --amber: #6B3F00;
+      --amber-border: #EDD5A3;
+      --coral: #6E2319;
+      --coral-border: #ECC5BD;
+      --green: #0D4B2E;
+      --green-border: #B7DFC7;
+
+      --ink: #18201F;
+      --ink-secondary: #4A5452;
+      --ink-muted: #57615F;
+      --border-soft: #E3DFD7;
+
+      --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+      --font-body: "Instrument Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+      --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #DFDCD4;
+      color: var(--ink);
+      font-family: var(--font-body);
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 0;
+    }
+
+    @media print {
+      body {
+        background: var(--bg-canvas);
+      }
+      .deck {
+        gap: 0;
+        padding: 0;
+        display: block;
+      }
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: var(--bg-canvas);
+      position: relative;
+      overflow: hidden;
+      padding: 36px 52px 26px;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    @media screen {
+      .slide {
+        box-shadow: 0 12px 36px rgba(24, 32, 31, 0.14);
+        border-radius: 8px;
+      }
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin: 0 0 8px 0;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .pill-amber {
+      background: var(--amber-border);
+      background: var(--bg-amber);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+
+    .pill-outline {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-secondary);
+      text-transform: none;
+    }
+
+    .pill-teal {
+      background: var(--bg-teal);
+      border: 1px solid var(--teal-border);
+      color: var(--teal-dark);
+    }
+
+    .pill-cobalt {
+      background: var(--bg-cobalt);
+      border: 1px solid var(--cobalt-border);
+      color: var(--cobalt-dark);
+    }
+
+    .pill-green {
+      background: var(--bg-green);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+
+    .pill-coral {
+      background: var(--bg-coral);
+      border: 1px solid var(--coral-border);
+      color: var(--coral);
+    }
+
+    .card {
+      border-radius: 24px;
+      padding: 20px 24px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      box-shadow: 0 4px 16px rgba(24, 32, 31, 0.035);
+    }
+
+    .card-teal {
+      background: var(--bg-teal);
+      border-color: var(--teal-border);
+    }
+
+    .card-cobalt {
+      background: var(--bg-cobalt);
+      border-color: var(--cobalt-border);
+    }
+
+    .card-muted {
+      background: var(--bg-muted);
+      border-color: var(--border-soft);
+    }
+
+    .card-amber {
+      background: var(--bg-amber);
+      border-color: var(--amber-border);
+    }
+
+    .subcard {
+      border-radius: 16px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(24, 32, 31, 0.07);
+    }
+
+    .mini-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--teal);
+    }
+
+    .mini-label.cobalt { color: var(--cobalt); }
+    .mini-label.amber { color: var(--amber); }
+    .mini-label.muted { color: var(--ink-muted); }
+
+    .body-sm {
+      font-size: 14px;
+      line-height: 1.46;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .body-md {
+      font-size: 15.5px;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .footer {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      border-top: 1px solid rgba(24, 32, 31, 0.08);
+    }
+
+    .footer .page-num {
+      font-family: var(--font-mono);
+      font-weight: 500;
+    }
+
+    /* Slide 1 Split Hero */
+    .hero-split {
+      padding: 0;
+      display: grid;
+      grid-template-columns: 58.5% 41.5%;
+    }
+
+    .hero-left {
+      padding: 46px 48px 40px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-canvas);
+      z-index: 2;
+    }
+
+    .hero-right {
+      background: var(--bg-teal);
+      border-bottom-left-radius: 140px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+    }
+
+    .hero-right::after {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--bg-cobalt);
+      bottom: 42px;
+      left: 34px;
+      opacity: 0.9;
+    }
+
+    .phone-mock {
+      width: 292px;
+      background: var(--bg-surface);
+      border-radius: 30px;
+      border: 2px solid var(--border-soft);
+      padding: 22px 20px 20px;
+      box-shadow: 0 20px 44px rgba(9, 62, 58, 0.12);
+      transform: rotate(2.4deg);
+      position: relative;
+      z-index: 3;
+    }
+
+    .mic-orb {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(14, 90, 85, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 18px auto 8px;
+    }
+
+    .mic-orb-inner {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .banner-row {
+      margin-top: 14px;
+      border-radius: 18px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+
+    ul.clean-list {
+      margin: 8px 0 0 0;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    ul.clean-list li + li {
+      margin-top: 5px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .step-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-surface);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+      flex-shrink: 0;
+    }
+
+    table.m3-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 7px;
+      font-size: 12.8px;
+      line-height: 1.38;
+    }
+
+    table.m3-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-dark);
+      padding: 4px 14px;
+    }
+
+    table.m3-table td {
+      background: var(--bg-surface);
+      padding: 10px 14px;
+      vertical-align: top;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--ink-secondary);
+    }
+
+    table.m3-table td:first-child {
+      border-left: 1px solid var(--border-soft);
+      border-top-left-radius: 14px;
+      border-bottom-left-radius: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    table.m3-table td:last-child {
+      border-right: 1px solid var(--border-soft);
+      border-top-right-radius: 14px;
+      border-bottom-right-radius: 14px;
+    }
+
+    .big-stat {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.08;
+      color: var(--teal-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .funnel-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+
+    <!-- SLIDE 01: COVER -->
+    <section class="slide hero-split">
+      <div class="hero-left">
+        <div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px;">
+            <span class="pill pill-amber">Prototype · Not a medical service</span>
+            <span class="pill pill-outline">v0.1.0 · browser-only</span>
+          </div>
+          <p class="eyebrow" style="margin-bottom:10px;">DAWA DOST · दवा दोस्त · “Medicine Friend”</p>
+          <h1 style="font-size:66px; color:var(--teal); font-weight:800; margin-bottom:14px;">Dawa Dost</h1>
+          <p style="font-family:var(--font-display); font-size:27px; font-weight:700; line-height:1.22; color:var(--ink); margin:0 0 14px 0;">
+            A Calm Bilingual Voice Companion for Daily Medicine Routines
+          </p>
+          <p style="font-size:19px; color:var(--ink-secondary); margin:0 0 12px 0;">
+            रोज़ की दवा की दिनचर्या के लिए एक शांत, द्विभाषी आवाज़ साथी
+          </p>
+          <p style="font-size:15px; color:var(--ink-muted); margin:0;">
+            English + हिन्दी · no account · no backend · no API keys required
+          </p>
+        </div>
+
+        <div class="mono" style="font-size:12.5px; line-height:1.75; color:var(--ink-muted);">
+          <div><span style="display:inline-block; width:64px;">LIVE</span> <span style="color:var(--cobalt);">https://meetkapadia1710-tech.github.io/Dawa-Dost/</span></div>
+          <div><span style="display:inline-block; width:64px;">REPO</span> <span style="color:var(--cobalt);">https://github.com/meetkapadia1710-tech/Dawa-Dost</span></div>
+          <div><span style="display:inline-block; width:64px;">DOCKER</span> <span style="color:var(--teal-dark);">docker compose up --build → http://localhost:3000/</span></div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="phone-mock">
+          <div style="font-family:var(--font-display); font-size:18px; font-weight:700; color:var(--ink);">Good morning</div>
+          <div style="font-size:12px; color:var(--ink-muted); margin-bottom:12px;">Demo data · fictional only</div>
+          <div style="background:var(--bg-teal); border-radius:18px; padding:14px;">
+            <span class="pill pill-cobalt" style="font-size:10px; padding:4px 9px; margin-bottom:8px;">Due today</span>
+            <div style="font-family:var(--font-display); font-size:15px; font-weight:700; color:var(--ink); margin-bottom:3px;">Sample medicine</div>
+            <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:6px;">As written on sample instructions</div>
+            <div class="mono" style="font-size:11px; color:var(--ink-muted); margin-bottom:12px;">Sample time · 9:00 AM · Once</div>
+            <div style="display:flex; gap:8px;">
+              <span style="background:var(--teal); color:#fff; padding:7px 14px; border-radius:999px; font-size:12px; font-weight:600;">Taken</span>
+              <span style="background:#fff; color:var(--ink); border:1px solid var(--border-soft); padding:7px 12px; border-radius:999px; font-size:12px; font-weight:600;">Remind me later</span>
+            </div>
+          </div>
+          <div class="mic-orb">
+            <div class="mic-orb-inner" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            </div>
+          </div>
+          <div style="text-align:center; font-size:12px; color:var(--ink-secondary);">Say it one step at a time</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: PROBLEM HYPOTHESES -->
+    <section class="slide">
+      <p class="eyebrow">02 · Problem &amp; Design Hypotheses</p>
+      <h2 class="slide-title" style="margin-bottom:12px;">Four friction hypotheses this prototype explores</h2>
+
+      <div class="grid-2" style="gap:14px; flex:1; min-height:0;">
+        <div class="card card-teal" style="padding:16px 20px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label">01 · Hypothesis</p>
+            <h3 style="font-size:20px; margin-bottom:6px;">Account walls on shared phones</h3>
+            <p class="body-sm" style="font-size:13.8px;">Sign-up forms, OTPs, and accounts may get in the way on a phone shared across a household. Here: choose a language and an optional nickname stored locally.</p>
+          </div>
+          <div class="subcard" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:10px 14px;">
+            <div>
+              <div class="mini-label muted" style="font-size:10px; margin-bottom:2px;">Typical tracker</div>
+              <div class="body-sm" style="font-size:12.5px;">Sign up · verify · create profile</div>
+            </div>
+            <div>
+              <div class="mini-label" style="font-size:10px; margin-bottom:2px;">Dawa Dost</div>
+              <div class="body-sm" style="font-size:12.5px; font-weight:600; color:var(--teal-dark);">Pick language → Today</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-cobalt" style="padding:16px 20px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label cobalt">02 · Hypothesis</p>
+            <h3 style="font-size:20px; margin-bottom:6px;">Dictation errors on mixed speech</h3>
+            <p class="body-sm" style="font-size:13.8px;">One-shot sentence dictation may mishear medicine names and English/Hindi mixing. Here: voice captures one field at a time, shows verbatim text, and keeps typing one tap away.</p>
+          </div>
+          <div class="subcard" style="display:flex; gap:6px; flex-wrap:wrap; padding:10px 14px;">
+            <span class="pill pill-cobalt" style="text-transform:none; padding:4px 10px;">Step 1: Name</span>
+            <span class="pill pill-outline" style="padding:4px 10px;">Step 2: Dose</span>
+            <span class="pill pill-outline" style="padding:4px 10px;">Step 3: Time</span>
+            <span class="pill pill-teal" style="text-transform:none; padding:4px 10px;">Editable</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding:16px 20px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label muted">03 · Hypothesis</p>
+            <h3 style="font-size:20px; margin-bottom:6px;">Anxious “Missed” judgment labels</h3>
+            <p class="body-sm" style="font-size:13.8px;">Red failure states and adherence scores may add stress for older adults and caregivers. Here: unlogged due items stay calm and neutral until a user responds.</p>
+          </div>
+          <div class="subcard" style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px;">
+            <span class="pill pill-coral" style="text-decoration:line-through; text-transform:none; padding:4px 12px;">Missed</span>
+            <span class="mono" style="color:var(--ink-muted);">→</span>
+            <span class="pill pill-teal" style="text-transform:none; padding:4px 12px;">No response yet</span>
+          </div>
+        </div>
+
+        <div class="card card-muted" style="padding:16px 20px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label amber">04 · Hypothesis</p>
+            <h3 style="font-size:20px; margin-bottom:6px;">Software guessing on vague schedules</h3>
+            <p class="body-sm" style="font-size:13.8px;">Quietly guessing AM vs PM when someone says “9 o’clock” could create confusion. Here: vague times, unclear intervals, and past times stay blank to pick manually.</p>
+          </div>
+          <div class="subcard" style="padding:10px 14px;">
+            <span class="mono" style="font-size:12.5px; color:var(--amber);">“9 o’clock” → left blank to pick AM or PM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner-row card-amber" style="border:1px solid var(--amber-border); padding:9px 16px; margin-top:12px;">
+        <span class="pill pill-amber">Hypothesis boundary</span>
+        <span style="color:var(--ink-secondary); font-size:13px;">These four points are <strong>unresearched design hypotheses</strong> explored by the prototype—not validated findings from user studies or clinical trials.</span>
+      </div>
+
+      <footer class="footer">
+        <span>Dawa Dost · Hackathon pitch deck · Prototype, not a medical service</span>
+        <span class="page-num">02 / 13</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 03: INTENDED USERS -->
+    <section class="slide">
+      <p class="eyebrow">03 · Intended Users</p>
+      <h2 class="slide-title">Designed for two household roles we plan to validate next</h2>
+      <div style="margin-bottom:14px;">
+        <span class="pill pill-amber">Design assumptions · no formal user studies completed yet</span>
+      </div>
+
+      <div class="grid-2" style="flex:1; align-content:stretch;">
+        <div class="card card-teal" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label">Group A · Assumed Primary User</p>
+            <h3 style="font-size:25px; margin-bottom:10px;">Adults managing daily medicine routines</h3>
+            <p class="body-md" style="margin-bottom:14px;">People who follow recurring tablet or tonic timings and may prefer high-contrast text, English or Hindi labels, optional read-aloud prompts, and just two calm response buttons.</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="pill pill-outline">44–56px touch targets</span>
+              <span class="pill pill-outline">EN / हिन्दी switch</span>
+              <span class="pill pill-outline">Voice one field at a time</span>
+            </div>
+          </div>
+          <div class="subcard" style="margin-top:16px;">
+            <div class="mini-label" style="font-size:10.5px;">Implemented features aimed at Group A</div>
+            <p class="body-sm">Welcome EN/हिन्दी toggle · Spoken prompts off until tapped · Large <strong>Taken</strong> / <strong>Remind me later</strong> actions · Non-overlapping <strong>Add reminder</strong> button across mobile viewports (320px+).</p>
+          </div>
+        </div>
+
+        <div class="card card-cobalt" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label cobalt">Group B · Assumed Household Helper</p>
+            <h3 style="font-size:25px; margin-bottom:10px;">Family caregivers on a shared phone</h3>
+            <p class="body-md" style="margin-bottom:14px;">Children, spouses, or relatives who enter schedules for a family member or review recent self-reported taps on the same device. Setup includes optional preset chips:</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="pill pill-outline">Maa (Sunita)</span>
+              <span class="pill pill-outline">Papa (Rajesh)</span>
+              <span class="pill pill-outline">Dadi</span>
+              <span class="pill pill-outline">माँ (सुनीता)</span>
+            </div>
+          </div>
+          <div class="subcard" style="margin-top:16px;">
+            <div class="mini-label cobalt" style="font-size:10.5px;">Implemented features aimed at Group B</div>
+            <p class="body-sm">Same-device <strong>Family</strong> view · <strong>Load demo scenario</strong> with <strong>Reset demo</strong> preserving user-added reminders · <strong>Hide details</strong> masking on screen &amp; voice prompts.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner-row card-muted">
+        <span class="pill pill-cobalt">Status</span>
+        <span style="color:var(--ink-secondary);">User testing is our next immediate gate—not a finished claim. Zero active commercial users, clinical partners, or adherence outcomes are claimed today.</span>
+      </div>
+
+      <footer class="footer">
+        <span>Dawa Dost · Hackathon pitch deck · Prototype, not a medical service</span>
+        <span class="page-num">03 / 13</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 04: POTENTIAL REACH IN INDIA -->
+    <section class="slide">
+      <p class="eyebrow">04 · Potential Reach Estimate (India)</p>
+      <h2 class="slide-title">Broad demographic ceiling grounded in official Indian baselines</h2>
+
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="card card-teal" style="padding:15px 18px;">
+          <div class="mini-label">Adults 60+ (2026 proj.)</div>
+          <div class="big-stat">162.8M</div>
+          <div class="body-sm" style="margin-top:5px;">11.4% of ~1,425.9M population (rising to 227.4M by 2036).<br/><span class="mono" style="font-size:10.5px;">MoHFW Projections 2011–2036</span></div>
+        </div>
+        <div class="card card-cobalt" style="padding:15px 18px;">
+          <div class="mini-label cobalt">Adult chronic pool</div>
+          <div class="big-stat" style="color:var(--cobalt-dark);">315M</div>
+          <div class="body-sm" style="margin-top:5px;">Hypertension (35.5%); 101M diabetes (11.4%, overlaps—not summed).<br/><span class="mono" style="font-size:10.5px;">ICMR-INDIAB, Lancet 2023</span></div>
+        </div>
+        <div class="card" style="padding:15px 18px;">
+          <div class="mini-label muted">Smartphone HH access</div>
+          <div class="big-stat">85.5%</div>
+          <div class="body-sm" style="margin-top:5px;">Indian households with ≥1 smartphone (86.3% HH internet access).<br/><span class="mono" style="font-size:10.5px;">MoSPI CMS:Telecom, May 2025</span></div>
+        </div>
+        <div class="card card-muted" style="padding:15px 18px;">
+          <div class="mini-label amber">Hindi mother tongue</div>
+          <div class="big-stat" style="color:var(--amber);">43.63%</div>
+          <div class="body-sm" style="margin-top:5px;">52.83 crore L1 Hindi speakers; ~56% rely on EN/other regional UI.<br/><span class="mono" style="font-size:10.5px;">Census of India 2011 C-16</span></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:16px; flex:1; align-content:start;">
+        <div class="card" style="padding:16px 20px;">
+          <p class="mini-label">Step-by-step reproducible ceiling math</p>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+            <div class="funnel-step">
+              <div>
+                <div style="font-weight:700; font-size:14px; color:var(--ink);">1. Conservative older-adult envelope (60+ × HH smartphone × Hindi L1)</div>
+                <div class="mono" style="font-size:11.5px; color:var(--ink-muted);">162.8M × 0.855 × 0.4363 (uniform overlap assumption)</div>
+              </div>
+              <span class="pill pill-teal" style="font-size:13px;">≈ 60.7M people</span>
+            </div>
+            <div class="funnel-step">
+              <div>
+                <div style="font-weight:700; font-size:14px; color:var(--ink);">2. Broad adult chronic-routine envelope (Hypertension × 0.855 × 0.4363)</div>
+                <div class="mono" style="font-size:11.5px; color:var(--ink-muted);">315M × 0.855 × 0.4363 (single non-additive baseline)</div>
+              </div>
+              <span class="pill pill-cobalt" style="font-size:13px;">≈ 117.5M people</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-amber" style="padding:16px 20px;">
+          <p class="mini-label amber">Critical reach caveats &amp; explicit assumptions</p>
+          <ul class="clean-list" style="margin-top:4px; font-size:13px; line-height:1.45;">
+            <li><strong>Ceiling ≠ demand:</strong> ~60.7M–117.5M counts demographic overlap only—not validated willingness to adopt a browser tab reminder.</li>
+            <li><strong>Independence assumption:</strong> Household smartphone ownership (85.5%) and Hindi-L1 share (43.63%) vary across rural/older demographics (MoSPI notes 79.2%/75.6% rural M/F 15+ smartphone share among mobile owners).</li>
+            <li><strong>Language ceiling today:</strong> English + Hindi reaches less than half by L1 Hindi alone unless regional languages are added later.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="font-size:11px; color:var(--ink-muted); margin-top:8px; font-family:var(--font-mono);">
+        Sources: MoHFW Population Projections 2011–2036 (India 2026) · Anjana et al., Lancet Diabetes Endocrinol 2023 (PubMed 37295455, 31 states/UTs) · MoSPI NSS 80th Round May 2025 · Census 2011 Paper 1 of 2018.
+      </div>
+
+      <footer class="footer">
+        <span>Dawa Dost · Hackathon pitch deck · Prototype, not a medical service</span>
+        <span class="page-num">04 / 13</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 05: SOLUTION & CALM CARE PRINCIPLES -->
+    <section class="slide">
+      <p class="eyebrow">05 · Solution &amp; Calm Care Principles</p>
+      <h2 class="slide-title">A calm companion, not another strict adherence tracker</h2>
+
+      <div class="card card-teal" style="display:flex; justify-content:space-between; align-items:center; gap:24px; margin-bottom:18px; padding:20px 26px;">
+        <div style="max-width:65%;">
+          <h3 style="font-size:24px; color:var(--teal-dark); margin-bottom:6px;">Say it. Check it. Confirm it.</h3>
+          <p class="body-md">Guided field-by-field voice entry or a clean typed form, followed by calm in-app reminders while the browser tab is open. The user reviews and controls every saved line.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.9); border-radius:18px; padding:12px 16px; display:flex; flex-direction:column; gap:8px; min-width:270px;">
+          <span class="pill pill-green" style="justify-content:center; text-transform:none;">Taken — reported by the user</span>
+          <span class="pill pill-outline" style="justify-content:center;">No response yet</span>
+        </div>
+      </div>
+
+      <div class="grid-4" style="flex:1; align-content:stretch;">
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label">Zero account</p>
+            <h4 style="font-size:19px; margin-bottom:8px;">Device-local start</h4>
+            <p class="body-sm">No sign-up, password, or server database. Language and optional nickname persist directly in browser <span class="mono">localStorage</span>.</p>
+          </div>
+          <div class="subcard" style="margin-top:12px;">
+            <div class="mini-label muted" style="font-size:10px; margin-bottom:3px;">Implemented behavior</div>
+            <div class="body-sm" style="font-size:12.5px;">Starts on Welcome &amp; runs locally with <strong>0 API keys</strong>.</div>
+          </div>
+        </div>
+
+        <div class="card card-cobalt" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label cobalt">Bilingual</p>
+            <h4 style="font-size:19px; margin-bottom:8px;">English + हिन्दी</h4>
+            <p class="body-sm">Full English and Devanagari Hindi dictionaries across labels, errors, and optional voice prompts, with English fallback.</p>
+          </div>
+          <div class="subcard" style="margin-top:12px;">
+            <div class="mini-label cobalt" style="font-size:10px; margin-bottom:3px;">Live switchable</div>
+            <div class="body-sm" style="font-size:12.5px;">Switch anytime on Welcome or Settings (<span class="mono">en-IN / hi-IN</span>).</div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label muted">Neutral wording</p>
+            <h4 style="font-size:19px; margin-bottom:8px;">No shame loops</h4>
+            <p class="body-sm">Replaces anxious red “Missed” failure counters with neutral status text. Streaks and judgment scores are omitted.</p>
+          </div>
+          <div class="subcard" style="margin-top:12px;">
+            <div class="mini-label muted" style="font-size:10px; margin-bottom:3px;">Truthful log label</div>
+            <div class="body-sm" style="font-size:12.5px;">“Taken” records an <strong>in-app tap</strong>, not ingestion proof.</div>
+          </div>
+        </div>
+
+        <div class="card card-muted" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label amber">Verbatim details</p>
+            <h4 style="font-size:19px; margin-bottom:8px;">No auto-rewrites</h4>
+            <p class="body-sm">Medicine names and doses are kept word-for-word as spoken or typed—never autocorrected or auto-translated.</p>
+          </div>
+          <div class="subcard" style="margin-top:12px;">
+            <div class="mini-label amber" style="font-size:10px; margin-bottom:3px;">Confirmation gate</div>
+            <div class="body-sm" style="font-size:12.5px;">Review screen verifies every field before saving.</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Dawa Dost · Hackathon pitch deck · Prototype, not a medical service</span>
+        <span class="page-num">05 / 13</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 06: END-TO-END FLOW -->
+    <section class="slide">
+      <p class="eyebrow">06 · End-to-End Prototype Flow</p>
+      <h2 class="slide-title">From first launch to a calm due response (15 routes)</h2>
+
+      <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:10px; margin-bottom:14px;">
+        <div class="card card-teal" style="padding:14px; border-radius:18px;">
+          <div class="step-chip">01</div>
+          <h4 style="font-size:15px; margin:8px 0 4px;">Welcome</h4>
+          <p class="body-sm" style="font-size:12.5px;">Route <span class="mono">/</span> · Pick EN or हिन्दी</p>
+        </div>
+        <div class="card" style="padding:14px; border-radius:18px;">
+          <div class="step-chip">02</div>
+          <h4 style="font-size:15px; margin:8px 0 4px;">Caregiver setup</h4>
+          <p class="body-sm" style="font-size:12.5px;"><span class="mono">/caregiver-setup</span> · Nickname or Demo</p>
+        </div>
+        <div class="card" style="padding:14px; border-radius:18px;">
+          <div class="step-chip">03</div>
+          <h4 style="font-size:15px; margin:8px 0 4px;">Today</h4>
+          <p class="body-sm" style="font-size:12.5px;"><span class="mono">/today</span> · Prominent Add button</p>
+        </div>
+        <div class="card card-cobalt" style="padding:14px; border-radius:18px;">
+          <div class="step-chip" style="color:var(--cobalt-dark);">04</div>
+          <h4 style="font-size:15px; margin:8px 0 4px;">Add method</h4>
+          <p class="body-sm" style="font-size:12.5px;"><span class="mono">/add/method</span> · Speak or Type</p>
+        </div>
+        <div class="card card-cobalt" style="padding:14px; border-radius:18px;">
+          <div class="step-chip" style="color:var(--cobalt-dark);">05</div>
+          <h4 style="font-size:15px; margin:8px 0 4px;">Enter details</h4>
+          <p class="body-sm" style="font-size:12.5px;">5 voice steps (<span class="mono">/add/voice</span>) or typed (<span class="mono">/add/type</span>)</p>
+        </div>
+        <div class="card card-teal" style="padding:14px; border-radius:18px;">
+          <div class="step-chip">06</div>
+          <h4 style="font-size:15px; margin:8px 0 4px;">Review</h4>
+          <p class="body-sm" style="font-size:12.5px;"><span class="mono">/add/review</span> · Read-back &amp; confirm</p>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr 1.65fr 1.15fr; gap:12px; margin-bottom:18px;">
+        <div class="card" style="padding:15px 16px; border-radius:18px;">
+          <div class="step-chip">07</div>
+          <h4 style="font-size:15px; margin:8px 0 4px;">Saved confirmation</h4>
+          <p class="body-sm" style="font-size:12.8px;"><span class="mono">/add/saved</span> displays only after local storage write succeeds.</p>
+        </div>
+        <div class="card card-amber" style="padding:15px 16px; border-radius:18px;">
+          <div class="step-chip" style="color:var(--amber);">08</div>
+          <h4 style="font-size:15px; margin:8px 0 4px;">Reminder due</h4>
+          <p class="body-sm" style="font-size:12.8px;"><span class="mono">/reminder-due</span> fires while tab stays open (or Try demo trigger).</p>
+        </div>
+        <div class="card" style="padding:15px 16px; border-radius:18px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px;">
+            <div>
+              <div style="display:flex; gap:6px; align-items:center;"><span class="step-chip">09</span><strong>Taken</strong></div>
+              <div class="mono" style="font-size:11.5px; color:var(--teal-dark); margin-top:4px;">/taken</div>
+            </div>
+            <div>
+              <div style="display:flex; gap:6px; align-items:center;"><span class="step-chip">10</span><strong>Later</strong></div>
+              <div class="mono" style="font-size:11.5px; color:var(--cobalt-dark); margin-top:4px;">/remind-later</div>
+            </div>
+          </div>
+          <p class="body-sm" style="font-size:12.8px;">Records an in-app tap or schedules a calm snooze time.</p>
+        </div>
+        <div class="card card-teal" style="padding:15px 16px; border-radius:18px;">
+          <div class="step-chip">11</div>
+          <h4 style="font-size:15px; margin:8px 0 4px;">History · Family</h4>
+          <p class="body-sm" style="font-size:12.8px;"><span class="mono">/reminders/history</span> &amp; <span class="mono">/family</span> review same-device logs.</p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="gap:14px; align-content:start;">
+        <div class="card card-muted" style="padding:18px 20px;">
+          <div class="mini-label">Speak or Type anytime</div>
+          <p class="body-sm" style="margin-top:6px;">Voice captures one field at a time; <strong>Type this instead</strong> switches directly to typing without losing prior fields.</p>
+          <div class="mono" style="font-size:11.5px; color:var(--teal-dark); margin-top:10px;">/add/voice ⇄ /add/type</div>
+        </div>
+        <div class="card card-muted" style="padding:18px 20px;">
+          <div class="mini-label cobalt">Deterministic scheduling rules</div>
+          <p class="body-sm" style="margin-top:6px;">Explicit breakfast/lunch/dinner counts become <span class="mono">1-1-1</span>; ambiguous times stay blank for the user to choose.</p>
+          <div class="mono" style="font-size:11.5px; color:var(--cobalt-dark); margin-top:10px;">Zero automatic time guessing</div>
+        </div>
+        <div class="card card-muted" style="padding:18px 20px;">
+          <div class="mini-label amber">Remaining management routes</div>
+          <p class="body-sm" style="margin-top:6px;"><strong>Reminders</strong> (<span class="mono">/reminders</span> — Edit, Pause, Remove) &amp; <strong>Settings</strong> (<span class="mono">/settings</span>) complete all <strong>15</strong> routes.</p>
+          <div class="mono" style="font-size:11.5px; color:var(--amber); margin-top:10px;">Full edit, pause &amp; privacy control</div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Dawa Dost · Hackathon pitch deck · Prototype, not a medical service</span>
+        <span class="page-num">06 / 13</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 07: HOW VOICE ENTRY REALLY WORKS -->
+    <section class="slide">
+      <p class="eyebrow">07 · Voice Architecture Honesty</p>
+      <h2 class="slide-title">One field at a time, on purpose (never full-sentence AI extraction)</h2>
+
+      <div style="display:grid; grid-template-columns:1.05fr 1fr; gap:22px; flex:1; align-items:stretch;">
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span class="mini-label">Step 2 of 3 · Voice Review</span>
+              <span class="pill pill-outline">Voice field 1 of 5: Medicine name</span>
+            </div>
+            <div class="card card-teal" style="border-radius:18px; padding:14px 18px; margin-bottom:10px;">
+              <div class="mini-label">Verbatim transcript</div>
+              <div style="font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--ink); margin:4px 0 6px;">“मेटफॉर्मिन 500 एमजी”</div>
+              <div class="mono" style="font-size:12px; color:var(--ink-muted);">Browser confidence score: 52% (&lt; 0.60 triggers warning)</div>
+            </div>
+            <div class="card card-amber" style="border-radius:14px; padding:10px 14px; margin-bottom:10px;">
+              <strong style="font-size:13px; color:var(--amber);">I didn’t catch that clearly — please review carefully</strong>
+            </div>
+            <div class="subcard" style="background:var(--bg-canvas); border:1px solid var(--border-soft); padding:10px 14px;">
+              <div class="mini-label muted" style="font-size:10px; margin-bottom:4px;">Always editable text field before continuing</div>
+              <div style="background:#fff; border:1px solid var(--teal-border); border-radius:10px; padding:8px 12px; font-size:14px; font-weight:600; color:var(--ink);">मेटफॉर्मिन 500 एमजी</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+            <div style="background:var(--teal); color:#fff; text-align:center; padding:10px; border-radius:999px; font-weight:600; font-size:14px;">Use medicine name &amp; continue</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div style="background:var(--bg-muted); color:var(--ink); text-align:center; padding:9px; border-radius:999px; font-weight:600; font-size:13px;">Retry this field</div>
+              <div style="background:var(--bg-cobalt); color:var(--cobalt-dark); text-align:center; padding:9px; border-radius:999px; font-weight:600; font-size:13px;">Type this instead</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:8px;">
+            <div class="card card-teal" style="padding:11px 10px; border-radius:16px; text-align:center;">
+              <div class="mini-label" style="font-size:9.5px;">Step 1</div>
+              <div style="font-weight:700; font-size:12.5px;">Medicine name</div>
+            </div>
+            <div class="card" style="padding:11px 10px; border-radius:16px; text-align:center;">
+              <div class="mini-label" style="font-size:9.5px;">Step 2</div>
+              <div style="font-weight:700; font-size:12.5px;">Dose</div>
+            </div>
+            <div class="card" style="padding:11px 10px; border-radius:16px; text-align:center;">
+              <div class="mini-label" style="font-size:9.5px;">Step 3</div>
+              <div style="font-weight:700; font-size:12.5px;">Reminder time</div>
+            </div>
+            <div class="card" style="padding:11px 10px; border-radius:16px; text-align:center;">
+              <div class="mini-label" style="font-size:9.5px;">Step 4</div>
+              <div style="font-weight:700; font-size:12.5px;">Repeat</div>
+            </div>
+            <div class="card" style="padding:11px 10px; border-radius:16px; text-align:center;">
+              <div class="mini-label" style="font-size:9.5px;">Step 5</div>
+              <div style="font-weight:700; font-size:12.5px;">Date</div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px 18px; border-radius:18px;">
+            <div class="mini-label">Explicit boundary: not one-sentence NLP</div>
+            <p class="body-sm">A spoken sentence is <strong>not</strong> parsed into 5 fields via an LLM. Each step captures one piece cleanly so errors stay isolated and immediately editable.</p>
+          </div>
+          <div class="card card-muted" style="padding:14px 18px; border-radius:18px;">
+            <div class="mini-label cobalt">Deterministic rules for doses &amp; times</div>
+            <p class="body-sm">Complete breakfast/lunch/dinner phrases map conservatively to <span class="mono">1-1-1</span> patterns; “सुबह 9 बजे” resolves to <span class="mono">09:00</span> while ambiguous “9 o’clock” stays blank.</p>
+          </div>
+          <div class="card card-amber" style="padding:12px 18px; border-radius:18px;">
+            <p class="body-sm" style="font-size:12.8px; color:var(--amber);"><strong>Browser constraint:</strong> Uses <span class="mono">en-IN / hi-IN</span> Web Speech <span class="mono">SpeechRecognition</span>. Accuracy, vendor audio routing, and support vary across browsers.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Dawa Dost · Hackathon pitch deck · Prototype, not a medical service</span>
+        <span class="page-num">07 / 13</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 08: PRIVACY, ACCESSIBILITY & SHARED DEVICES -->
+    <section class="slide">
+      <p class="eyebrow">08 · Privacy, Accessibility &amp; Shared Phones</p>
+      <h2 class="slide-title">Built for a family phone and diverse mobile screens</h2>
+
+      <div class="grid-2" style="flex:1; align-content:stretch;">
+        <div class="card card-cobalt" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label cobalt">Visual masking</p>
+            <h3 style="font-size:22px; margin-bottom:8px;">Hide details toggle</h3>
+            <p class="body-md">Masks medicine and dose text both visually on cards and in optional spoken read-aloud prompts when others are nearby.</p>
+          </div>
+          <div class="subcard" style="margin-top:12px;">
+            <div style="font-weight:700; color:var(--ink); font-size:14px;">Medicine details hidden · Dose details hidden</div>
+            <div class="mono" style="font-size:12px; color:var(--ink-muted); margin-top:4px;">9:00 AM · Once · Visual/audio masking only (no PIN/encryption)</div>
+          </div>
+        </div>
+
+        <div class="card card-teal" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label">Consent before listening</p>
+            <h3 style="font-size:22px; margin-bottom:8px;">Before we listen gate</h3>
+            <p class="body-md">The microphone stays completely off on page load. Speech capture begins only after tapping Continue on the pre-mic disclosure screen.</p>
+          </div>
+          <div class="subcard" style="margin-top:12px;">
+            <div class="body-sm">Audio is handled directly by the browser’s built-in Web Speech service—Dawa Dost stores zero audio files or backend transcripts.</div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label">Responsive &amp; non-overlapping layout</p>
+            <h3 style="font-size:22px; margin-bottom:8px;">320px to 1280px+ without floating obstructions</h3>
+            <p class="body-md">In-flow prominent <strong>Add reminder</strong> action near page headings prevents mobile overlap across 320–430px viewports alongside bottom nav, tablet header CTA, and desktop rail.</p>
+          </div>
+          <div class="subcard" style="margin-top:12px;">
+            <div class="body-sm">Skip link · focus-trapped dialogs · <span class="mono">Escape</span> cancels mic · respects <span class="mono">prefers-reduced-motion</span> · 44–56px targets.</div>
+          </div>
+        </div>
+
+        <div class="card card-amber" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label amber">Honest boundary note</p>
+            <h3 style="font-size:22px; margin-bottom:8px;">Not a medical service</h3>
+            <p class="body-md">Visible disclaimer in footer &amp; Settings states clearly that Dawa Dost never checks drug safety, verifies prescriptions, or proves ingestion.</p>
+          </div>
+          <div class="subcard" style="margin-top:12px;">
+            <div class="body-sm">All reminder records sit as plain <span class="mono">localStorage</span> JSON on the device; users can clear local state or reset demo entries at any time.</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Dawa Dost · Hackathon pitch deck · Prototype, not a medical service</span>
+        <span class="page-num">08 / 13</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 09: TECH STACK & PACKAGING -->
+    <section class="slide">
+      <p class="eyebrow">09 · Architecture &amp; Packaging</p>
+      <h2 class="slide-title">Small client-only stack with zero-secret Docker portability</h2>
+
+      <div class="grid-3" style="flex:1; align-content:stretch;">
+        <div class="card card-teal" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label">Frontend &amp; packaging</p>
+            <h3 style="font-size:22px; margin-bottom:8px;">Zero backend build</h3>
+            <ul class="clean-list">
+              <li><strong>React 19</strong> + <strong>TypeScript 5.7</strong></li>
+              <li><strong>Vite 6</strong> + <strong>React Router v7</strong></li>
+              <li><strong>Tailwind CSS v3</strong> Calm Care tokens</li>
+              <li><strong>GitHub Pages</strong> (<span class="mono">/Dawa-Dost/</span> base)</li>
+              <li><strong>Docker Compose</strong> (<span class="mono">node:22-alpine</span> → <span class="mono">nginx:1.27-alpine</span> on port <span class="mono">3000</span>)</li>
+            </ul>
+          </div>
+          <div class="subcard" style="margin-top:14px;">
+            <div class="mini-label" style="font-size:10px;">Reviewer startup</div>
+            <div class="mono" style="font-size:12px; color:var(--ink);">docker compose up --build → :3000 (0 env keys)</div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label muted">Browser runtime</p>
+            <h3 style="font-size:22px; margin-bottom:8px;">Local-first primitives</h3>
+            <ul class="clean-list">
+              <li><span class="mono">localStorage</span> schema v1 (<span class="mono">dawadost_foundation_state_v1</span>)</li>
+              <li>Browser Web Speech <span class="mono">en-IN / hi-IN</span></li>
+              <li>Optional open-tab Web Notifications + Web Audio chime</li>
+              <li>Static-shell <span class="mono">sw.js</span> + PWA manifest</li>
+              <li>Google Fonts CDN for Devanagari &amp; display typography</li>
+            </ul>
+          </div>
+          <div class="subcard" style="margin-top:14px;">
+            <div class="mini-label" style="font-size:10px;">Cache privacy boundary</div>
+            <div class="body-sm" style="font-size:12.5px;">Static-shell <span class="mono">sw.js</span> precaches UI shell assets only—never reminders or transcripts.</div>
+          </div>
+        </div>
+
+        <div class="card card-cobalt" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="mini-label cobalt">Current technical limits</p>
+            <h3 style="font-size:22px; margin-bottom:8px;">Honest runtime scope</h3>
+            <ul class="clean-list">
+              <li><strong>Open-tab scheduling:</strong> No background Web Push server when tabs stay closed.</li>
+              <li><strong>Plain local JSON:</strong> Device-local without at-rest encryption or multi-device sync.</li>
+              <li><strong>Speech varies:</strong> Tied to host browser’s Web Speech implementation.</li>
+              <li><strong>Demo data:</strong> Built-in fictional schedule only.</li>
+            </ul>
+          </div>
+          <div class="subcard" style="margin-top:14px;">
+            <div class="mini-label cobalt" style="font-size:10px;">No custom environment variables</div>
+            <div class="body-sm" style="font-size:12.5px;">Uses only Vite built-in flags (<span class="mono">BASE_URL</span>, <span class="mono">PROD</span>); no API keys or <span class="mono">.env</span> needed.</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Dawa Dost · Hackathon pitch deck · Prototype, not a medical service</span>
+        <span class="page-num">09 / 13</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 10: DEPENDENCIES & FALLBACK PLAN -->
+    <section class="slide">
+      <p class="eyebrow">10 · Dependency Risk &amp; Resilience Plan</p>
+      <h2 class="slide-title">What happens if dependencies become costly or unavailable?</h2>
+
+      <table class="m3-table">
+        <thead>
+          <tr>
+            <th style="width:19%;">Dependency</th>
+            <th style="width:31%;">Failure / Cost / Availability Risk</th>
+            <th style="width:27%;">Built-In Fallback Today</th>
+            <th style="width:23%;">Longer-Term Mitigation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Web Speech API<br/><span class="mono" style="font-size:11px; font-weight:400; color:var(--ink-muted);">SpeechRecognition</span></td>
+            <td>MDN notes <strong>unsupported on Firefox Android</strong>; Chrome sends audio chunks to vendor servers (Chrome Privacy Whitepaper). Breaks offline or if vendor throttles/restricts.</td>
+            <td>Every voice step keeps <strong>Type this instead</strong> one tap away + full keyboard/chip flow (<span class="mono">/add/type</span>) &amp; explicit error messages.</td>
+            <td>Keep voice strictly optional; future paid/local ASR (e.g., opt-in Whisper/on-device pack) stays decoupled behind an adapter.</td>
+          </tr>
+          <tr>
+            <td>GitHub Pages<br/><span class="mono" style="font-size:11px; font-weight:400; color:var(--ink-muted);">Static Hosting</span></td>
+            <td>1 GB site limit / 100 GB/mo soft bandwidth cap (GitHub Docs) and <span class="mono">404.html</span> workaround returns HTTP 404 status on direct deep links.</td>
+            <td>Dual-target Vite build + included <strong>Docker/Nginx setup</strong> (<span class="mono">:3000</span>) serves real HTTP 200 on deep routes cleanly.</td>
+            <td>Zero lock-in: plain static bundle deploys identically to Cloudflare Pages, Netlify, or any local Nginx container.</td>
+          </tr>
+          <tr>
+            <td>Google Fonts CDN<br/><span class="mono" style="font-size:11px; font-weight:400; color:var(--ink-muted);">Fonts stylesheet</span></td>
+            <td>Slow 2G/3G networks or offline first launch can stall remote font loads or fail when CDN is unreachable.</td>
+            <td>CSS stacks fall back smoothly to device UI &amp; Devanagari fonts without blocking React render.</td>
+            <td>Phase 3 bundles subsetted WOFF2 files in <span class="mono">public/</span> for 100% offline visual fidelity.</td>
+          </tr>
+          <tr>
+            <td>Browser Storage<br/><span class="mono" style="font-size:11px; font-weight:400; color:var(--ink-muted);">localStorage v1</span></td>
+            <td>Private/incognito blocking, quota limits, or manual JSON edits can throw read/write errors.</td>
+            <td>Defensive serializer keeps uncorrupted state in session memory with <span class="mono">storageError</span> notices rather than wiping silently.</td>
+            <td>JSON export/import backup button for caregivers before scoping optional encrypted sync.</td>
+          </tr>
+          <tr>
+            <td>Open-Tab Timers<br/><span class="mono" style="font-size:11px; font-weight:400; color:var(--ink-muted);">Notifications</span></td>
+            <td>Closed browser tabs or aggressive mobile battery savers pause <span class="mono">setInterval</span> due checks.</td>
+            <td>Honest UI disclosure + in-page visual cards when reopened + instant demo trigger.</td>
+            <td>Evaluate Web Push / Capacitor native wrapper in Phase 4 only after user validation.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="font-size:11px; color:var(--ink-muted); margin-top:4px; font-family:var(--font-mono);">
+        Verified docs: MDN Web Docs (SpeechRecognition) · Google Chrome Privacy Whitepaper · GitHub Pages Usage Limits Docs.
+      </div>
+
+      <footer class="footer">
+        <span>Dawa Dost · Hackathon pitch deck · Prototype, not a medical service</span>
+        <span class="page-num">10 / 13</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 11: LIVE PROTOTYPE & VERIFICATION SNAPSHOT -->
+    <section class="slide">
+      <p class="eyebrow">11 · Live Prototype &amp; Verification Snapshot</p>
+      <h2 class="slide-title">Built, deployed, and locally reproducible with one command</h2>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card card-teal">
+          <div class="mini-label">Live GitHub Pages Deployment</div>
+          <div class="mono" style="font-size:14.5px; font-weight:600; color:var(--teal-dark); margin:6px 0;">https://meetkapadia1710-tech.github.io/Dawa-Dost/</div>
+          <p class="body-sm">Deployed static-shell PWA build. Open Welcome, choose EN/हिन्दी, tap <strong>Load demo scenario</strong>, then <strong>Try demo reminder now</strong>.</p>
+        </div>
+        <div class="card card-cobalt">
+          <div class="mini-label cobalt">Local Docker Evaluation (Reviewers)</div>
+          <div class="mono" style="font-size:14.5px; font-weight:600; color:var(--cobalt-dark); margin:6px 0;">docker compose up --build → http://localhost:3000/</div>
+          <p class="body-sm">Serves Dawa Dost cleanly at root <span class="mono">/</span> with deep-route fallback (<span class="mono">/today</span>, <span class="mono">/settings</span>) and zero required secrets or <span class="mono">.env</span>.</p>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:16px;">
+        <div class="card" style="text-align:center; padding:20px 14px;">
+          <div class="big-stat">15</div>
+          <div style="font-weight:700; font-size:14px; margin-top:6px;">Routes built</div>
+          <div class="body-sm" style="font-size:12px; margin-top:3px;">Welcome, Setup, Today, Add flow, Due, Family, Settings</div>
+        </div>
+        <div class="card" style="text-align:center; padding:20px 14px;">
+          <div class="big-stat">5</div>
+          <div style="font-weight:700; font-size:14px; margin-top:6px;">Voice fields</div>
+          <div class="body-sm" style="font-size:12px; margin-top:3px;">Name, Dose, Time, Repeat, Date with one-tap typing fallback</div>
+        </div>
+        <div class="card" style="text-align:center; padding:20px 14px;">
+          <div class="big-stat">14d</div>
+          <div style="font-weight:700; font-size:14px; margin-top:6px;">Schedule horizon</div>
+          <div class="body-sm" style="font-size:12px; margin-top:3px;">Deterministic local occurrence window</div>
+        </div>
+        <div class="card" style="text-align:center; padding:20px 14px;">
+          <div class="big-stat">0</div>
+          <div style="font-weight:700; font-size:14px; margin-top:6px;">Secrets needed</div>
+          <div class="body-sm" style="font-size:12px; margin-top:3px;">No API keys, backend DB, or .env configuration required</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="flex:1; align-content:stretch;">
+        <div class="card" style="background:var(--bg-green); border-color:var(--green-border); padding:16px 20px; display:flex; flex-direction:column; justify-content:center;">
+          <div class="mini-label" style="color:var(--green);">Verified engineering checks</div>
+          <ul class="clean-list" style="margin-top:4px;">
+            <li><strong>TypeScript &amp; Vite build:</strong> <span class="mono">tsc -b --noEmit</span> and production bundles build cleanly.</li>
+            <li><strong>Docker SPA verification:</strong> Compose builds &amp; serves HTTP 200 on <span class="mono">/</span>, <span class="mono">/today</span>, <span class="mono">/settings</span>, <span class="mono">manifest.webmanifest</span>, and <span class="mono">sw.js</span>.</li>
+            <li><strong>Mobile non-overlap:</strong> Verified across 320px–430px viewports with zero horizontal scroll.</li>
+          </ul>
+        </div>
+        <div class="card card-amber" style="padding:16px 20px; display:flex; flex-direction:column; justify-content:center;">
+          <div class="mini-label amber">Honest pending gaps (Not yet completed)</div>
+          <ul class="clean-list" style="margin-top:4px;">
+            <li><strong>Automated test suite:</strong> <span class="mono">package.json</span> has no <span class="mono">test</span> script yet (Vitest &amp; Playwright planned in Phase 1).</li>
+            <li><strong>Field validation:</strong> Moderated EN/HI usability studies with Group A &amp; Group B households not yet started.</li>
+            <li><strong>Push / sync:</strong> Closed-tab alerts intentionally omitted until validation warrants backend architecture.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Dawa Dost · Hackathon pitch deck · Prototype, not a medical service</span>
+        <span class="page-num">11 / 13</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 12: FIRST USERS & GROWTH PLAN -->
+    <section class="slide">
+      <p class="eyebrow">12 · Reaching First Users &amp; Measured Growth Plan</p>
+      <h2 class="slide-title">How we reach initial households first, then scale carefully</h2>
+
+      <div class="grid-2" style="gap:16px; margin-bottom:14px;">
+        <div class="card card-teal" style="padding:14px 20px;">
+          <p class="mini-label">Channel · First 20–50 testers (Unpaid · Planned)</p>
+          <ul class="clean-list" style="margin-top:4px; font-size:13.2px; line-height:1.42;">
+            <li><strong>Household caregiver loop first:</strong> Share the zero-login link in family groups so younger relatives walk parents through EN/हिन्दी setup once.</li>
+            <li><strong>Local elders’ clubs &amp; community walk-throughs:</strong> Observed sessions using fictional demo meds (UX observation only—never clinical claims).</li>
+            <li><strong>Open-source showcase:</strong> &lt;3-min demo video + Docker quick-start for India accessibility reviewers.</li>
+          </ul>
+        </div>
+        <div class="card card-cobalt" style="padding:14px 20px;">
+          <p class="mini-label cobalt">Organic retention &amp; sharing loop (Hypotheses to test)</p>
+          <ul class="clean-list" style="margin-top:4px; font-size:13.2px; line-height:1.42;">
+            <li><strong>Zero sign-up sharing:</strong> Works immediately on a neighbor’s or parent’s browser without OTP delays.</li>
+            <li><strong>Dignified feedback:</strong> Non-judgmental “No response yet” phrasing avoids blame anxiety when life gets busy.</li>
+            <li><strong>Shared-device privacy:</strong> One-tap <strong>Hide details</strong> toggle helps when phones change hands.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="position:relative; padding:0 28px; margin:4px 0 10px;">
+        <div style="height:4px; background:#DCD7CD; border-radius:4px;"></div>
+        <div style="display:flex; justify-content:space-between; margin-top:-9px;">
+          <span style="width:14px; height:14px; border-radius:50%; background:var(--teal); border:2px solid var(--bg-canvas);"></span>
+          <span style="width:14px; height:14px; border-radius:50%; background:var(--cobalt); border:2px solid var(--bg-canvas);"></span>
+          <span style="width:14px; height:14px; border-radius:50%; background:var(--teal); border:2px solid var(--bg-canvas);"></span>
+          <span style="width:14px; height:14px; border-radius:50%; background:var(--amber); border:2px solid var(--bg-canvas);"></span>
+        </div>
+      </div>
+
+      <div class="grid-4" style="flex:1; align-content:stretch;">
+        <div class="card card-teal" style="padding:14px 16px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="mini-label">Phase 1 · Weeks 1–2</div>
+            <h4 style="font-size:16.5px; margin-bottom:6px;">Automated QA baseline</h4>
+            <ul class="clean-list" style="font-size:12.6px; padding-left:15px;">
+              <li>Vitest: storage recovery, parsers, 14d logic</li>
+              <li>Playwright E2E &amp; axe CI checks</li>
+            </ul>
+          </div>
+          <div class="subcard" style="padding:9px 11px; margin-top:8px;">
+            <div class="mini-label muted" style="font-size:9.5px; margin-bottom:2px;">Exit gate</div>
+            <div class="body-sm" style="font-size:11.8px;">CI blocks deploys if build or tests fail</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:14px 16px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="mini-label cobalt">Phase 2 · Weeks 2–4</div>
+            <h4 style="font-size:16.5px; margin-bottom:6px;">First 20–50 users</h4>
+            <ul class="clean-list" style="font-size:12.6px; padding-left:15px;">
+              <li>Task sessions in EN &amp; HI across Group A &amp; B</li>
+              <li>Measure voice fallback &amp; <span class="mono">Hide details</span> clarity</li>
+            </ul>
+          </div>
+          <div class="subcard" style="padding:9px 11px; margin-top:8px;">
+            <div class="mini-label muted" style="font-size:9.5px; margin-bottom:2px;">Exit gate</div>
+            <div class="body-sm" style="font-size:11.8px;">Top EN &amp; HI blockers observed &amp; resolved</div>
+          </div>
+        </div>
+
+        <div class="card card-cobalt" style="padding:14px 16px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="mini-label cobalt">Phase 3 · Months 2–3</div>
+            <h4 style="font-size:16.5px; margin-bottom:6px;">Offline &amp; regional prep</h4>
+            <ul class="clean-list" style="font-size:12.6px; padding-left:15px;">
+              <li>Self-host WOFF2 fonts &amp; screen-reader audits</li>
+              <li>Assess regional languages (~56% non-Hindi L1)</li>
+            </ul>
+          </div>
+          <div class="subcard" style="padding:9px 11px; margin-top:8px;">
+            <div class="mini-label cobalt" style="font-size:9.5px; margin-bottom:2px;">Exit gate</div>
+            <div class="body-sm" style="font-size:11.8px;">Verified offline shell &amp; TalkBack/NVDA</div>
+          </div>
+        </div>
+
+        <div class="card card-muted" style="padding:14px 16px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="mini-label amber">Phase 4 · Gate</div>
+            <h4 style="font-size:16.5px; margin-bottom:6px;">Architecture decision</h4>
+            <ul class="clean-list" style="font-size:12.6px; padding-left:15px;">
+              <li>Closed-tab Web Push or native wrapper</li>
+              <li>Opt-in encrypted caregiver sync &amp; privacy review</li>
+            </ul>
+          </div>
+          <div class="subcard" style="padding:9px 11px; margin-top:8px;">
+            <div class="mini-label amber" style="font-size:9.5px; margin-bottom:2px;">Decision</div>
+            <div class="body-sm" style="font-size:11.8px;">Proceed only if real user feedback validates</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Dawa Dost · Hackathon pitch deck · Prototype, not a medical service</span>
+        <span class="page-num">12 / 13</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 13: TRY IT -->
+    <section class="slide hero-split" style="grid-template-columns:1fr;">
+      <div style="padding:58px 64px 36px; display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+        <div style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:44px; align-items:center; flex:1;">
+          <div>
+            <p class="eyebrow" style="margin-bottom:14px;">13 · Try It Yourself</p>
+            <h1 style="font-size:60px; color:var(--teal); font-weight:800; margin-bottom:10px;">Dawa Dost</h1>
+            <p style="font-size:24px; color:var(--ink); font-weight:700; font-family:var(--font-display); margin:0 0 8px 0;">
+              दवा दोस्त · A calm bilingual voice companion
+            </p>
+            <p class="body-md" style="max-width:520px; margin-top:14px;">
+              Built as an honest, privacy-aware prototype for daily medicine routines and shared household devices.
+            </p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card card-teal" style="padding:18px 22px;">
+              <div class="mini-label">Live Prototype (No Install)</div>
+              <div class="mono" style="font-size:14px; font-weight:600; color:var(--teal-dark); margin:4px 0;">https://meetkapadia1710-tech.github.io/Dawa-Dost/</div>
+              <div class="body-sm">Tap <strong>Load demo scenario</strong> → <strong>Try demo reminder now</strong></div>
+            </div>
+            <div class="card" style="padding:18px 22px;">
+              <div class="mini-label cobalt">GitHub Repository &amp; Docker Start</div>
+              <div class="mono" style="font-size:13.5px; color:var(--cobalt-dark); margin:4px 0;">https://github.com/meetkapadia1710-tech/Dawa-Dost</div>
+              <div class="mono" style="font-size:12.5px; color:var(--ink-secondary);">docker compose up --build → http://localhost:3000/</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-amber" style="padding:16px 22px; margin-bottom:12px;">
+          <div class="mini-label amber" style="margin-bottom:4px;">Prototype Boundaries &amp; Safety Notice</div>
+          <p class="body-sm" style="font-size:13.5px; color:var(--ink-secondary);">
+            A reminder prototype, <strong>not a medical service</strong>. Gives zero medical advice or dosage verification. Reminders run only while the browser tab stays open. Local device storage is unencrypted JSON. “Taken” logs an in-app user tap, not proof of medication ingestion.
+          </p>
+        </div>
+
+        <footer class="footer" style="border-top:none; padding-top:4px; margin-top:0;">
+          <span>Dawa Dost · Hackathon pitch deck · Prototype, not a medical service</span>
+          <span class="page-num">13 / 13</span>
+        </footer>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
